@@ -22,17 +22,21 @@
   <meta name="twitter:image" content="https://tacotruckgames.com/images/og-card.jpg">
   <link rel="icon" href="images/ttg-icon.png">
   <script>
-    /* Seasonal theme switch. Halloween runs Sep 25 - Oct 31; Autumn Harvest runs through November,
-       on the visitor's local date. #halloween / #harvest / #noseason on the URL force a state for
-       testing. Project selection also lives in the hash (#crystaldig etc.); each ignores the other. */
+    /* Seasonal theme switch. Halloween runs Sep 25 - Oct 31; Autumn Harvest runs through November;
+       Winter Holidays runs Dec 1 - 30 (the game's New Year season starts Dec 31, which has no theme
+       here yet, so Dec 31 falls back to none). All on the visitor's local date.
+       #halloween / #harvest / #winter / #noseason on the URL force a state for testing. Project
+       selection also lives in the hash (#crystaldig etc.); each ignores the other. */
     (function () {
       function pick() {
         var h = location.hash, d = new Date(), m = d.getMonth() + 1, day = d.getDate();
         if (h === '#noseason') return '';
         if (h === '#halloween') return 'halloween';
         if (h === '#harvest') return 'harvest';
+        if (h === '#winter') return 'winter';
         if ((m === 9 && day >= 25) || m === 10) return 'halloween';
         if (m === 11) return 'harvest';
+        if (m === 12 && day <= 30) return 'winter';
         return '';
       }
       function apply() {
@@ -45,7 +49,7 @@
     })();
   </script>
   <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="site.css?v=20261126a">
+  <link rel="stylesheet" href="site.css?v=20261129a">
   <script src="site.js?v=20261111b" defer></script>
   <noscript><style>.panel[hidden]{display:block !important;margin-bottom:24px}.media:has(img[data-src]),.media.video{display:none}.panel > .panel-art{display:block}.cine{height:auto;padding-top:var(--nav-h)}.cine-text{position:static;padding:24px 20px 8px}.showcase{margin-top:0}</style></noscript>
 </head>
@@ -55,6 +59,9 @@
 
   <!-- Autumn Harvest ambiance: drifting leaves. Shown only when the season script sets data-season="harvest". -->
   <div class="harvest-fx only-harvest" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+
+  <!-- Winter Holidays ambiance for the Crystal Dig panel: falling snow. Shown only when the season script sets data-season="winter". -->
+  <div class="winter-fx only-winter" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
 
   <!-- Per-project ambiance: snow for Stop Santa, ash for Depths of Ruin. Shown only while that project is active. -->
   <div class="snow-fx" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
@@ -90,7 +97,7 @@
 
         <a class="rail-item" role="tab" id="tab-crystaldig" href="#crystaldig" aria-controls="panel-crystaldig" aria-selected="false" tabindex="-1" style="--accent:#f5a623; --accent-ink:#2a1700;">
           <img class="rail-icon" src="crystaldig/images/icon-128.png" alt="" width="40" height="40">
-          <span class="rail-text"><span class="rail-name">Crystal Dig: Gem Block Puzzle</span><span class="rail-status no-season">Released 2026</span><span class="rail-status only-halloween">Halloween Event Live</span><span class="rail-status only-harvest">Harvest Event Live</span></span>
+          <span class="rail-text"><span class="rail-name">Crystal Dig: Gem Block Puzzle</span><span class="rail-status no-season">Released 2026</span><span class="rail-status only-halloween">Halloween Event Live</span><span class="rail-status only-harvest">Harvest Event Live</span><span class="rail-status only-winter">Winter Event Live</span></span>
         </a>
 
         <!-- Polari: hidden for now. Move the <a> out of this <template> to restore it. -->
@@ -181,8 +188,10 @@
             <img class="no-season" data-src="crystaldig/images/background.png" alt="" style="object-position: center 30%">
             <img class="only-halloween" data-src="crystaldig/images/halloween/hero-wide.webp" alt="">
             <img class="only-harvest" data-src="crystaldig/social/seasons-2026/harvest-card-1920x1080.jpg" alt="" style="object-position: center 30%">
+            <img class="only-winter art-right" data-src="crystaldig/social/seasons-2026/winter-card-1920x1080.jpg" alt="">
             <img class="panel-logo center vcenter xxl no-season" data-src="crystaldig/images/logo-480.webp" alt="Crystal Dig: Gem Block Puzzle">
             <img class="panel-logo center vcenter xxl only-halloween" data-src="crystaldig/images/halloween/logo.webp" alt="Crystal Dig: Gem Block Puzzle, Halloween edition">
+            <img class="panel-logo center vcenter xxl only-winter" data-src="crystaldig/images/winter/logo.webp" alt="Crystal Dig: Gem Block Puzzle, Winter Holidays edition">
           </div>
           <div class="panel-body">
             <div class="panel-head">
@@ -192,6 +201,7 @@
                   <span class="pill status no-season">Released</span>
                   <span class="pill halloween only-halloween">Halloween Event Live</span>
                   <span class="pill harvest only-harvest">Harvest Event Live</span>
+                  <span class="pill winter only-winter">Winter Event Live</span>
                   <span class="pill plat">iOS</span><span class="pill plat">Android</span>
                 </div>
               </div>

@@ -3,26 +3,30 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Crystal Dig: Gem Miner - A Block Puzzle Adventure Across the Solar System</title>
-  <meta name="description" content="Crystal Dig: Gem Miner is a free block puzzle game: place blocks, clear rows and columns, and collect gems. Play endless Classic mode or dig through 400 handcrafted Adventure levels across 8 worlds with 40 boss battles. Limited-time seasonal events run all through the holidays, starting with Halloween.">
-  <meta property="og:title" content="Crystal Dig: Gem Miner">
+  <title>Crystal Dig: Gem Block Puzzle - A Block Puzzle Adventure Across the Solar System</title>
+  <meta name="description" content="Crystal Dig: Gem Block Puzzle is a free block puzzle game: place blocks, clear rows and columns, and collect gems. Play endless Classic mode or dig through 400 handcrafted Adventure levels across 8 worlds with 40 boss battles. Limited-time seasonal events run all through the holidays, starting with Halloween.">
+  <meta property="og:title" content="Crystal Dig: Gem Block Puzzle">
   <meta property="og:description" content="400 levels. 8 worlds. 40 bosses. A block puzzle adventure across the solar system.">
   <meta property="og:image" content="https://tacotruckgames.com/crystaldig/images/feature-graphic.jpg">
   <meta property="og:url" content="https://tacotruckgames.com/crystaldig/">
   <link rel="apple-touch-icon" href="images/icon.png">
   <script>
     /* Seasonal theme switch. Halloween runs Sep 25 - Oct 31; Autumn Harvest runs through
-       November, on the visitor's local date. Add #halloween / #harvest / #noseason to the URL
-       to force a state for testing. Seasonal styling lives in halloween.css / harvest.css. */
+       November; Winter Holidays runs Dec 1 - 30 (the game's New Year season starts Dec 31,
+       which has no theme here yet, so Dec 31 falls back to none). All on the visitor's local
+       date. Add #halloween / #harvest / #winter / #noseason to the URL to force a state for
+       testing. Seasonal styling lives in halloween.css / harvest.css / winter.css. */
     (function () {
       function pick() {
         var h = location.hash;
         if (h === '#noseason') return '';
         if (h === '#halloween') return 'halloween';
         if (h === '#harvest') return 'harvest';
-        var d = new Date(), m = d.getMonth() + 1;
-        if ((m === 9 && d.getDate() >= 25) || m === 10) return 'halloween';
+        if (h === '#winter') return 'winter';
+        var d = new Date(), m = d.getMonth() + 1, day = d.getDate();
+        if ((m === 9 && day >= 25) || m === 10) return 'halloween';
         if (m === 11) return 'harvest';
+        if (m === 12 && day <= 30) return 'winter';
         return '';
       }
       function apply() {
@@ -694,24 +698,29 @@
     }
 
     /* Seasonal swaps: .only-<season> content shows only in that season; .no-season hides
-       off-season content once any season is on; .no-halloween hides it only for Halloween. */
+       off-season content once any season is on; .no-<season> hides it only for that season. */
     html:not([data-season="halloween"]) .only-halloween { display: none; }
     html:not([data-season="harvest"]) .only-harvest { display: none; }
+    html:not([data-season="winter"]) .only-winter { display: none; }
     html[data-season="halloween"] .no-halloween { display: none; }
+    html[data-season="winter"] .no-winter { display: none; }
     html[data-season] .no-season { display: none; }
   </style>
   <link rel="stylesheet" href="halloween.css">
   <link rel="stylesheet" href="harvest.css?v=20261126a">
+  <link rel="stylesheet" href="winter.css?v=20261129a">
 </head>
 <body>
 
   <div class="season-fx only-halloween" aria-hidden="true"><span></span><span></span><span></span><span></span><span class="pumpkin"></span><span class="pumpkin"></span><span class="pumpkin"></span></div>
   <div class="harvest-fx only-harvest" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="winter-fx only-winter" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
 
   <!-- Hero -->
   <section class="hero">
-    <img src="images/logo.png" alt="Crystal Dig: Gem Miner" class="hero-logo no-halloween" loading="lazy">
-    <img src="images/halloween/logo.webp" alt="Crystal Dig: Gem Miner" class="hero-logo only-halloween" width="497" height="512" loading="lazy">
+    <img src="images/logo.png" alt="Crystal Dig: Gem Block Puzzle" class="hero-logo no-halloween no-winter" width="756" height="788" loading="lazy">
+    <img src="images/halloween/logo.webp" alt="Crystal Dig: Gem Block Puzzle, Halloween edition" class="hero-logo only-halloween" width="497" height="512" loading="lazy">
+    <img src="images/winter/logo.webp" alt="Crystal Dig: Gem Block Puzzle, Winter Holidays edition" class="hero-logo only-winter" width="512" height="512" loading="lazy">
     <p class="hero-subtitle">A Block Puzzle Adventure</p>
     <p class="hero-tagline">Place blocks, clear rows and columns, and collect sparkling gems. Then take the dig across the solar system &mdash; 400 levels, 8 worlds, 40 bosses. Free to play.</p>
     <div class="store-badges">
@@ -939,6 +948,7 @@
     <div class="seasons-inner">
       <span class="soon-badge only-halloween">Live Now &middot; Halloween</span>
       <span class="soon-badge only-harvest">Live Now &middot; Autumn Harvest</span>
+      <span class="soon-badge only-winter">Live Now &middot; Winter Holidays</span>
       <span class="soon-badge no-season">Holiday Events</span>
       <h2>Seasonal Events</h2>
       <p class="seasons-intro">Crystal Dig now has limited-time seasonal events. Each season dresses the whole game in its own look &mdash; menus, worlds and gems &mdash; and comes with its own tokens and rewards.</p>
@@ -953,10 +963,15 @@
         <p><strong>The Autumn Harvest event is on now,</strong> through November: a golden harvest makeover, pumpkin and leaf tokens to collect and a seasonal event track full of prizes. Update to the latest version to join.</p>
       </div>
 
+      <div class="wt-callout only-winter">
+        <div class="wt-callout-art" aria-hidden="true"></div>
+        <p><strong>The Winter Holidays event is on now,</strong> through December 30: a snowy holiday makeover, snowflake tokens to collect and a holiday event track with 25 rewards. Update to the latest version to join.</p>
+      </div>
+
       <div class="season-grid">
         <div class="season-card halloween"><h3>Halloween</h3><div class="season-when">October<span class="only-halloween"> &middot; on now</span></div></div>
         <div class="season-card harvest"><h3>Autumn Harvest</h3><div class="season-when">November<span class="only-harvest"> &middot; on now</span></div></div>
-        <div class="season-card winter"><h3>Winter Holidays</h3><div class="season-when">December</div></div>
+        <div class="season-card winter"><h3>Winter Holidays</h3><div class="season-when">December<span class="only-winter"> &middot; on now</span></div></div>
         <div class="season-card newyear"><h3>New Year</h3><div class="season-when">Into January</div></div>
       </div>
 

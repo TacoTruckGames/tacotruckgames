@@ -1,0 +1,220 @@
+/*
+ * Crystal Dig — Winter Holidays seasonal theme.
+ *
+ * Every rule is scoped to html[data-season="winter"], which the inline script in
+ * index.html sets from Dec 1 to Dec 30 (visitor's local date; the game's New Year
+ * season starts Dec 31, which has no theme here yet). Outside that window, or with
+ * JavaScript off, nothing here applies and none of the images below are downloaded.
+ * Force it for testing with #winter or #noseason on the URL.
+ *
+ * The hero shows the winter edition logo (images/winter/logo.webp). The winter key
+ * art (social/seasons-2026) has an older title baked in at its left, so the hero
+ * backdrop is scaled up and anchored to its scenery side (the lit mine entrance)
+ * to keep that title out of frame.
+ */
+
+html[data-season="winter"] {
+  --cd-bg: #0c1626;
+  --cd-bg-alt: #0f1d33;
+  --cd-bg-deep: #14284a;
+  --cd-accent: #8fe3ff;
+  --cd-link: #cdeeff;
+  --cd-badge: #1d6fa5;
+  --wt-ice: #8fe3ff;
+  --wt-glow: rgba(143, 227, 255, 0.4);
+}
+
+/* ── Hero: snowy mine entrance behind the winter logo ── */
+html[data-season="winter"] .hero::before {
+  background:
+    linear-gradient(180deg, rgba(12, 22, 38, 0.32) 0%, rgba(12, 22, 38, 0.6) 55%, rgba(12, 22, 38, 0.94) 100%),
+    url("social/seasons-2026/winter-card-1920x1080.jpg") 90% 40% / 165% auto no-repeat;
+  opacity: 1;
+}
+
+html[data-season="winter"] .hero-logo {
+  filter: drop-shadow(0 4px 22px var(--wt-glow));
+}
+
+html[data-season="winter"] .hero-subtitle { color: #cfe9f7; }
+html[data-season="winter"] .hero-tagline { color: #f2f8fc; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85); }
+
+@media (max-width: 700px) {
+  html[data-season="winter"] .hero::before {
+    background:
+      linear-gradient(180deg, rgba(12, 22, 38, 0.25) 0%, rgba(12, 22, 38, 0.64) 50%, rgba(12, 22, 38, 0.95) 100%),
+      url("social/seasons-2026/winter-card-1920x1080.jpg") 78% center / cover no-repeat;
+  }
+}
+
+/* ── Section backdrops: the snowy mine scene (scenery only, no baked-in title) ── */
+html[data-season="winter"] .screenshots {
+  background: linear-gradient(180deg, var(--cd-bg-alt) 0%, #0a1322 100%);
+}
+
+html[data-season="winter"] .worlds::before {
+  background-image: url("social/seasons-2026/winter-square-1080x1080.jpg");
+  opacity: 0.2;
+}
+
+html[data-season="winter"] .bosses::before {
+  background-image: url("social/seasons-2026/winter-square-1080x1080.jpg");
+  background-position: center 30%;
+  opacity: 0.16;
+}
+
+html[data-season="winter"] .gems-section::before {
+  background-image: url("social/seasons-2026/winter-square-1080x1080.jpg");
+  background-position: center 70%;
+  opacity: 0.14;
+}
+
+html[data-season="winter"] .cta::before {
+  background:
+    linear-gradient(180deg, rgba(12, 22, 38, 0.86) 0%, rgba(12, 22, 38, 0.6) 100%),
+    url("social/seasons-2026/winter-square-1080x1080.jpg") center / cover no-repeat;
+  opacity: 1;
+}
+
+html[data-season="winter"] .worlds > p,
+html[data-season="winter"] .bosses > p,
+html[data-season="winter"] .gems-section > p {
+  color: #dbe9f3;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
+}
+
+/* Planet glow goes icy */
+html[data-season="winter"] .world-card img {
+  filter: drop-shadow(0 4px 14px var(--wt-glow));
+}
+
+/* Cards pick up a frosty edge */
+html[data-season="winter"] .mode-card,
+html[data-season="winter"] .feature-card,
+html[data-season="winter"] .boss-card {
+  border-color: rgba(143, 227, 255, 0.22);
+}
+
+html[data-season="winter"] .mode-card.classic::before {
+  background: linear-gradient(135deg, #123a63 0%, #0a1830 100%);
+}
+
+html[data-season="winter"] .mode-card.adventure::before {
+  background: linear-gradient(135deg, #1a3f6e 0%, #0c1b36 100%);
+}
+
+html[data-season="winter"] .boss-card { background: rgba(8, 18, 34, 0.6); }
+
+html[data-season="winter"] .feature-card { background: rgba(143, 227, 255, 0.07); }
+html[data-season="winter"] .feature-card:hover { background: rgba(143, 227, 255, 0.13); }
+
+/* A Winter Holidays-themed capture leads the carousel */
+html[data-season="winter"] .carousel img[src$="shot-gems-miranda.webp"] {
+  order: -1;
+  box-shadow: 0 8px 28px var(--wt-glow);
+}
+
+/* ── Seasonal Events: Winter takes the spotlight ── */
+html[data-season="winter"] .seasons {
+  position: relative;
+  overflow: hidden;
+}
+
+html[data-season="winter"] .seasons::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("social/seasons-2026/winter-square-1080x1080.jpg") center / cover no-repeat;
+  opacity: 0.12;
+  z-index: 0;
+}
+
+html[data-season="winter"] .seasons-inner { position: relative; z-index: 1; }
+
+html[data-season="winter"] .season-card.winter {
+  border: 2px solid var(--cd-accent);
+  box-shadow: 0 0 22px var(--wt-glow);
+  transform: translateY(-2px);
+}
+
+html[data-season="winter"] .season-card.winter .season-when { color: #e3f7ff; font-weight: 600; }
+
+/* ── Winter callout (mirrors the Harvest one) ── */
+.wt-callout {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  max-width: 640px;
+  margin: 0 auto 32px;
+  padding: 16px 20px;
+  border-radius: 16px;
+  border: 1px solid rgba(143, 227, 255, 0.45);
+  background: linear-gradient(135deg, rgba(29, 111, 165, 0.32), rgba(20, 40, 90, 0.36));
+}
+
+.wt-callout-art {
+  flex-shrink: 0;
+  width: 92px;
+  height: 92px;
+  border-radius: 12px;
+  background: url("social/seasons-2026/winter-square-1080x1080.jpg") center / cover no-repeat;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+.wt-callout p { color: #f2f8fc; margin: 0; }
+.wt-callout strong { color: var(--cd-accent); }
+
+@media (max-width: 480px) {
+  .wt-callout { flex-direction: column; text-align: center; }
+  .wt-callout-art { width: 76px; height: 76px; }
+}
+
+/* ── Falling snow (same flakes as the landing page's Stop Santa snow) ──
+   Shown even with Reduce Motion on, like the harvest leaves: slow, sparse, non-interactive. */
+html[data-season="winter"] .winter-fx {
+  display: block;
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.winter-fx span {
+  position: absolute;
+  top: -6vh;
+  border-radius: 50%;
+  opacity: 0;
+  background: #fff;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.85);
+  will-change: transform, opacity;
+  animation: wt-snow-fall linear infinite;
+}
+
+.winter-fx span:nth-child(1)  { left: 5%;  width: 6px; height: 6px; animation-duration: 11s; animation-delay: -1s; }
+.winter-fx span:nth-child(2)  { left: 12%; width: 4px; height: 4px; animation-duration: 14s; animation-delay: -6s; }
+.winter-fx span:nth-child(3)  { left: 19%; width: 3px; height: 3px; animation-duration: 9s;  animation-delay: -3s; }
+.winter-fx span:nth-child(4)  { left: 26%; width: 7px; height: 7px; animation-duration: 16s; animation-delay: -10s; }
+.winter-fx span:nth-child(5)  { left: 33%; width: 5px; height: 5px; animation-duration: 12s; animation-delay: -2s; }
+.winter-fx span:nth-child(6)  { left: 41%; width: 4px; height: 4px; animation-duration: 15s; animation-delay: -8s; }
+.winter-fx span:nth-child(7)  { left: 48%; width: 6px; height: 6px; animation-duration: 10s; animation-delay: -5s; }
+.winter-fx span:nth-child(8)  { left: 55%; width: 3px; height: 3px; animation-duration: 13s; animation-delay: -12s; }
+.winter-fx span:nth-child(9)  { left: 62%; width: 7px; height: 7px; animation-duration: 17s; animation-delay: -4s; }
+.winter-fx span:nth-child(10) { left: 69%; width: 5px; height: 5px; animation-duration: 11s; animation-delay: -9s; }
+.winter-fx span:nth-child(11) { left: 77%; width: 4px; height: 4px; animation-duration: 14s; animation-delay: -1s; }
+.winter-fx span:nth-child(12) { left: 84%; width: 6px; height: 6px; animation-duration: 12s; animation-delay: -7s; }
+.winter-fx span:nth-child(13) { left: 91%; width: 3px; height: 3px; animation-duration: 9s;  animation-delay: -11s; }
+.winter-fx span:nth-child(14) { left: 97%; width: 5px; height: 5px; animation-duration: 15s; animation-delay: -3s; }
+
+@keyframes wt-snow-fall {
+  0%   { transform: translate3d(0, 0, 0);         opacity: 0; }
+  10%  { opacity: 0.95; }
+  50%  { transform: translate3d(22px, 52vh, 0); }
+  90%  { opacity: 0.95; }
+  100% { transform: translate3d(-16px, 106vh, 0); opacity: 0; }
+}
+
+@media (max-width: 480px) {
+  .winter-fx span:nth-child(4),
+  .winter-fx span:nth-child(11) { display: none; }
+}

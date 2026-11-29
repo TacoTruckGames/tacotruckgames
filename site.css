@@ -734,11 +734,12 @@ a { color: #ffd166; }
 .form-success strong { color: #9ff0b5; font-size: 1.05em; }
 .form-success p { color: var(--muted); font-size: 0.95em; margin-top: 6px; }
 
-/* ── Seasonal themes (set by the script in <head>; force with #halloween / #harvest / #noseason) ── */
+/* ── Seasonal themes (set by the script in <head>; force with #halloween / #harvest / #winter / #noseason) ── */
 /* Content visibility: .no-season hides off-season content once any season is on;
    .only-<season> shows season-specific content only for that season. */
 html:not([data-season="halloween"]) .only-halloween { display: none !important; }
 html:not([data-season="harvest"])   .only-harvest   { display: none !important; }
+html:not([data-season="winter"])    .only-winter    { display: none !important; }
 html[data-season="halloween"] .no-halloween { display: none !important; }
 html[data-season] .no-season { display: none !important; }
 
@@ -747,8 +748,16 @@ html[data-season="halloween"] [data-project="crystaldig"],
 html[data-season="halloween"] #tab-crystaldig { --accent: #ff9a2e; --accent-ink: #2a1200; }
 html[data-season="harvest"] [data-project="crystaldig"],
 html[data-season="harvest"] #tab-crystaldig { --accent: #e0892e; --accent-ink: #2a1500; }
+html[data-season="winter"] [data-project="crystaldig"],
+html[data-season="winter"] #tab-crystaldig { --accent: #8fe3ff !important; --accent-ink: #06223a !important; }
+/* (!important: the tab and panel set --accent in inline styles, which otherwise win.) */
 
 .pill.harvest { background: #b45309; color: #fff; border-color: transparent; }
+.pill.winter { background: #8fe3ff; color: #06223a; border-color: transparent; }
+
+/* Winter key art has an older title baked in at its left; widen the image box past the
+   banner's left edge and anchor it right so only the snowy mine scenery shows. */
+.panel-art > img.art-right { left: auto; right: 0; width: 165%; max-width: none; object-position: right 45%; }
 
 /* Drifting leaves. Hidden unless the season script sets data-season="harvest". */
 .harvest-fx { display: none; }
@@ -800,12 +809,14 @@ html[data-season="harvest"][data-project="crystaldig"] .harvest-fx {
 /* ── Per-project ambiance: Stop Santa snow, Depths of Ruin ash ──
    A fixed overlay shown only while that project is selected (site.js mirrors the
    active project onto <html data-project>). Each themed project has its own falling
-   effect (Crystal Dig leaves, Stop Santa snow, Depths of Ruin ash); every other
-   project — Meow Wars, CineDossier, Co-Development — has nothing falling.
+   effect (Crystal Dig leaves in Harvest / snow in Winter Holidays, Stop Santa snow,
+   Depths of Ruin ash); every other project — Meow Wars, CineDossier, Co-Development —
+   has nothing falling.
    Shown even with Reduce Motion on: the drift is slow, sparse, and non-interactive. */
-.snow-fx, .ash-fx { display: none; }
+.snow-fx, .ash-fx, .winter-fx { display: none; }
 
 html[data-project="stopsanta"] .snow-fx,
+html[data-season="winter"][data-project="crystaldig"] .winter-fx,
 html[data-project="depthsofruin"] .ash-fx {
   display: block;
   position: fixed;
@@ -815,7 +826,7 @@ html[data-project="depthsofruin"] .ash-fx {
   z-index: 40; /* above content, below the lightbox (100) */
 }
 
-.snow-fx span, .ash-fx span {
+.snow-fx span, .ash-fx span, .winter-fx span {
   position: absolute;
   top: -6vh;
   border-radius: 50%;
@@ -823,8 +834,8 @@ html[data-project="depthsofruin"] .ash-fx {
   will-change: transform, opacity;
 }
 
-/* Snow: soft white flakes */
-.snow-fx span {
+/* Snow: soft white flakes (Stop Santa, and Crystal Dig in Winter Holidays) */
+.snow-fx span, .winter-fx span {
   background: #fff;
   box-shadow: 0 0 6px rgba(255, 255, 255, 0.85);
   animation: snow-fall linear infinite;
@@ -839,20 +850,20 @@ html[data-project="depthsofruin"] .ash-fx {
 .ash-fx span:nth-child(3n) { background: #717171; box-shadow: none; }
 
 /* Shared sizing / lanes / timing for both effects (14 particles) */
-:is(.snow-fx, .ash-fx) span:nth-child(1)  { left: 5%;  width: 6px; height: 6px; animation-duration: 11s; animation-delay: -1s; }
-:is(.snow-fx, .ash-fx) span:nth-child(2)  { left: 12%; width: 4px; height: 4px; animation-duration: 14s; animation-delay: -6s; }
-:is(.snow-fx, .ash-fx) span:nth-child(3)  { left: 19%; width: 3px; height: 3px; animation-duration: 9s;  animation-delay: -3s; }
-:is(.snow-fx, .ash-fx) span:nth-child(4)  { left: 26%; width: 7px; height: 7px; animation-duration: 16s; animation-delay: -10s; }
-:is(.snow-fx, .ash-fx) span:nth-child(5)  { left: 33%; width: 5px; height: 5px; animation-duration: 12s; animation-delay: -2s; }
-:is(.snow-fx, .ash-fx) span:nth-child(6)  { left: 41%; width: 4px; height: 4px; animation-duration: 15s; animation-delay: -8s; }
-:is(.snow-fx, .ash-fx) span:nth-child(7)  { left: 48%; width: 6px; height: 6px; animation-duration: 10s; animation-delay: -5s; }
-:is(.snow-fx, .ash-fx) span:nth-child(8)  { left: 55%; width: 3px; height: 3px; animation-duration: 13s; animation-delay: -12s; }
-:is(.snow-fx, .ash-fx) span:nth-child(9)  { left: 62%; width: 7px; height: 7px; animation-duration: 17s; animation-delay: -4s; }
-:is(.snow-fx, .ash-fx) span:nth-child(10) { left: 69%; width: 5px; height: 5px; animation-duration: 11s; animation-delay: -9s; }
-:is(.snow-fx, .ash-fx) span:nth-child(11) { left: 77%; width: 4px; height: 4px; animation-duration: 14s; animation-delay: -1s; }
-:is(.snow-fx, .ash-fx) span:nth-child(12) { left: 84%; width: 6px; height: 6px; animation-duration: 12s; animation-delay: -7s; }
-:is(.snow-fx, .ash-fx) span:nth-child(13) { left: 91%; width: 3px; height: 3px; animation-duration: 9s;  animation-delay: -11s; }
-:is(.snow-fx, .ash-fx) span:nth-child(14) { left: 97%; width: 5px; height: 5px; animation-duration: 15s; animation-delay: -3s; }
+:is(.snow-fx, .ash-fx, .winter-fx) span:nth-child(1)  { left: 5%;  width: 6px; height: 6px; animation-duration: 11s; animation-delay: -1s; }
+:is(.snow-fx, .ash-fx, .winter-fx) span:nth-child(2)  { left: 12%; width: 4px; height: 4px; animation-duration: 14s; animation-delay: -6s; }
+:is(.snow-fx, .ash-fx, .winter-fx) span:nth-child(3)  { left: 19%; width: 3px; height: 3px; animation-duration: 9s;  animation-delay: -3s; }
+:is(.snow-fx, .ash-fx, .winter-fx) span:nth-child(4)  { left: 26%; width: 7px; height: 7px; animation-duration: 16s; animation-delay: -10s; }
+:is(.snow-fx, .ash-fx, .winter-fx) span:nth-child(5)  { left: 33%; width: 5px; height: 5px; animation-duration: 12s; animation-delay: -2s; }
+:is(.snow-fx, .ash-fx, .winter-fx) span:nth-child(6)  { left: 41%; width: 4px; height: 4px; animation-duration: 15s; animation-delay: -8s; }
+:is(.snow-fx, .ash-fx, .winter-fx) span:nth-child(7)  { left: 48%; width: 6px; height: 6px; animation-duration: 10s; animation-delay: -5s; }
+:is(.snow-fx, .ash-fx, .winter-fx) span:nth-child(8)  { left: 55%; width: 3px; height: 3px; animation-duration: 13s; animation-delay: -12s; }
+:is(.snow-fx, .ash-fx, .winter-fx) span:nth-child(9)  { left: 62%; width: 7px; height: 7px; animation-duration: 17s; animation-delay: -4s; }
+:is(.snow-fx, .ash-fx, .winter-fx) span:nth-child(10) { left: 69%; width: 5px; height: 5px; animation-duration: 11s; animation-delay: -9s; }
+:is(.snow-fx, .ash-fx, .winter-fx) span:nth-child(11) { left: 77%; width: 4px; height: 4px; animation-duration: 14s; animation-delay: -1s; }
+:is(.snow-fx, .ash-fx, .winter-fx) span:nth-child(12) { left: 84%; width: 6px; height: 6px; animation-duration: 12s; animation-delay: -7s; }
+:is(.snow-fx, .ash-fx, .winter-fx) span:nth-child(13) { left: 91%; width: 3px; height: 3px; animation-duration: 9s;  animation-delay: -11s; }
+:is(.snow-fx, .ash-fx, .winter-fx) span:nth-child(14) { left: 97%; width: 5px; height: 5px; animation-duration: 15s; animation-delay: -3s; }
 
 @keyframes snow-fall {
   0%   { transform: translate3d(0, 0, 0);          opacity: 0; }
@@ -871,8 +882,8 @@ html[data-project="depthsofruin"] .ash-fx {
 }
 
 @media (max-width: 480px) {
-  :is(.snow-fx, .ash-fx) span:nth-child(4),
-  :is(.snow-fx, .ash-fx) span:nth-child(11) { display: none; }
+  :is(.snow-fx, .ash-fx, .winter-fx) span:nth-child(4),
+  :is(.snow-fx, .ash-fx, .winter-fx) span:nth-child(11) { display: none; }
 }
 
 
