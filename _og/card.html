@@ -1,0 +1,32 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;box-sizing:border-box}
+html,body{width:1200px;height:630px;overflow:hidden}
+body{font-family:Lato,sans-serif;color:#fff;position:relative;
+ background:radial-gradient(ellipse at 22% 45%,#7a4f9e 0%,#643F84 45%,#3a2452 100%)}
+.pat{position:absolute;inset:0;background:url(../images/ttg_background.webp) center/cover;opacity:.16;mix-blend-mode:screen}
+.left{position:absolute;left:48px;top:40px;width:400px;text-align:center}
+.left img{width:360px;display:block;margin:0 auto;filter:drop-shadow(0 10px 22px rgba(0,0,0,.45))}
+.tag{margin-top:14px;font-weight:900;font-size:29px;line-height:1.18;text-shadow:0 2px 8px rgba(0,0,0,.4)}
+.sub{margin-top:10px;font-size:18px;color:#ded3e9;letter-spacing:.3px}
+.grid{position:absolute;right:44px;top:44px;width:676px;height:542px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:18px}
+.t{position:relative;border-radius:18px;overflow:hidden;background-size:cover;background-position:center;
+ box-shadow:0 12px 28px rgba(0,0,0,.45),0 0 0 2px rgba(255,255,255,.14)}
+.t::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.55) 100%)}
+.t img{position:absolute;left:50%;transform:translateX(-50%);z-index:1;filter:drop-shadow(0 4px 10px rgba(0,0,0,.6))}
+.t span{position:absolute;left:14px;bottom:11px;z-index:2;font-weight:700;font-size:15px;letter-spacing:.4px;text-transform:uppercase;color:#fff;opacity:.92}
+</style></head><body>
+<div class="pat"></div>
+<div class="left">
+  <img src="../images/ttg-logo-v2.png" alt="">
+  <div class="tag">Indie studio.<br>Big-studio experience.</div>
+  <div class="sub">Games from Seattle &middot; tacotruckgames.com</div>
+</div>
+<div class="grid">
+  <div class="t" style="background-image:url(../StopSanta/images/hero.jpg);background-position:70% 40%"><img src="../StopSanta/images/logo-480.webp" style="top:18px;width:190px"><span>Out now &middot; iOS &amp; Android</span></div>
+  <div class="t" style="background-image:url(../crystaldig/images/background.png)"><img src="../crystaldig/images/logo-480.webp" style="top:30px;width:230px"><span>Out now &middot; iOS &amp; Android</span></div>
+  <div class="t" style="background-image:url(../MeowWarsRemastered/images/key-art.jpg);background-position:center 30%"><span>Meow Wars: Remastered &middot; Soon</span></div>
+  <div class="t" style="background-image:url(../depthsofruin/images/hero.jpg);background-position:center 35%"><img src="../depthsofruin/images/logo-500.webp" style="top:14px;width:230px"><span>Coming to Steam</span></div>
+</div>
+</body></html>
