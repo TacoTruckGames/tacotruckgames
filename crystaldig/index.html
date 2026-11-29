@@ -11,8 +11,8 @@
   <meta property="og:url" content="https://tacotruckgames.com/crystaldig/">
   <link rel="apple-touch-icon" href="images/icon.png">
   <script>
-    /* Seasonal theme switch. Halloween runs Sep 25 - Oct 31; Autumn Harvest runs through
-       November; Winter Holidays runs Dec 1 - 30 (the game's New Year season starts Dec 31,
+    /* Seasonal theme switch. Halloween runs Sep 25 - Oct 31; Autumn Harvest runs
+       Nov 1 - 28; Winter Holidays runs Nov 29 - Dec 30 (the site switches early, owner 2026-11-29) (the game's New Year season starts Dec 31,
        which has no theme here yet, so Dec 31 falls back to none). All on the visitor's local
        date. Add #halloween / #harvest / #winter / #noseason to the URL to force a state for
        testing. Seasonal styling lives in halloween.css / harvest.css / winter.css. */
@@ -25,8 +25,8 @@
         if (h === '#winter') return 'winter';
         var d = new Date(), m = d.getMonth() + 1, day = d.getDate();
         if ((m === 9 && day >= 25) || m === 10) return 'halloween';
-        if (m === 11) return 'harvest';
-        if (m === 12 && day <= 30) return 'winter';
+        if (m === 11 && day < 29) return 'harvest';
+        if ((m === 11 && day >= 29) || (m === 12 && day <= 30)) return 'winter';
         return '';
       }
       function apply() {

@@ -22,8 +22,8 @@
   <meta name="twitter:image" content="https://tacotruckgames.com/images/og-card.jpg">
   <link rel="icon" href="images/ttg-icon.png">
   <script>
-    /* Seasonal theme switch. Halloween runs Sep 25 - Oct 31; Autumn Harvest runs through November;
-       Winter Holidays runs Dec 1 - 30 (the game's New Year season starts Dec 31, which has no theme
+    /* Seasonal theme switch. Halloween runs Sep 25 - Oct 31; Autumn Harvest runs Nov 1 - 28;
+       Winter Holidays runs Nov 29 - Dec 30 (the site switches early, owner 2026-11-29) (the game's New Year season starts Dec 31, which has no theme
        here yet, so Dec 31 falls back to none). All on the visitor's local date.
        #halloween / #harvest / #winter / #noseason on the URL force a state for testing. Project
        selection also lives in the hash (#crystaldig etc.); each ignores the other. */
@@ -35,8 +35,8 @@
         if (h === '#harvest') return 'harvest';
         if (h === '#winter') return 'winter';
         if ((m === 9 && day >= 25) || m === 10) return 'halloween';
-        if (m === 11) return 'harvest';
-        if (m === 12 && day <= 30) return 'winter';
+        if (m === 11 && day < 29) return 'harvest';
+        if ((m === 11 && day >= 29) || (m === 12 && day <= 30)) return 'winter';
         return '';
       }
       function apply() {
