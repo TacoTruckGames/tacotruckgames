@@ -47,20 +47,20 @@ html[data-season="winter"] .hero-tagline { color: #f2f8fc; text-shadow: 0 2px 8p
   }
 }
 
-/* ── Section backdrops: the snowy mine scene (scenery only, no baked-in title) ── */
+/* ── Section backdrops: in-game winter art (aurora space map, ice cavern) and the snowy mine scene ── */
 html[data-season="winter"] .screenshots {
   background: linear-gradient(180deg, var(--cd-bg-alt) 0%, #0a1322 100%);
 }
 
 html[data-season="winter"] .worlds::before {
-  background-image: url("social/seasons-2026/winter-square-1080x1080.jpg");
-  opacity: 0.2;
+  background-image: url("images/winter/spacemap.webp");
+  background-position: center 12%;
+  opacity: 0.4;
 }
 
 html[data-season="winter"] .bosses::before {
-  background-image: url("social/seasons-2026/winter-square-1080x1080.jpg");
-  background-position: center 30%;
-  opacity: 0.16;
+  background-image: url("images/winter/deep.webp");
+  opacity: 0.22;
 }
 
 html[data-season="winter"] .gems-section::before {
