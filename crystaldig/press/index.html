@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crystal Dig: Gem Block Puzzle - Press Kit</title>
+  <link rel="canonical" href="https://tacotruckgames.com/crystaldig/press/">
+  <meta name="description" content="Press kit for Crystal Dig: Gem Block Puzzle, the block puzzle mining adventure from Taco Truck Games. Fact sheet, description, trailer, commercial, screenshots, logos and contact.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Crystal Dig: Gem Block Puzzle - Press Kit">
+  <meta property="og:description" content="Fact sheet, trailer, screenshots and logos for the block puzzle adventure across the solar system.">
+  <meta property="og:image" content="https://tacotruckgames.com/crystaldig/press/assets/crystal-dig-key-art-winter-thumb.jpg">
+  <meta property="og:url" content="https://tacotruckgames.com/crystaldig/press/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../images/icon-128.png">
+  <link rel="apple-touch-icon" href="../images/icon.png">
+  <style>
+    /* Same palette and type as the other Crystal Dig pages (support, terms). */
+    :root {
+      --bg: #1a1a2e;
+      --text: #f0f0f0;
+      --body: #cccccc;
+      --muted: #aaaaaa;
+      --accent: #f5a623;
+      --link: #6ba3e8;
+      --line: rgba(255,255,255,0.1);
+      --card: rgba(255,255,255,0.04);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      color: var(--text);
+      background: var(--bg);
+      overflow-x: hidden;
+    }
+
+    /* ── Header ── */
+    .page-header { position: relative; text-align: center; padding: 40px 20px 30px; overflow: hidden; }
+    .page-header::before {
+      content: ""; position: absolute; inset: 0;
+      background: url("../images/background.png") center / cover no-repeat;
+      opacity: 0.2; z-index: 0;
+    }
+    .page-header > * { position: relative; z-index: 1; }
+    .page-header img { max-width: 200px; width: 50%; height: auto; margin-bottom: 10px; filter: drop-shadow(0 4px 12px rgba(0,0,0,0.5)); }
+    .page-header h1 { font-size: 1.8em; color: #fff; margin-bottom: 4px; }
+    .header-subtitle { color: var(--body); font-size: 1em; max-width: 620px; margin: 0 auto; }
+
+    .jump { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 16px auto 0; padding: 0; list-style: none; }
+    .jump li { margin: 0; }
+    .jump a, .button {
+      display: inline-block; padding: 6px 16px; border: 1px solid var(--line); border-radius: 999px;
+      background: rgba(26, 26, 46, 0.6); color: var(--text); text-decoration: none; font-weight: 700; font-size: 0.95em;
+    }
+    .jump a:hover, .button:hover { border-color: var(--accent); color: #fff; }
+    .button.primary { background: var(--accent); border-color: var(--accent); color: #2a1700; }
+    .button.primary:hover { background: #ffbe4d; border-color: #ffbe4d; color: #2a1700; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0 1em; }
+
+    /* ── Content ── */
+    .container { max-width: 980px; margin: 0 auto; padding: 26px 40px 50px; }
+    h2 { font-size: 1.3em; color: var(--accent); margin-top: 34px; margin-bottom: 10px; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+    h3 { font-size: 1.1em; margin-top: 20px; margin-bottom: 8px; color: #ddd; }
+    p { margin-bottom: 0.8em; color: var(--body); }
+    ul { margin-left: 1.5em; margin-bottom: 0.8em; }
+    li { margin-bottom: 0.35em; color: var(--body); }
+    a { color: var(--link); }
+    strong { color: var(--text); }
+
+    .summary { background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 10px; padding: 16px 20px 8px; margin-top: 6px; }
+    .summary h2 { margin-top: 0; border: 0; padding: 0; font-size: 1.15em; }
+
+    .data-table { width: 100%; border-collapse: collapse; margin: 6px 0 1em; }
+    .data-table td { padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--body); }
+    .data-table td:first-child { width: 24%; color: var(--text); font-weight: 600; }
+
+    .vertical { display: grid; grid-template-columns: minmax(0, 320px) 1fr; gap: 20px; align-items: start; margin: 6px 0 12px; }
+    .video { position: relative; aspect-ratio: 9 / 16; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: #000; }
+    .video video { width: 100%; height: 100%; display: block; }
+
+    .shots { list-style: none; margin: 6px 0 1em; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }
+    .shots li { margin: 0; }
+    .shots a { display: block; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); }
+    .shots a:hover, .shots a:focus-visible { border-color: var(--accent); }
+    .shots img { width: 100%; height: auto; display: block; }
+
+    .marks { list-style: none; margin: 6px 0 1em; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+    .marks li { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px; text-align: center; }
+    .marks img { max-width: 100%; height: 120px; object-fit: contain; display: block; margin: 0 auto 10px; }
+    .marks a { font-size: 0.92em; }
+
+    .last-updated { color: var(--muted); font-size: 0.9em; margin-top: 30px; }
+
+    .footer { text-align: center; padding: 24px 20px 30px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9em; }
+    .footer p { color: var(--muted); }
+    .footer a { color: var(--link); margin: 0 10px; }
+
+    @media (max-width: 700px) {
+      .container { padding: 20px 20px 40px; }
+      .vertical { grid-template-columns: 1fr; }
+      .vertical .video { max-width: 320px; margin: 0 auto; }
+      .data-table td:first-child { width: 34%; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="page-header">
+    <a href="../"><img src="../images/logo.png" alt="Crystal Dig: Gem Block Puzzle"></a>
+    <h1>Press Kit</h1>
+    <p class="header-subtitle">A block puzzle adventure across the solar system. Out now on iPhone, iPad and Android.</p>
+    <ul class="jump">
+      <li><a href="#facts">Fact sheet</a></li>
+      <li><a href="#about">Description</a></li>
+      <li><a href="#trailer">Trailer</a></li>
+      <li><a href="#commercial">Commercial</a></li>
+      <li><a href="#screenshots">Screenshots</a></li>
+      <li><a href="#logos">Logos</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </header>
+
+<div class="container">
+
+  <div class="summary">
+    <h2>In one paragraph</h2>
+    <p><strong>Crystal Dig: Gem Block Puzzle</strong> is a block puzzle game with a mining adventure built on top. Drag blocks onto the board, fill a row or column to clear it, and collect the gems buried inside. Play it endlessly for a high score in Classic mode, or dig through 400 handcrafted Adventure levels across eight worlds, from Earth out to Neptune's moon Triton, with 40 bosses on the way down. It is free to play on iPhone, iPad and Android.</p>
+  </div>
+
+  <div class="actions" style="margin-top:18px">
+    <a class="button primary" href="crystal-dig-press-kit.zip" download>Download everything (.zip, 49 MB)</a>
+    <a class="button" href="assets/crystal-dig-fact-sheet.txt" download>Fact sheet (.txt)</a>
+  </div>
+
+  <h2 id="facts">Fact sheet</h2>
+  <table class="data-table">
+    <tbody>
+      <tr><td>Title</td><td>Crystal Dig: Gem Block Puzzle</td></tr>
+      <tr><td>Developer and publisher</td><td>Taco Truck Games, LLC. Seattle, Washington, USA</td></tr>
+      <tr><td>Genre</td><td>Block puzzle, casual. Single-player.</td></tr>
+      <tr><td>Platforms</td><td>iPhone and iPad (iOS 15 or later), Android</td></tr>
+      <tr><td>Release</td><td>February 25, 2026 on the App Store. Current version 1.6.1, released December 2026.</td></tr>
+      <tr><td>Price</td><td>Free to download and play. The game has banner ads and optional rewarded ads, and optional in-app purchases from $0.99 to $19.99 USD. A one-time $3.99 purchase removes the banner ads.</td></tr>
+      <tr><td>Languages</td><td>English, Spanish, French, German, Japanese, Korean, Russian, Simplified Chinese</td></tr>
+      <tr><td>Age rating</td><td>4+ on the App Store</td></tr>
+      <tr><td>Store pages</td><td>
+        <a href="https://apps.apple.com/us/app/crystal-dig-gem-block-puzzle/id6758684744">App Store</a> &middot;
+        <a href="https://play.google.com/store/apps/details?id=com.TacoTruckGames.CrystalDig">Google Play</a>
+      </td></tr>
+      <tr><td>Website</td><td><a href="https://tacotruckgames.com/crystaldig/">tacotruckgames.com/crystaldig</a></td></tr>
+      <tr><td>Social</td><td><a href="https://www.instagram.com/tacotruckgames/">Instagram</a></td></tr>
+      <tr><td>Press contact</td><td><a href="mailto:crystaldig@tacotruckgames.com">crystaldig@tacotruckgames.com</a></td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="about">Description</h2>
+  <p>Crystal Dig starts as a block puzzle anyone can pick up. Three blocks wait at the bottom of the screen. Drag them onto the board, fill a full row or column, and the line clears. Gems buried in the blocks drop into your pouch, and clearing several lines at once builds a combo. When the board runs out of room, a Pickaxe, a Shuffle or an Undo can save the run.</p>
+  <p>Adventure mode turns that puzzle into a dig. Each level has its own goal and its own board, and the mine runs from the surface of Earth down to its magma core, then on to seven more worlds. A boss guards the bottom of every layer, and each one changes the rules of the board.</p>
+
+  <h3>What is in the game</h3>
+  <ul>
+    <li><strong>Classic mode:</strong> an endless board played for a high score, with Game Center and Google Play Games leaderboards.</li>
+    <li><strong>Adventure mode:</strong> 400 handcrafted levels across 8 worlds and 40 underground layers.</li>
+    <li><strong>Eight worlds:</strong> Earth, Mars, Venus, Mercury, Europa, Titan, Miranda and Triton, each with five layers and its own look.</li>
+    <li><strong>40 bosses:</strong> one at the bottom of every layer, from the Crystal Geode and the Earth Snake to the Magma Heart, the Cryo Sovereign and the Anchor Warden.</li>
+    <li><strong>Daily Dig:</strong> one new puzzle a day, the same board for every player, with a streak and a bonus for every seven days in a row.</li>
+    <li><strong>Seasonal events:</strong> Halloween, Autumn Harvest, Winter Holidays and New Year. Each one reskins the whole game and adds seasonal tokens and a 25-step reward track.</li>
+    <li><strong>Gem collection:</strong> emeralds, sapphires, rubies, amethysts and diamonds, tracked by rarity.</li>
+    <li><strong>Three power-ups:</strong> Pickaxe, Shuffle and Undo.</li>
+    <li><strong>28 achievements</strong> on Game Center.</li>
+  </ul>
+
+  <h3>New in 1.6.1 (December 2026)</h3>
+  <ul>
+    <li>Russian, the eighth language.</li>
+    <li>A Daily Gift streak, and a welcome-back gift after a few days away.</li>
+    <li>Optional reminders for the Daily Dig streak, switched on or off in Settings.</li>
+    <li>A guided first level for new players.</li>
+  </ul>
+
+  <h3>How it was made</h3>
+  <p>Art was generated with Gemini, then directed and corrected by hand. Design decisions and direction are human. The game is built in the Godot engine.</p>
+
+  <h2 id="trailer">Trailer</h2>
+  <div class="vertical">
+    <div class="video">
+      <video controls playsinline preload="none" poster="assets/crystal-dig-trailer-vertical-poster.jpg" src="assets/crystal-dig-trailer-vertical.mp4" aria-describedby="trailer-desc">
+        <track kind="subtitles" src="assets/crystal-dig-trailer-vertical.vtt" srclang="en" label="English" default>
+      </video>
+    </div>
+    <div>
+      <p>A 29-second vertical trailer (9:16, 1080 &times; 1920), for Shorts, Reels and TikTok. It has game sound and music and no speech; the English subtitles say what each scene shows. The download carries them as a track you can switch on, and nothing is burned into the picture.</p>
+      <p id="trailer-desc">Gameplay from the Winter Holidays season: the main menu, a Classic board with combo clears, the Magma Heart and Neptune's Anchor boss fights, the solar system map and the layer map of Titan, the seasonal event track and the Daily Dig.</p>
+      <div class="actions">
+        <a class="button" href="assets/crystal-dig-trailer-vertical-1080x1920.mp4" download>Download the trailer (.mp4, 21 MB)</a>
+        <a class="button" href="assets/crystal-dig-trailer-vertical.srt" download>Subtitles (.srt)</a>
+      </div>
+      <p>You are welcome to record, stream and monetise videos of Crystal Dig on any platform. No permission is needed.</p>
+    </div>
+  </div>
+
+  <h2 id="commercial">Commercial: The Support Group</h2>
+  <div class="vertical">
+    <div class="video">
+      <video controls playsinline preload="none" poster="assets/crystal-dig-support-group-vertical-poster.jpg" src="assets/crystal-dig-support-group-vertical.mp4" aria-describedby="commercial-desc"></video>
+    </div>
+    <div>
+      <p>A 19-second vertical commercial (9:16, 1080 &times; 1920) for Shorts, Reels and TikTok. Subtitles are burned in.</p>
+      <p id="commercial-desc">A support group for defeated bosses meets in a church-basement room with folding chairs, a coffee urn and a paper sign that reads &ldquo;Boss Support Group&rdquo;. The Mirror Golem, holding a paper cup, shares: &ldquo;I copied every move they made.&rdquo; The Frost Warden, sitting with his sword, asks: &ldquo;And?&rdquo; The Golem answers: &ldquo;They made better moves.&rdquo; The whole group sits in silence. Then gameplay of a line clear, and the end card: &ldquo;40 bosses. One support group.&rdquo;</p>
+      <div class="actions">
+        <a class="button" href="assets/crystal-dig-support-group-vertical-1080x1920.mp4" download>Download the commercial (.mp4, 18 MB)</a>
+        <a class="button" href="assets/crystal-dig-support-group-vertical.srt" download>Subtitles (.srt)</a>
+      </div>
+    </div>
+  </div>
+
+  <h2 id="screenshots">Screenshots</h2>
+  <p>1290 &times; 2796, from the iPhone version, without captions or device frames. They show the Winter Holidays season, which runs through December. Select a picture for the full-size file.</p>
+  <ul class="shots">
+    <li><a href="assets/crystal-dig-screenshot-01.jpg"><img src="assets/crystal-dig-screenshot-01-thumb.jpg" width="480" height="1040" loading="lazy" alt="The main menu in its winter look: the logo over a snowy mine entrance, with Adventure, Classic and Daily Dig buttons and a high score of 18,430."></a></li>
+    <li><a href="assets/crystal-dig-screenshot-02.jpg"><img src="assets/crystal-dig-screenshot-02-thumb.jpg" width="480" height="1040" loading="lazy" alt="Classic mode: a line clears on a board of dirt and grass blocks, and gems fly up with plus 10 and plus 250 scores."></a></li>
+    <li><a href="assets/crystal-dig-screenshot-03.jpg"><img src="assets/crystal-dig-screenshot-03-thumb.jpg" width="480" height="1040" loading="lazy" alt="Level 50, the Magma Core: the Magma Heart boss glows in the middle of the board, ringed by lava blocks, as a clear scores plus 100."></a></li>
+    <li><a href="assets/crystal-dig-screenshot-04.jpg"><img src="assets/crystal-dig-screenshot-04-thumb.jpg" width="480" height="1040" loading="lazy" alt="Level 346 in Miranda's Frozen Core: gems burst out of an icy board, with a goal of placing 34 blocks."></a></li>
+    <li><a href="assets/crystal-dig-screenshot-05.jpg"><img src="assets/crystal-dig-screenshot-05-thumb.jpg" width="480" height="1040" loading="lazy" alt="Level 400, Neptune's Anchor on Triton: the final boss sits in the centre of a violet board as a ruby scores plus 250."></a></li>
+    <li><a href="assets/crystal-dig-screenshot-06.jpg"><img src="assets/crystal-dig-screenshot-06-thumb.jpg" width="480" height="1040" loading="lazy" alt="The Choose a World screen: Earth and Mars are complete, Venus is the current world, and Mercury and Europa are locked."></a></li>
+    <li><a href="assets/crystal-dig-screenshot-07.jpg"><img src="assets/crystal-dig-screenshot-07-thumb.jpg" width="480" height="1040" loading="lazy" alt="The Daily Dig calendar for December 2026 with a seven-day streak and today's puzzle finished."></a></li>
+    <li><a href="assets/crystal-dig-screenshot-08.jpg"><img src="assets/crystal-dig-screenshot-08-thumb.jpg" width="480" height="1040" loading="lazy" alt="The Winter Holidays event track: a list of snowflake milestones with rewards, some claimed and some ready to claim."></a></li>
+  </ul>
+
+  <h2 id="logos">Logos and key art</h2>
+  <ul class="marks">
+    <li><img src="assets/crystal-dig-logo.png" alt="Crystal Dig: Gem Block Puzzle logo" loading="lazy"><a href="assets/crystal-dig-logo.png" download>Logo (PNG, transparent)</a></li>
+    <li><img src="assets/crystal-dig-logo-winter.png" alt="Crystal Dig logo, Winter Holidays edition, with snowflakes and a gift" loading="lazy"><a href="assets/crystal-dig-logo-winter.png" download>Winter logo (PNG, transparent)</a></li>
+    <li><img src="assets/crystal-dig-icon-1024.png" alt="Crystal Dig app icon: a pickaxe cracking a planet full of gems" loading="lazy"><a href="assets/crystal-dig-icon-1024.png" download>Icon (PNG, 1024 &times; 1024)</a></li>
+    <li><img src="assets/crystal-dig-key-art-winter-thumb.jpg" alt="Winter key art: the logo over a snowy mine entrance strung with lights" loading="lazy"><a href="assets/crystal-dig-key-art-winter-3840x1646.jpg" download>Winter key art (JPG, 3840 &times; 1646)</a></li>
+    <li><img src="assets/crystal-dig-feature-graphic-winter-1024x500.png" alt="Winter Holidays banner with the logo and the event name" loading="lazy"><a href="assets/crystal-dig-feature-graphic-winter-1024x500.png" download>Winter banner (PNG, 1024 &times; 500)</a></li>
+  </ul>
+
+  <h2 id="contact">Contact and coverage</h2>
+  <p>Crystal Dig is free to download, so no review key is needed. For questions, interviews or anything missing from this kit, email <a href="mailto:crystaldig@tacotruckgames.com?subject=Crystal%20Dig%20press">crystaldig@tacotruckgames.com</a>.</p>
+
+  <h2 id="studio">About Taco Truck Games</h2>
+  <p>Taco Truck Games is a small independent studio in Seattle, Washington. Its games include Crystal Dig: Gem Block Puzzle, Stop Santa: Tower Defense and Meow Wars: Card Battle. More at <a href="https://tacotruckgames.com/">tacotruckgames.com</a>.</p>
+
+  <p class="last-updated">Last updated December 8, 2026.</p>
+
+</div>
+
+  <footer class="footer">
+    <p>&copy; 2026 Taco Truck Games, LLC &mdash; Seattle, WA</p>
+    <div>
+      <a href="../">Crystal Dig</a>
+      <a href="../privacy-policy.html">Privacy Policy</a>
+      <a href="../support.html">Support</a>
+    </div>
+  </footer>
+
+</body>
+</html>

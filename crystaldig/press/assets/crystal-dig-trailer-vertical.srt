@@ -1,0 +1,32 @@
+1
+00:00:00,000 --> 00:00:02,500
+Crystal Dig: Gem Block Puzzle
+
+2
+00:00:02,500 --> 00:00:07,000
+Place blocks. Clear rows and columns.
+Collect the gems inside.
+
+3
+00:00:07,000 --> 00:00:11,500
+A boss waits at the bottom of every layer.
+
+4
+00:00:11,500 --> 00:00:16,000
+Beat the Magma Heart at Earth's core.
+
+5
+00:00:16,000 --> 00:00:19,000
+Then keep digging, all the way to level 400.
+
+6
+00:00:19,000 --> 00:00:22,900
+400 levels across 8 worlds.
+
+7
+00:00:22,900 --> 00:00:26,100
+Seasonal events with 25 rewards.
+
+8
+00:00:26,100 --> 00:00:29,100
+And a new Daily Dig puzzle every day.

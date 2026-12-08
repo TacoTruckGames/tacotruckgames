@@ -1,0 +1,29 @@
+CRYSTAL DIG: GEM BLOCK PUZZLE - FACT SHEET
+
+Developer and publisher: Taco Truck Games, LLC (Seattle, Washington, USA)
+Genre: Block puzzle, casual. Single-player.
+Platforms: iPhone and iPad (iOS 15 or later), Android
+Release: February 25, 2026 on the App Store. Current version 1.6.1 (December 2026).
+Price: Free to download and play, with banner and optional rewarded ads and optional
+in-app purchases from $0.99 to $19.99 USD. A one-time $3.99 purchase removes banner ads.
+Languages: English, Spanish, French, German, Japanese, Korean, Russian, Simplified Chinese
+
+Crystal Dig is a block puzzle game with a mining adventure built on top. Drag blocks onto
+the board, fill a row or column to clear it, and collect the gems buried in the blocks.
+Classic mode is endless and plays for a high score. Adventure mode has 400 handcrafted
+levels across 8 worlds and 40 underground layers, from Earth out to Triton, with a boss at
+the bottom of every layer: 40 in all. Daily Dig is one new puzzle a day, the same board for
+every player. Four seasonal events (Halloween, Autumn Harvest, Winter Holidays, New Year)
+reskin the game and add a 25-step reward track.
+
+Art was generated with Gemini, then directed and corrected by hand.
+
+App Store:   https://apps.apple.com/us/app/crystal-dig-gem-block-puzzle/id6758684744
+Google Play: https://play.google.com/store/apps/details?id=com.TacoTruckGames.CrystalDig
+Website:     https://tacotruckgames.com/crystaldig/
+Commercial:  https://tacotruckgames.com/crystaldig/press/#commercial (vertical, 19 s, in this zip)
+Press kit:   https://tacotruckgames.com/crystaldig/press/
+Contact:     crystaldig@tacotruckgames.com
+
+The game is free, so no review key is needed. You are welcome to record, stream and
+monetise videos of Crystal Dig.
