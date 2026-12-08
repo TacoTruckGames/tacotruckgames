@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Stop Santa: Tower Defense - Press Kit</title>
   <link rel="canonical" href="https://tacotruckgames.com/StopSanta/press/">
-  <meta name="description" content="Press kit for Stop Santa: Tower Defense, the remastered Christmas tower defense game from Taco Truck Games. Fact sheet, description, trailer, screenshots, logos and contact.">
+  <meta name="description" content="Press kit for Stop Santa: Tower Defense, the remastered Christmas tower defense game from Taco Truck Games. Fact sheet, description, trailer, commercial, screenshots, logos and contact.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Stop Santa: Tower Defense - Press Kit">
   <meta property="og:description" content="Fact sheet, trailer, screenshots, logos and review key requests for the remastered Christmas tower defense game.">
@@ -34,6 +34,9 @@
     .data-table td:first-child { width: 24%; }
     .video { position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: #000; margin: 6px 0 12px; }
     .video video { width: 100%; height: 100%; display: block; }
+    .vertical { display: grid; grid-template-columns: minmax(0, 340px) 1fr; gap: 20px; align-items: start; margin: 6px 0 12px; }
+    .vertical .video { aspect-ratio: 9 / 16; margin: 0; }
+    @media (max-width: 700px) { .vertical { grid-template-columns: 1fr; } .vertical .video { max-width: 340px; margin: 0 auto; } }
     .shots { list-style: none; margin: 6px 0 1em; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
     .shots li { margin: 0; }
     .shots a { display: block; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); }
@@ -58,6 +61,7 @@
       <li><a href="#facts">Fact sheet</a></li>
       <li><a href="#about">Description</a></li>
       <li><a href="#trailer">Trailer</a></li>
+      <li><a href="#commercial">Commercial</a></li>
       <li><a href="#screenshots">Screenshots</a></li>
       <li><a href="#logos">Logos</a></li>
       <li><a href="#keys">Review keys</a></li>
@@ -72,7 +76,7 @@
   </div>
 
   <div class="actions" style="margin-top:18px">
-    <a class="button primary" href="stop-santa-press-kit.zip" download>Download everything (.zip, 8 MB)</a>
+    <a class="button primary" href="stop-santa-press-kit.zip" download>Download everything (.zip, 27 MB)</a>
     <a class="button" href="mailto:stopsanta@tacotruckgames.com?subject=Stop%20Santa%20review%20key">Request a review key</a>
   </div>
 
@@ -132,6 +136,21 @@
     <a class="button" href="https://youtu.be/iUgVLfPo9Uk">Watch on YouTube</a>
     <a class="button" href="../images/stop-santa-trailer.mp4" download>Download the trailer (.mp4, 15 MB)</a>
   </div>
+
+  <h2 id="commercial">Commercial: Breaking News</h2>
+  <div class="vertical">
+    <div class="video">
+      <video controls playsinline preload="none" poster="assets/stop-santa-breaking-news-vertical-poster.jpg" src="assets/stop-santa-breaking-news-vertical.mp4" aria-describedby="commercial-desc"></video>
+    </div>
+    <div>
+      <p>A 34-second vertical commercial (9:16, 1080 &times; 1920) for Shorts, Reels and TikTok. Subtitles are burned in.</p>
+      <p id="commercial-desc">A daytime TV ad for dog diapers is cut off by breaking news. A penguin reporter in a trench coat stands in the snow at the North Pole while elf soldiers march past and a giant Santa looms over the horizon. He yells that Santa has officially lost it and that officials are urging citizens to build defense towers, a lot of them, over gameplay of towers holding back a horde. A giant boot crashes down beside him. &ldquo;Back to you, Linda!&rdquo;</p>
+      <div class="actions">
+        <a class="button" href="assets/stop-santa-breaking-news-vertical.mp4" download>Download the commercial (.mp4, 18 MB)</a>
+        <a class="button" href="assets/stop-santa-breaking-news-vertical.srt" download>Subtitles (.srt)</a>
+      </div>
+    </div>
+  </div>
   <p>You are welcome to record, stream and monetise videos of Stop Santa on any platform. No permission is needed.</p>
 
   <h2 id="screenshots">Screenshots</h2>
@@ -163,7 +182,7 @@
   <h2 id="studio">About Taco Truck Games</h2>
   <p>Taco Truck Games is a small independent studio in Seattle, Washington. Its games include Stop Santa: Tower Defense, Meow Wars: Card Battle and Crystal Dig. More at <a href="https://tacotruckgames.com/">tacotruckgames.com</a>.</p>
 
-  <p class="last-updated">Last updated December 6, 2026.</p>
+  <p class="last-updated">Last updated December 8, 2026.</p>
 
 </div>
 
