@@ -12,7 +12,7 @@
   <meta property="og:image" content="https://tacotruckgames.com/depthsofruin/images/image_metadata_tag.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="The Depths of Ruin title screen: the Berserker beside a campfire in front of a snowbound barrow door">
+  <meta property="og:image:alt" content="The Depths of Ruin title screen: the Berserker and the Barrow Champion frozen mid-blow in a ring of fire">
   <meta property="og:url" content="https://tacotruckgames.com/depthsofruin/">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Depths of Ruin">
@@ -621,13 +621,16 @@
       margin-top: 44px;
       padding: 22px;
       border-radius: var(--radius);
-      background: rgba(11,10,14,0.55);
+      background:
+        linear-gradient(90deg, rgba(9,6,8,0.55) 0%, rgba(9,6,8,0.78) 50%, rgba(9,6,8,0.9) 100%),
+        url("media/title-bg.jpg") center / cover no-repeat;
       border: 1px solid var(--line);
     }
 
     .story-strip .clip { aspect-ratio: 16 / 9; }
     .story-strip h3 { font-size: 1.25em; color: #fff; letter-spacing: 0.03em; margin-bottom: 8px; }
-    .story-strip p { color: #cfc6b4; }
+    .story-strip p { color: #e2d7c3; text-shadow: 0 1px 3px rgba(0,0,0,0.8); }
+    .story-strip h3 { text-shadow: 0 2px 6px rgba(0,0,0,0.85); }
 
     /* ── Behind the scenes ── */
     .making { padding: 92px 0 84px; }
@@ -797,6 +800,7 @@
     .turn-grid .clip { aspect-ratio: 1 / 1; background: #15141b; }
     .turn-grid figcaption { margin-top: 6px; font-size: 0.84em; color: var(--muted); text-align: center; }
 
+    .grid-3 .clip { aspect-ratio: 16 / 9; }
     .anim .clip { aspect-ratio: 2 / 1; background: #15141b; max-width: 960px; }
     .grid-3 .shot img { aspect-ratio: 16 / 9; object-fit: cover; }
 
@@ -960,6 +964,7 @@
       .area.hub { grid-column: span 2; grid-row: auto; aspect-ratio: 16 / 9; }
       .hero-row { grid-template-columns: repeat(2, 1fr); }
       .foes-layout, .story-strip { grid-template-columns: 1fr; }
+      .story-strip { background: linear-gradient(180deg, rgba(9,6,8,0.5) 0%, rgba(9,6,8,0.88) 60%), url("media/title-bg.jpg") center / cover no-repeat; }
       .turn-grid { grid-template-columns: repeat(3, 1fr); }
       .vfx-grid { grid-template-columns: 1fr 1fr; }
       .vfx-grid figure:last-child { grid-column: span 2; }
@@ -1090,7 +1095,7 @@
     <p class="lead" style="margin-bottom:24px">Captured from the game as it runs today. Select one to see it full size.</p>
     <div class="carousel" data-gallery>
       <a href="media/shots/screenshot-12.jpg"><img src="media/shots/thumbs/screenshot-12.jpg" width="1040" height="586" loading="lazy" decoding="async" alt="The Berserker in a pack of barrow brutes in the Ruined Keep, a warning ring on the floor"></a>
-      <a href="media/shots/screenshot-01.jpg"><img src="media/shots/thumbs/screenshot-01.jpg" width="1040" height="586" loading="lazy" decoding="async" alt="The title screen with the bronze Depths of Ruin logo: the Berserker by a fire at a snowbound barrow door"></a>
+      <a href="media/shots/screenshot-01.jpg"><img src="media/shots/thumbs/screenshot-01.jpg" width="1040" height="586" loading="lazy" decoding="async" alt="The title screen with the bronze Depths of Ruin logo and menu: the Jötunn\'s maul against the Barrow King, frozen mid-blow"></a>
       <a href="media/shots/screenshot-03.jpg"><img src="media/shots/thumbs/screenshot-03.jpg" width="1040" height="586" loading="lazy" decoding="async" alt="The Barrow King climbs out of his sarcophagus as the Berserker enters the throne room"></a>
       <a href="media/shots/screenshot-13.jpg"><img src="media/shots/thumbs/screenshot-13.jpg" width="1040" height="586" loading="lazy" decoding="async" alt="A frozen title scene: the Berserker's axe comes down among draugr in the Ruined Keep"></a>
       <a href="media/shots/screenshot-11.jpg"><img src="media/shots/thumbs/screenshot-11.jpg" width="1040" height="586" loading="lazy" decoding="async" alt="The Barrow Champion in the candlelit Deep Crypt, a ring of fire on the floor"></a>
@@ -1102,7 +1107,6 @@
       <a href="media/shots/screenshot-07.jpg"><img src="media/shots/thumbs/screenshot-07.jpg" width="1040" height="586" loading="lazy" decoding="async" alt="The Valkyrie surrounded by brutes in the Ruined Keep, a warning ring at her feet"></a>
       <a href="media/shots/screenshot-04.jpg"><img src="media/shots/thumbs/screenshot-04.jpg" width="1040" height="586" loading="lazy" decoding="async" alt="Highland Gate: the Valkyrie beside a ruined arch on mossy cobbles"></a>
       <a href="media/shots/screenshot-08.jpg"><img src="media/shots/thumbs/screenshot-08.jpg" width="1040" height="586" loading="lazy" decoding="async" alt="Autumn Woods: the Valkyrie fighting on the forest path"></a>
-      <a href="media/shots/screenshot-14.jpg"><img src="media/shots/thumbs/screenshot-14.jpg" width="1040" height="586" loading="lazy" decoding="async" alt="A frozen title scene with the menu: the Jötunn's maul against the Barrow King"></a>
       <a href="media/shots/ui-hud-full.jpg"><img src="media/shots/thumbs/ui-hud-full.jpg" width="1040" height="586" loading="lazy" decoding="async" alt="The in-game HUD in a fight in the Ruined Keep: health and rage orbs, the skill bar, a damage number and the minimap"></a>
       <a href="media/shots/ui-pick.jpg"><img src="media/shots/thumbs/ui-pick.jpg" width="1040" height="586" loading="lazy" decoding="async" alt="The Hero Stone: choosing between the Berserker, Valkyrie, Seiðkona and Jötunn"></a>
       <a href="media/shots/ui-bag-full.jpg"><img src="media/shots/thumbs/ui-bag-full.jpg" width="1040" height="586" loading="lazy" decoding="async" alt="The Bag: equipped gear, a full inventory grid and an item compared with what is worn"></a>
@@ -1257,10 +1261,10 @@
     <div class="wrap">
       <span class="kicker">The title screen</span>
       <h2 id="titles-title">Title Screens</h2>
-      <p class="lead">The title screen is live 3D, and it changes with every launch: the hero waiting by a fire at the barrow door, or one of four battle scenes frozen mid-blow.</p>
+      <p class="lead">The title screen is live 3D and changes between launches: a battle frozen mid-blow behind the logo and menu. These are four of them.</p>
       <div class="story-strip">
         <div class="clip" tabindex="0">
-          <video muted loop playsinline preload="none" data-poster="media/title.jpg" width="960" height="540" data-loop aria-label="The live 3D title screen: the Berserker by the fire at the barrow door"><source src="media/title.mp4" type="video/mp4"></video>
+          <video muted loop playsinline preload="none" data-poster="media/title.jpg" width="960" height="540" data-loop aria-label="The live 3D title screen: the logo and menu over the Berserker and the Barrow Champion in a ring of fire"><source src="media/title.mp4" type="video/mp4"></video>
           <span class="live" aria-hidden="true">Loop</span>
         </div>
         <div>
@@ -1375,9 +1379,9 @@
         <article class="step anim">
           <span class="step-num" aria-hidden="true">4</span>
           <h3>Animation</h3>
-          <p>Clips are directed and checked on the bare skeleton and on the finished model side by side. Hero weapons are rigged with a <strong>two-hand grip solved at runtime</strong>, so both hands stay on a two-handed weapon while the body animates.</p>
+          <p>Clips are directed and checked on the bare skeleton and on the finished model side by side; here the Berserker stands with his axe on his shoulder, then breaks into a run. Hero weapons are rigged with a <strong>two-hand grip solved at runtime</strong>, so both hands stay on a two-handed weapon while the body animates.</p>
           <div class="clip">
-            <video muted loop playsinline preload="none" data-poster="media/bts/berserker_anim_side_by_side.jpg" width="1440" height="720" data-loop data-autoplay aria-label="Berserker animation: skeleton on the left, textured model on the right"><source src="media/bts/berserker_anim_side_by_side.mp4" type="video/mp4"></video>
+            <video muted loop playsinline preload="none" data-poster="media/bts/berserker_anim_side_by_side.jpg" width="1440" height="720" data-loop data-autoplay aria-label="Berserker animation, standing then running: skeleton on the left, textured model on the right"><source src="media/bts/berserker_anim_side_by_side.mp4" type="video/mp4"></video>
             <span class="tag l">Skeleton</span><span class="tag r">Textured</span>
           </div>
         </article>
@@ -1393,7 +1397,7 @@
           <div class="grid-3" data-gallery>
             <figure><a class="shot" href="media/bts/kit-review-kit-sheet.jpg" data-caption="Kit review sheet: walls, arches, pillars, floors and rubble, each labelled"><img src="media/bts/kit-review-kit-sheet.jpg" width="1920" height="1200" loading="lazy" decoding="async" alt="A labelled kit review sheet of walls, arches, pillars, floors and rubble"></a><figcaption class="cap">Review sheet, every piece labelled.</figcaption></figure>
             <figure><a class="shot" href="media/bts/kit-review-kit-room.jpg" data-caption="A test room built from kit pieces"><img src="media/bts/kit-review-kit-room.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="A test room assembled from kit pieces, lit by braziers"></a><figcaption class="cap">A test room snapped together.</figcaption></figure>
-            <figure><a class="shot" href="media/bts/kit-review-kit-room-close.jpg" data-caption="The same test room, closer"><img src="media/bts/kit-review-kit-room-close.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="The test room up close, snow on the wall tops and brazier light on the floor"></a><figcaption class="cap">The same room, closer.</figcaption></figure>
+            <figure><div class="clip"><video muted loop playsinline preload="none" data-poster="media/bts/kit-room-in-game.jpg" width="1280" height="720" data-loop data-autoplay aria-label="The Barrow King's hall in the game, built from the same kit: fog, snow and brazier light while the Berserker fights the King"><source src="media/bts/kit-room-in-game.mp4" type="video/mp4"></video><span class="live" aria-hidden="true">Loop</span></div><figcaption class="cap">The same kit in play: lit, with weather, fire and the dead.</figcaption></figure>
           </div>
         </article>
 
