@@ -283,6 +283,16 @@ a { color: #ffd166; }
 
 @keyframes kb { to { transform: scale(1.06); } }
 
+/* A looping banner video fills the art box like an image (no slow zoom: it already moves). */
+.panel-art > video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--art-pos);
+}
+
 .panel-art::after {
   content: "";
   position: absolute;

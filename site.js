@@ -18,14 +18,48 @@
 
   function panelOf(id) { return document.getElementById('panel-' + id); }
 
-  /* Non-default panels keep their images in data-src so nothing loads until first selection. */
+  /* Non-default panels keep their images in data-src so nothing loads until first selection.
+     A <video> only gets its poster here; its source waits for syncArtVideos (below), so
+     a video is fetched only once its panel is actually shown. */
   function hydrate(panel) {
     if (panel.getAttribute('data-hydrated')) return;
     panel.setAttribute('data-hydrated', '1');
     Array.prototype.forEach.call(panel.querySelectorAll('[data-src]'), function (img) {
+      if (img.tagName === 'VIDEO') {
+        if (img.getAttribute('data-poster')) img.setAttribute('poster', img.getAttribute('data-poster'));
+        return;
+      }
       img.setAttribute('src', img.getAttribute('data-src'));
       img.removeAttribute('data-src');
     });
+  }
+
+  /* Banner videos (.panel-art video): play only while their panel is the active one and the
+     banner is on screen; pause otherwise. Reduced motion keeps the poster. */
+  var artVideos = Array.prototype.slice.call(document.querySelectorAll('.panel-art video'));
+  function syncArtVideos() {
+    artVideos.forEach(function (v) {
+      var p = v.closest('.panel');
+      var want = !!p && current && p.id === 'panel-' + current && !p.hidden &&
+                 v.getAttribute('data-in-view') !== '0' && !reduce.matches;
+      if (want) {
+        if (v.getAttribute('data-src')) {
+          if (v.getAttribute('data-poster')) v.setAttribute('poster', v.getAttribute('data-poster'));
+          v.setAttribute('src', v.getAttribute('data-src'));
+          v.removeAttribute('data-src');
+        }
+        if (v.paused) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+      } else if (!v.paused) {
+        v.pause();
+      }
+    });
+  }
+  if (artVideos.length && 'IntersectionObserver' in window) {
+    var artIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { en.target.setAttribute('data-in-view', en.isIntersecting ? '1' : '0'); });
+      syncArtVideos();
+    });
+    artVideos.forEach(function (v) { artIO.observe(v); });
   }
 
   function setTabStates(id) {
@@ -86,6 +120,7 @@
       fitStage(id);
       scrollToPanel(id, opts.smooth !== false);
       revealTab(id, true);
+      syncArtVideos();
       if (opts.focus && tab) tab.focus({ preventScroll: true });
       return;
     }
@@ -113,6 +148,7 @@
       current = id;
       setActiveProject(id);
     }
+    syncArtVideos();
     if (opts.focus && tab) tab.focus({ preventScroll: true });
   }
 
@@ -177,6 +213,7 @@
           setTabStates(id);
           revealTab(id, true);
           history.replaceState(null, '', '#' + id);
+          syncArtVideos();
         }
         fitStage(current);
       }, 120);
@@ -196,6 +233,7 @@
       var cp = panelOf(current);
       if (cp) hydrate(cp);
     }
+    syncArtVideos();
   }
   if (narrow.addEventListener) narrow.addEventListener('change', onModeChange);
   else if (narrow.addListener) narrow.addListener(onModeChange);
