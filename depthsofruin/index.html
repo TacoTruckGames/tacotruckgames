@@ -201,6 +201,8 @@
       backdrop-filter: blur(4px);
     }
 
+    .chips li.steam { display: inline-flex; align-items: center; gap: 7px; }
+    .chips li.steam img { width: 18px; height: 18px; }
     .chips li.on { color: #1a0b02; background: var(--ember); border-color: transparent; font-weight: 600; }
 
     .stores {
@@ -1074,16 +1076,9 @@
     <ul class="chips" aria-label="Status">
       <li class="on">In production</li>
       <li>Controller support</li>
+      <!-- When the store page exists, wrap this chip's contents in <a href="STORE_URL">. -->
+      <li class="steam"><img src="images/store-steam.svg" width="18" height="18" alt="">Coming soon to Steam</li>
     </ul>
-    <div class="stores">
-      <span class="stores-label" id="stores-label">Coming to</span>
-      <!-- The Steam URL goes here once the store page exists. To link it, turn its
-           <span class="store"> into <a class="store" href="STORE_URL"> (and the closing </span> into </a>),
-           e.g. https://store.steampowered.com/app/<APP_ID>/Depths_of_Ruin/ -->
-      <ul class="store-list" aria-labelledby="stores-label">
-        <li><span class="store"><img src="images/store-steam.svg" width="34" height="34" alt="Steam"><span class="store-text"><b>Steam</b><small>PC</small></span></span></li>
-      </ul>
-    </div>
     <div class="cta-row">
       <a class="btn-ghost" href="#making-of">How it is made</a>
     </div>
@@ -1461,7 +1456,7 @@
       <span class="stores-label" aria-hidden="true">Coming to</span>
       <!-- The Steam URL goes here too once the store page exists (see the note in the hero). -->
       <ul class="store-list" aria-label="Coming to">
-        <li><span class="store"><img src="images/store-steam.svg" width="34" height="34" alt="Steam"><span class="store-text"><b>Steam</b><small>PC</small></span></span></li>
+        <li><span class="store"><img src="images/store-steam.svg" width="34" height="34" alt="Steam"><span class="store-text"><b>Steam</b></span></span></li>
       </ul>
     </div>
     <div class="cta-row">
