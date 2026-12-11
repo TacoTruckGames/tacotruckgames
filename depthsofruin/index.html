@@ -149,12 +149,24 @@
     .lead, .hero-tagline { text-wrap: balance; }
 
     .hero-tagline {
-      font-size: 1.32em;
-      line-height: 1.45;
-      color: #fff;
-      max-width: 660px;
-      margin: 0 auto 22px;
-      text-shadow: 0 2px 14px rgba(0,0,0,0.95), 0 0 30px rgba(0,0,0,0.8);
+      font-family: "Cinzel", serif;
+      font-size: 1.42em;
+      font-weight: 600;
+      line-height: 1.5;
+      letter-spacing: 0.04em;
+      color: #ecd9ae;
+      max-width: 640px;
+      margin: 0 auto 24px;
+      text-shadow: 0 2px 3px rgba(0,0,0,0.9), 0 2px 18px rgba(0,0,0,0.95), 0 0 34px rgba(0,0,0,0.8);
+    }
+    @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+      .hero-tagline {
+        background: linear-gradient(180deg, #f6e7c2 0%, #e2c58a 55%, #c9a462 100%);
+        -webkit-background-clip: text; background-clip: text;
+        -webkit-text-fill-color: transparent;
+        text-shadow: none;
+        filter: drop-shadow(0 2px 2px rgba(0,0,0,0.95)) drop-shadow(0 0 14px rgba(0,0,0,0.85));
+      }
     }
 
     .chips {
@@ -178,6 +190,48 @@
     }
 
     .chips li.on { color: #1a0b02; background: var(--ember); border-color: transparent; font-weight: 600; }
+
+    .stores {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin: 0 auto 22px;
+    }
+    .stores-label {
+      font-family: "Cinzel", serif;
+      font-size: 0.82em;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold-2);
+      text-shadow: 0 2px 10px rgba(0,0,0,0.9);
+    }
+    .store-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      list-style: none;
+    }
+    .store {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 9px 18px 9px 12px;
+      border-radius: 12px;
+      text-align: left;
+      color: #fff;
+      text-decoration: none;
+      background: rgba(11,10,14,0.66);
+      border: 1px solid rgba(201,168,76,0.4);
+      backdrop-filter: blur(4px);
+    }
+    a.store:hover, a.store:focus-visible { border-color: var(--gold-2); }
+    .store img { width: auto; height: 34px; flex: 0 0 auto; }
+    .store-text { display: flex; flex-direction: column; line-height: 1.2; }
+    .store-text b { font-size: 0.98em; font-weight: 600; }
+    .store-text small { font-size: 0.78em; color: #cfc6b4; }
 
     .cta-row {
       display: flex;
@@ -533,52 +587,8 @@
     .champion h4 { font-family: "Cinzel", serif; color: var(--gold-2); font-size: 1.02em; letter-spacing: 0.03em; }
     .champion p { color: var(--muted); font-size: 0.92em; margin: 2px 0 0; }
 
-    /* ── Features ── */
-    .feature-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-    }
-
-    .feature-card {
-      position: relative;
-      padding: 24px 24px 22px 26px;
-      border-radius: var(--radius);
-      background: rgba(11,10,14,0.55);
-      border: 1px solid var(--line);
-      transition: border-color 0.25s, transform 0.25s;
-    }
-
-    .feature-card::before {
-      content: "";
-      position: absolute;
-      left: 0; top: 22px; bottom: 22px;
-      width: 3px;
-      border-radius: 0 3px 3px 0;
-      background: linear-gradient(to bottom, var(--ember-2), rgba(232,134,58,0));
-    }
-
-    .feature-card:hover { border-color: rgba(232,134,58,0.4); transform: translateY(-3px); }
-
-    .feature-card h3 {
-      font-size: 0.98em;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 8px;
-    }
-
-    .feature-card p { color: #cfc6b4; font-size: 0.95em; }
-
-    .ui-grid {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 16px;
-      margin-top: 40px;
-    }
-
-    .ui-grid figure { grid-column: span 2; }
-    .ui-grid figure.w3 { grid-column: span 3; }
+    /* ── Title screens ── */
+    .title-grid { grid-template-columns: repeat(2, 1fr); margin-top: 32px; }
 
     .shot {
       display: block;
@@ -854,19 +864,6 @@
     .client-cta .display { font-size: 1.7em; font-weight: 600; color: #fff; line-height: 1.3; margin-bottom: 10px; }
     .client-cta p { color: var(--muted); max-width: 640px; margin: 0 auto 24px; }
 
-    /* ── GIFs ── */
-    .gif-row {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 14px;
-    }
-
-    .gif-row figure { text-align: center; }
-    .gif-row .shot { cursor: pointer; }
-    .gif-row img { aspect-ratio: 420 / 236; object-fit: cover; }
-    .gif-row figcaption { margin-top: 8px; font-size: 0.86em; color: var(--text); }
-    .gif-row figcaption a { display: inline-block; margin-top: 2px; font-size: 0.92em; color: var(--ember-2); }
-
     /* ── Closing ── */
     .cta {
       position: relative;
@@ -962,12 +959,10 @@
       .area-grid { grid-template-columns: repeat(2, 1fr); }
       .area.hub { grid-column: span 2; grid-row: auto; aspect-ratio: 16 / 9; }
       .hero-row { grid-template-columns: repeat(2, 1fr); }
-      .feature-grid { grid-template-columns: repeat(2, 1fr); }
       .foes-layout, .story-strip { grid-template-columns: 1fr; }
       .turn-grid { grid-template-columns: repeat(3, 1fr); }
       .vfx-grid { grid-template-columns: 1fr 1fr; }
       .vfx-grid figure:last-child { grid-column: span 2; }
-      .gif-row { grid-template-columns: repeat(3, 1fr); }
     }
 
     @media (max-width: 700px) {
@@ -978,14 +973,15 @@
       .hero h1 { font-size: 0.86em; letter-spacing: 0.2em; }
       .hero-tagline { font-size: 1.12em; }
       .chips li { font-size: 0.8em; padding: 4px 11px; }
+      .store-list { gap: 8px; }
+      .store { padding: 7px 13px 7px 9px; gap: 9px; }
+      .store img { height: 28px; }
+      .store-text b { font-size: 0.9em; }
       .reel { margin-top: 32px; border-radius: 12px; }
       .carousel { padding: 8px 20px 20px; gap: 14px; }
       .carousel a { width: 300px; }
-      .area-grid, .feature-grid, .grid-2, .grid-3, .ship-grid { grid-template-columns: 1fr; }
+      .area-grid, .grid-2, .grid-3, .ship-grid { grid-template-columns: 1fr; }
       .area.hub { grid-column: auto; }
-      .ui-grid { grid-template-columns: 1fr 1fr; }
-      .ui-grid figure, .ui-grid figure.w3 { grid-column: span 1; }
-      .ui-grid figure.w3 { grid-column: span 2; }
       .stat-row { grid-template-columns: repeat(2, 1fr); }
       .stat b { font-size: 1.7em; }
       .step { padding-left: 0; padding-bottom: 52px; }
@@ -994,12 +990,10 @@
       .step h3 { font-size: 1.22em; padding-top: 0; }
       .stages { grid-template-columns: repeat(2, 1fr); gap: 8px; }
       .turn-grid { grid-template-columns: repeat(2, 1fr); }
-      .ui-grid figure:last-child { grid-column: span 2; }
       .screenshots .lead { padding: 0 20px; }
       .champion { grid-template-columns: 120px 1fr; }
       .client-cta { padding: 30px 20px; }
       .client-cta .display, .cta .display { font-size: 1.35em; }
-      .gif-row { grid-template-columns: repeat(2, 1fr); }
       .lightbox { padding: 64px 12px 20px; }
       .lightbox .lb-prev, .lightbox .lb-next { top: auto; bottom: 16px; transform: none; }
     }
@@ -1012,7 +1006,7 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .coming::before { animation: none; }
-      .area, .hero-card, .feature-card, .shot, .carousel a { transition: none; }
+      .area, .hero-card, .shot, .carousel a { transition: none; }
     }
   </style>
 </head>
@@ -1057,19 +1051,25 @@
 
   <!-- Hero -->
   <header class="hero">
-    <img src="images/logo-500.webp" srcset="images/logo-500.webp 500w, images/logo-1000.webp 1000w" sizes="(max-width: 700px) 320px, 480px" alt="Depths of Ruin" class="hero-logo" width="500" height="279" fetchpriority="high">
+    <img src="images/logo-500.webp" srcset="images/logo-500.webp 500w, images/logo-1000.webp 1000w" sizes="(max-width: 700px) 320px, 480px" alt="Depths of Ruin" class="hero-logo" width="500" height="328" fetchpriority="high">
     <h1>A Norse Action RPG in Full 3D</h1>
-    <p class="hero-tagline">Fight the dead from a snowbound village to the Barrow King's throne, through snow, rain and storm, under a fixed isometric camera.</p>
+    <p class="hero-tagline">Fight the dead from a snowbound village to the Barrow King's throne, through snow, rain and storm.</p>
     <ul class="chips" aria-label="Status">
       <li class="on">In production</li>
-      <li>PC / Steam first</li>
-      <li>iOS and Android in testing</li>
       <li>Controller support</li>
     </ul>
+    <div class="stores">
+      <span class="stores-label" id="stores-label">Coming to</span>
+      <!-- Store URLs go here once each store page exists. To link a store, turn its
+           <span class="store"> into <a class="store" href="STORE_URL"> (and the closing </span> into </a>),
+           e.g. https://store.steampowered.com/app/<APP_ID>/Depths_of_Ruin/ -->
+      <ul class="store-list" aria-labelledby="stores-label">
+        <li><span class="store"><img src="images/store-steam.svg" width="34" height="34" alt="Steam"><span class="store-text"><b>Steam</b><small>PC, first</small></span></span></li>
+        <li><span class="store"><img src="images/store-app-store.svg" width="34" height="34" alt="App Store"><span class="store-text"><b>App Store</b><small>iOS, in testing</small></span></span></li>
+        <li><span class="store"><img src="images/store-google-play.svg" width="31" height="34" alt="Google Play"><span class="store-text"><b>Google Play</b><small>Android, in testing</small></span></span></li>
+      </ul>
+    </div>
     <div class="cta-row">
-      <!-- Steam store URL goes here once the store page exists: turn this status into a
-           link, e.g. <a class="..." href="https://store.steampowered.com/app/<APP_ID>/Depths_of_Ruin/">Wishlist on Steam</a> -->
-      <span class="coming">Coming to Steam</span>
       <a class="btn-ghost" href="#making-of">How it is made</a>
     </div>
     <div class="reel">
@@ -1089,16 +1089,23 @@
     <h2 id="shots-title">Screenshots</h2>
     <p class="lead" style="margin-bottom:24px">Captured from the game as it runs today. Select one to see it full size.</p>
     <div class="carousel" data-gallery>
-      <a href="media/shots/screenshot-12.jpg"><img src="media/shots/thumbs/screenshot-12.jpg" width="1040" height="586" loading="lazy" decoding="async" alt="The Berserker surrounded by barrow brutes in the Ruined Keep, with red attack marks on the floor"></a>
-      <a href="media/shots/screenshot-01.jpg"><img src="media/shots/thumbs/screenshot-01.jpg" width="1040" height="586" loading="lazy" decoding="async" alt="The live 3D title screen: the Berserker beside a campfire before a snowbound barrow door"></a>
-      <a href="media/shots/screenshot-11.jpg"><img src="media/shots/thumbs/screenshot-11.jpg" width="1040" height="586" loading="lazy" decoding="async" alt="A ring of fire in the candlelit Deep Crypt, a hulking armoured foe closing in"></a>
-      <a href="media/shots/screenshot-05.jpg"><img src="media/shots/thumbs/screenshot-05.jpg" width="1040" height="586" loading="lazy" decoding="async" alt="Storm Bridge: a walled stone span in the rain, braziers lit, the dead closing in"></a>
-      <a href="media/shots/screenshot-06.jpg"><img src="media/shots/thumbs/screenshot-06.jpg" width="1040" height="586" loading="lazy" decoding="async" alt="Snow Ruins: telegraphed attacks crossing the snow under long tree shadows"></a>
-      <a href="media/shots/screenshot-10.jpg"><img src="media/shots/thumbs/screenshot-10.jpg" width="1040" height="586" loading="lazy" decoding="async" alt="Old Town Yard: a fight among timbered houses, crates and hanging laundry"></a>
-      <a href="media/shots/screenshot-09.jpg"><img src="media/shots/thumbs/screenshot-09.jpg" width="1040" height="586" loading="lazy" decoding="async" alt="Rain Moor: fire and frost burst around a foe on a rain-soaked path"></a>
+      <a href="media/shots/screenshot-12.jpg"><img src="media/shots/thumbs/screenshot-12.jpg" width="1040" height="586" loading="lazy" decoding="async" alt="The Berserker in a pack of barrow brutes in the Ruined Keep, a warning ring on the floor"></a>
+      <a href="media/shots/screenshot-01.jpg"><img src="media/shots/thumbs/screenshot-01.jpg" width="1040" height="586" loading="lazy" decoding="async" alt="The title screen with the bronze Depths of Ruin logo: the Berserker by a fire at a snowbound barrow door"></a>
+      <a href="media/shots/screenshot-03.jpg"><img src="media/shots/thumbs/screenshot-03.jpg" width="1040" height="586" loading="lazy" decoding="async" alt="The Barrow King climbs out of his sarcophagus as the Berserker enters the throne room"></a>
+      <a href="media/shots/screenshot-13.jpg"><img src="media/shots/thumbs/screenshot-13.jpg" width="1040" height="586" loading="lazy" decoding="async" alt="A frozen title scene: the Berserker's axe comes down among draugr in the Ruined Keep"></a>
+      <a href="media/shots/screenshot-11.jpg"><img src="media/shots/thumbs/screenshot-11.jpg" width="1040" height="586" loading="lazy" decoding="async" alt="The Barrow Champion in the candlelit Deep Crypt, a ring of fire on the floor"></a>
+      <a href="media/shots/screenshot-05.jpg"><img src="media/shots/thumbs/screenshot-05.jpg" width="1040" height="586" loading="lazy" decoding="async" alt="Storm Bridge: the Berserker fighting the dead on a walled span in the rain"></a>
+      <a href="media/shots/screenshot-06.jpg"><img src="media/shots/thumbs/screenshot-06.jpg" width="1040" height="586" loading="lazy" decoding="async" alt="Snow Ruins: the Jötunn fighting in the snow, attack marks on the ground"></a>
+      <a href="media/shots/screenshot-10.jpg"><img src="media/shots/thumbs/screenshot-10.jpg" width="1040" height="586" loading="lazy" decoding="async" alt="Old Town Yard: the Valkyrie fighting among timbered houses and crates"></a>
+      <a href="media/shots/screenshot-09.jpg"><img src="media/shots/thumbs/screenshot-09.jpg" width="1040" height="586" loading="lazy" decoding="async" alt="Rain Moor: the Seiðkona's frost bursts around her on a rain-soaked path"></a>
       <a href="media/shots/screenshot-02.jpg"><img src="media/shots/thumbs/screenshot-02.jpg" width="1040" height="586" loading="lazy" decoding="async" alt="Hallstead: the Berserker by the rune circle in the snowbound village"></a>
-      <a href="media/shots/screenshot-07.jpg"><img src="media/shots/thumbs/screenshot-07.jpg" width="1040" height="586" loading="lazy" decoding="async" alt="An archer's red aim line locks onto the Berserker in the Ruined Keep"></a>
-      <a href="media/shots/screenshot-04.jpg"><img src="media/shots/thumbs/screenshot-04.jpg" width="1040" height="586" loading="lazy" decoding="async" alt="Highland Gate: the Valkyrie on mossy cobbles between ruined walls"></a>
+      <a href="media/shots/screenshot-07.jpg"><img src="media/shots/thumbs/screenshot-07.jpg" width="1040" height="586" loading="lazy" decoding="async" alt="The Valkyrie surrounded by brutes in the Ruined Keep, a warning ring at her feet"></a>
+      <a href="media/shots/screenshot-04.jpg"><img src="media/shots/thumbs/screenshot-04.jpg" width="1040" height="586" loading="lazy" decoding="async" alt="Highland Gate: the Valkyrie beside a ruined arch on mossy cobbles"></a>
+      <a href="media/shots/screenshot-08.jpg"><img src="media/shots/thumbs/screenshot-08.jpg" width="1040" height="586" loading="lazy" decoding="async" alt="Autumn Woods: the Valkyrie fighting on the forest path"></a>
+      <a href="media/shots/screenshot-14.jpg"><img src="media/shots/thumbs/screenshot-14.jpg" width="1040" height="586" loading="lazy" decoding="async" alt="A frozen title scene with the menu: the Jötunn's maul against the Barrow King"></a>
+      <a href="media/shots/ui-hud-full.jpg"><img src="media/shots/thumbs/ui-hud-full.jpg" width="1040" height="586" loading="lazy" decoding="async" alt="The in-game HUD in a fight in the Ruined Keep: health and rage orbs, the skill bar, a damage number and the minimap"></a>
+      <a href="media/shots/ui-pick.jpg"><img src="media/shots/thumbs/ui-pick.jpg" width="1040" height="586" loading="lazy" decoding="async" alt="The Hero Stone: choosing between the Berserker, Valkyrie, Seiðkona and Jötunn"></a>
+      <a href="media/shots/ui-bag-full.jpg"><img src="media/shots/thumbs/ui-bag-full.jpg" width="1040" height="586" loading="lazy" decoding="async" alt="The Bag: equipped gear, a full inventory grid and an item compared with what is worn"></a>
     </div>
     <p class="hint">Drag or scroll to browse.</p>
   </section>
@@ -1222,19 +1229,19 @@
       <p class="lead">The barrows have emptied. Every attack worth fearing is marked in red on the ground before it lands.</p>
       <div class="foes-layout">
         <div class="clip" tabindex="0">
-          <video muted loop playsinline preload="none" data-poster="media/boss-barrow-king.jpg" width="960" height="540" data-loop data-autoplay aria-label="The Barrow King fight in the Ruined Keep"><source src="media/boss-barrow-king.mp4" type="video/mp4"></video>
+          <video muted loop playsinline preload="none" data-poster="media/boss-barrow-king.jpg" width="960" height="540" data-loop data-autoplay aria-label="The Barrow King rises from his sarcophagus in the Ruined Keep and the fight begins"><source src="media/boss-barrow-king.mp4" type="video/mp4"></video>
           <span class="live" aria-hidden="true">Loop</span>
         </div>
         <div class="boss-text">
           <h3>The Barrow King</h3>
           <p class="where">Boss &middot; The Ruined Keep</p>
-          <p>He holds the throne of the Ruined Keep. Every blow is drawn on the floor first, a sweeping cone or a wide ring, so the fight is won by reading the ground.</p>
+          <p>He sleeps in a sarcophagus before the throne of the Ruined Keep and climbs out when you cross into his hall. Every blow is drawn on the floor first, a sweeping cone or a wide ring, so the fight is won by reading the ground.</p>
           <ul class="roster" aria-label="Foes">
             <li>Draugr</li><li>Barrow brutes</li><li>Bone slingers</li><li>Grave mires</li><li>Barrow bombers</li><li>Skeleton warriors</li><li>Skeleton archers</li><li>Ghouls</li><li>Cultists</li>
             <li class="boss">The Barrow King</li><li class="boss">The Barrow Champion</li>
           </ul>
           <div class="champion">
-            <a class="shot" href="media/shots/screenshot-11.jpg" data-caption="The Deep Crypt, where the Barrow Champion waits"><img src="media/shots/thumbs/screenshot-11.jpg" width="1040" height="586" loading="lazy" decoding="async" alt="A ring of fire in the candlelit Deep Crypt"></a>
+            <a class="shot" href="media/shots/screenshot-11.jpg" data-caption="The Deep Crypt, where the Barrow Champion waits"><img src="media/shots/thumbs/screenshot-11.jpg" width="1040" height="586" loading="lazy" decoding="async" alt="The Barrow Champion in the candlelit Deep Crypt, a ring of fire on the floor"></a>
             <div>
               <h4>The Barrow Champion</h4>
               <p>The second boss, waiting in the Deep Crypt among candles and dark pools.</p>
@@ -1245,71 +1252,43 @@
     </div>
   </section>
 
-  <!-- Features -->
-  <section class="features band pad" aria-labelledby="features-title">
+  <!-- Title screens -->
+  <section class="titles band pad" aria-labelledby="titles-title">
     <div class="wrap">
-      <span class="kicker">How it plays</span>
-      <h2 id="features-title">Built and Playable Today</h2>
-      <p class="lead">Everything below is in the current build.</p>
-      <div class="feature-grid">
-        <div class="feature-card">
-          <h3>Real-time combat</h3>
-          <p>Attack chains and skills, fought in real time under a fixed isometric camera that keeps the whole fight in view.</p>
-        </div>
-        <div class="feature-card">
-          <h3>Read the ground</h3>
-          <p>Enemy attacks are telegraphed with red marks on the floor: a line for an archer's shot, a cone for a sweep, a ring for a slam.</p>
-        </div>
-        <div class="feature-card">
-          <h3>Gear, bag and smith</h3>
-          <p>Loot goes into your bag. At the smith you buy, sell, upgrade and commission new gear.</p>
-        </div>
-        <div class="feature-card">
-          <h3>Weather that moves</h3>
-          <p>Snow, rain, falling leaves, dust, and storms with lightning flicker and thunder. Ground fog parts around the hero as you walk.</p>
-        </div>
-        <div class="feature-card">
-          <h3>Fire and light</h3>
-          <p>Simulated fire with sparks and smoke. Three lighting quality tiers, Low, High and Ultra, plus presets for phones.</p>
-        </div>
-        <div class="feature-card">
-          <h3>Controllers</h3>
-          <p>Full controller support, with button prompts for Xbox, PlayStation and Nintendo pads. PC on Steam first; iOS and Android builds in testing.</p>
-        </div>
-      </div>
-
-      <div class="ui-grid" data-gallery>
-        <figure class="w3">
-          <a class="shot" href="media/shots/ui-hud-full.jpg"><img src="media/shots/thumbs/ui-hud-full.jpg" width="1040" height="586" loading="lazy" decoding="async" alt="The in-game HUD during a fight in the Ruined Keep, with a damage number and the minimap"></a>
-          <figcaption class="cap"><b>HUD.</b> Orbs, a skill bar and a minimap, framed in carved stone.</figcaption>
-        </figure>
-        <figure class="w3">
-          <a class="shot" href="media/shots/ui-hud-map.jpg"><img src="media/shots/thumbs/ui-hud-map.jpg" width="1040" height="586" loading="lazy" decoding="async" alt="The minimap showing the rooms of the Ruined Keep"></a>
-          <figcaption class="cap"><b>Minimap.</b> The rooms around you at a glance.</figcaption>
-        </figure>
-        <figure>
-          <a class="shot" href="media/shots/ui-bag-full.jpg"><img src="media/shots/thumbs/ui-bag-full.jpg" width="1040" height="586" loading="lazy" decoding="async" alt="The Bag: equipped gear, a full inventory grid and an item compared with what is worn"></a>
-          <figcaption class="cap"><b>The Bag.</b> Gear compared against what you wear.</figcaption>
-        </figure>
-        <figure>
-          <a class="shot" href="media/shots/ui-smith-buy.jpg"><img src="media/shots/thumbs/ui-smith-buy.jpg" width="1040" height="586" loading="lazy" decoding="async" alt="The Smith: buy, sell, upgrade and commission tabs"></a>
-          <figcaption class="cap"><b>The Smith.</b> Buy, sell, upgrade, commission.</figcaption>
-        </figure>
-        <figure>
-          <a class="shot" href="media/shots/ui-pick.jpg"><img src="media/shots/thumbs/ui-pick.jpg" width="1040" height="586" loading="lazy" decoding="async" alt="The Hero Stone: choosing between the Berserker, Valkyrie, Seiðkona and Jötunn"></a>
-          <figcaption class="cap"><b>The Hero Stone.</b> Pick who goes down.</figcaption>
-        </figure>
-      </div>
-
+      <span class="kicker">The title screen</span>
+      <h2 id="titles-title">Title Screens</h2>
+      <p class="lead">The title screen is live 3D, and it changes with every launch: the hero waiting by a fire at the barrow door, or one of four battle scenes frozen mid-blow.</p>
       <div class="story-strip">
         <div class="clip" tabindex="0">
-          <video muted loop playsinline preload="none" data-poster="media/title.jpg" width="960" height="540" data-loop aria-label="The live 3D title screen"><source src="media/title.mp4" type="video/mp4"></video>
+          <video muted loop playsinline preload="none" data-poster="media/title.jpg" width="960" height="540" data-loop aria-label="The live 3D title screen: the Berserker by the fire at the barrow door"><source src="media/title.mp4" type="video/mp4"></video>
           <span class="live" aria-hidden="true">Loop</span>
         </div>
         <div>
           <h3>A story, told in the world</h3>
-          <p>Chapter One plays out in story cutscenes with Hallstead's village cast. Even the title screen is live 3D: the hero waits by a fire at the barrow door until you choose.</p>
+          <p>Chapter One plays out in story cutscenes with Hallstead's village cast. The title is the first scene: pick New Game and the hero you see is the one who goes down.</p>
         </div>
+      </div>
+      <div class="area-grid title-grid">
+        <figure class="clip area" tabindex="0">
+          <video muted loop playsinline preload="none" data-poster="media/title-scene-1.jpg" width="960" height="540" data-loop aria-label="Title scene: the Berserker's axe comes down among draugr and a barrow brute in the Ruined Keep"><source src="media/title-scene-1.mp4" type="video/mp4"></video>
+          <span class="live" aria-hidden="true">Loop</span>
+          <figcaption><h3>The Keep</h3><p>The Berserker's axe comes down among draugr and a barrow brute.</p></figcaption>
+        </figure>
+        <figure class="clip area" tabindex="0">
+          <video muted loop playsinline preload="none" data-poster="media/title-scene-2.jpg" width="960" height="540" data-loop aria-label="Title scene: the Valkyrie's spear against skeleton warriors and archers on Storm Bridge"><source src="media/title-scene-2.mp4" type="video/mp4"></video>
+          <span class="live" aria-hidden="true">Loop</span>
+          <figcaption><h3>The Bridge</h3><p>The Valkyrie's spear against skeleton warriors and archers.</p></figcaption>
+        </figure>
+        <figure class="clip area" tabindex="0">
+          <video muted loop playsinline preload="none" data-poster="media/title-scene-3.jpg" width="960" height="540" data-loop aria-label="Title scene: the Berserker meets the Barrow Champion among fires in the red-lit crypt"><source src="media/title-scene-3.mp4" type="video/mp4"></video>
+          <span class="live" aria-hidden="true">Loop</span>
+          <figcaption><h3>The Crypt</h3><p>The Barrow Champion swings through fire and candlelight.</p></figcaption>
+        </figure>
+        <figure class="clip area" tabindex="0">
+          <video muted loop playsinline preload="none" data-poster="media/title-scene-4.jpg" width="960" height="540" data-loop aria-label="Title scene: the Jötunn's maul against the Barrow King at his throne"><source src="media/title-scene-4.mp4" type="video/mp4"></video>
+          <span class="live" aria-hidden="true">Loop</span>
+          <figcaption><h3>The Throne</h3><p>The J&ouml;tunn's maul against the Barrow King himself.</p></figcaption>
+        </figure>
       </div>
     </div>
   </section>
@@ -1460,43 +1439,20 @@
     </div>
   </section>
 
-  <!-- GIFs -->
-  <section class="gifs band pad" aria-labelledby="gifs-title">
-    <div class="wrap">
-      <span class="kicker">Share it</span>
-      <h2 id="gifs-title">GIFs</h2>
-      <p class="lead">Short loops for posts and press, about 2 MB each. Nothing here loads until you open it.</p>
-      <div class="gif-row">
-        <figure>
-          <a class="shot" href="media/gif/combat-berserker.gif" target="_blank" rel="noopener"><img src="media/gif/combat-berserker.jpg" width="420" height="236" loading="lazy" decoding="async" alt="Still from the Berserker combat GIF"></a>
-          <figcaption>Berserker combat<br><a href="media/gif/combat-berserker.gif" download>Download GIF (2.2 MB)</a></figcaption>
-        </figure>
-        <figure>
-          <a class="shot" href="media/gif/boss-barrow-king.gif" target="_blank" rel="noopener"><img src="media/gif/boss-barrow-king.jpg" width="420" height="236" loading="lazy" decoding="async" alt="Still from the Barrow King GIF"></a>
-          <figcaption>The Barrow King<br><a href="media/gif/boss-barrow-king.gif" download>Download GIF (1.8 MB)</a></figcaption>
-        </figure>
-        <figure>
-          <a class="shot" href="media/gif/storm-bridge.gif" target="_blank" rel="noopener"><img src="media/gif/storm-bridge.jpg" width="420" height="236" loading="lazy" decoding="async" alt="Still from the Storm Bridge GIF"></a>
-          <figcaption>Storm Bridge<br><a href="media/gif/storm-bridge.gif" download>Download GIF (2.3 MB)</a></figcaption>
-        </figure>
-        <figure>
-          <a class="shot" href="media/gif/highland-tilt.gif" target="_blank" rel="noopener"><img src="media/gif/highland-tilt.jpg" width="420" height="236" loading="lazy" decoding="async" alt="Still from the Highland Gate GIF"></a>
-          <figcaption>Highland Gate<br><a href="media/gif/highland-tilt.gif" download>Download GIF (2.7 MB)</a></figcaption>
-        </figure>
-        <figure>
-          <a class="shot" href="media/gif/jotunn-maul.gif" target="_blank" rel="noopener"><img src="media/gif/jotunn-maul.jpg" width="420" height="236" loading="lazy" decoding="async" alt="Still from the Jötunn maul GIF"></a>
-          <figcaption>J&ouml;tunn's maul<br><a href="media/gif/jotunn-maul.gif" download>Download GIF (2.1 MB)</a></figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
 
   <!-- Closing -->
-  <section class="cta" aria-label="Coming to Steam">
+  <section class="cta" aria-label="Coming to Steam, iOS and Android">
     <p class="display">The barrows are open.<br>Depths of Ruin is in production.</p>
+    <div class="stores">
+      <span class="stores-label" aria-hidden="true">Coming to</span>
+      <!-- Store URLs go here too once the store pages exist (see the note in the hero). -->
+      <ul class="store-list" aria-label="Coming to">
+        <li><span class="store"><img src="images/store-steam.svg" width="34" height="34" alt="Steam"><span class="store-text"><b>Steam</b><small>PC, first</small></span></span></li>
+        <li><span class="store"><img src="images/store-app-store.svg" width="34" height="34" alt="App Store"><span class="store-text"><b>App Store</b><small>iOS, in testing</small></span></span></li>
+        <li><span class="store"><img src="images/store-google-play.svg" width="31" height="34" alt="Google Play"><span class="store-text"><b>Google Play</b><small>Android, in testing</small></span></span></li>
+      </ul>
+    </div>
     <div class="cta-row">
-      <!-- Steam store URL goes here once the store page exists (see the note in the hero). -->
-      <span class="coming">Coming to Steam</span>
       <a class="btn-ghost" href="#making-of">How it is made</a>
     </div>
   </section>
@@ -1596,7 +1552,6 @@
         if (lastFocus) lastFocus.focus();
       }
       document.querySelectorAll('.carousel a, a.shot').forEach(function(a) {
-        if (/\.gif$/i.test(a.getAttribute('href'))) return; /* GIFs open on their own */
         a.addEventListener('click', function(e) {
           e.preventDefault();
           if (dragged) return;
@@ -1688,25 +1643,32 @@
         if (posterIO) posterIO.observe(v); else v.poster = v.getAttribute('data-poster');
       });
 
-      /* ── The reel waits for a click (7.6 MB is too much to spend unasked); once
-             started it pauses when scrolled away and resumes on return ── */
+      /* ── The reel plays itself (muted, looping) once half of it is on screen, pauses
+             when scrolled away and resumes on return. Nothing is fetched before it is
+             first in view (preload="none"). A visitor's own pause is respected until
+             they press play again. Reduced motion, or a refused play(), keeps the
+             poster and the click-to-play button. ── */
       var reel = document.getElementById('reel');
       var reelBtn = document.querySelector('.reel-play');
       if (reel && reelBtn) {
-        reelBtn.hidden = false;
-        var started = false, userPaused = false, ours = false;
+        var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var userPaused = false, ours = false, inView = false, auto = hasIO && !reduceMotion;
+        function reelPlay() {
+          var p = reel.play();
+          if (p && p.catch) p.catch(function() { if (reel.paused) { auto = false; reelBtn.hidden = false; } });
+        }
+        reelBtn.hidden = auto;
         reelBtn.addEventListener('click', function() {
-          reelBtn.hidden = true; started = true;
-          var p = reel.play(); if (p && p.catch) p.catch(function() {});
-          reel.focus();
+          reelBtn.hidden = true; userPaused = false; auto = hasIO;
+          reelPlay(); reel.focus();
         });
-        reel.addEventListener('play', function() { started = true; userPaused = false; reelBtn.hidden = true; });
+        reel.addEventListener('play', function() { userPaused = false; reelBtn.hidden = true; });
         reel.addEventListener('pause', function() { if (!ours) userPaused = true; ours = false; });
         if (hasIO) new IntersectionObserver(function(entries) {
           var en = entries[0];
-          if (!started) return;
-          if (en.isIntersecting && en.intersectionRatio >= 0.5) {
-            if (!userPaused && reel.paused) { var p = reel.play(); if (p && p.catch) p.catch(function() {}); }
+          inView = en.isIntersecting && en.intersectionRatio >= 0.5;
+          if (inView) {
+            if (auto && !userPaused && reel.paused) reelPlay();
           } else if (!reel.paused) { ours = true; reel.pause(); }
         }, { threshold: [0, 0.5] }).observe(reel);
       }

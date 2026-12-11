@@ -411,6 +411,10 @@ a { color: #ffd166; }
 .pill.status { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
 .pill.plat { background: transparent; color: var(--gold); border-color: rgba(201,168,76,0.55); }
 .pill.plat.soon { opacity: 0.75; border-style: dashed; }
+/* A platform pill may lead with the store's mark (full colour, never recoloured). */
+.pill.mark { display: inline-flex; align-items: center; gap: 6px; }
+.pill.mark img { height: 1.25em; width: auto; flex: 0 0 auto; }
+.pill.plat.soon.mark { opacity: 0.9; }
 .pill.mature { background: #1c1c22; color: #fff; border: 2px solid #e8573a; padding: 2px 10px; }
 .pill.halloween { background: #c2410c; color: #fff; border-color: transparent; }
 
