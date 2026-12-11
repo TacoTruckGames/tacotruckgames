@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Depths of Ruin - A Norse Action RPG in Full 3D, Coming to Steam</title>
   <link rel="canonical" href="https://tacotruckgames.com/depthsofruin/">
-  <meta name="description" content="Depths of Ruin is a Norse dark-fantasy action RPG in full 3D with a fixed isometric camera. Nine areas, four heroes, the Barrow King. In production for PC on Steam, with iOS and Android builds in testing. See how it is made.">
+  <meta name="description" content="Depths of Ruin is a Norse dark-fantasy action RPG in full 3D with a fixed isometric camera. Nine areas, four heroes, the Barrow King. In production for PC, coming to Steam. See how it is made.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Depths of Ruin">
   <meta property="og:description" content="A Norse dark-fantasy action RPG in full 3D. In production, coming to Steam. Plus a look behind the scenes at how it is made.">
@@ -114,9 +114,21 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: url("images/hero.jpg") center 35% / cover no-repeat;
+      background: center 35% / cover no-repeat;
       opacity: 0.5;
       z-index: -2;
+    }
+
+    /* The hero shot is a native 3840x2160 capture; each width band asks for
+       one file (image-set picks by pixel density), so a phone never pulls 4K. */
+    @media (max-width: 800px) {
+      .hero::before { background-image: url("images/hero-1600.jpg"); background-image: image-set(url("images/hero-1600.jpg") 1x, url("images/hero-2560.jpg") 2x); }
+    }
+    @media (min-width: 801px) and (max-width: 1600px) {
+      .hero::before { background-image: url("images/hero-2560.jpg"); background-image: image-set(url("images/hero-2560.jpg") 1x, url("images/hero-3840.jpg") 2x); }
+    }
+    @media (min-width: 1601px) {
+      .hero::before { background-image: url("images/hero-3840.jpg"); }
     }
 
     .hero::after {
@@ -1065,13 +1077,11 @@
     </ul>
     <div class="stores">
       <span class="stores-label" id="stores-label">Coming to</span>
-      <!-- Store URLs go here once each store page exists. To link a store, turn its
+      <!-- The Steam URL goes here once the store page exists. To link it, turn its
            <span class="store"> into <a class="store" href="STORE_URL"> (and the closing </span> into </a>),
            e.g. https://store.steampowered.com/app/<APP_ID>/Depths_of_Ruin/ -->
       <ul class="store-list" aria-labelledby="stores-label">
-        <li><span class="store"><img src="images/store-steam.svg" width="34" height="34" alt="Steam"><span class="store-text"><b>Steam</b><small>PC, first</small></span></span></li>
-        <li><span class="store"><img src="images/store-app-store.svg" width="34" height="34" alt="App Store"><span class="store-text"><b>App Store</b><small>iOS, in testing</small></span></span></li>
-        <li><span class="store"><img src="images/store-google-play.svg" width="31" height="34" alt="Google Play"><span class="store-text"><b>Google Play</b><small>Android, in testing</small></span></span></li>
+        <li><span class="store"><img src="images/store-steam.svg" width="34" height="34" alt="Steam"><span class="store-text"><b>Steam</b><small>PC</small></span></span></li>
       </ul>
     </div>
     <div class="cta-row">
@@ -1119,7 +1129,7 @@
     <div class="wrap">
       <span class="kicker">Nine areas</span>
       <h2 id="world-title">The World</h2>
-      <p class="lead">From the village hub to the crypts below it, every area is built in 3D with its own light and weather. Each card plays its loop when you hover it, focus it, or scroll it into view on a phone.</p>
+      <p class="lead">From the village hub to the crypts below it, every area is built in 3D with its own light and weather. Each card plays its loop when you hover it, focus it, or scroll it into view.</p>
       <div class="area-grid">
         <figure class="clip area hub" tabindex="0">
           <video muted loop playsinline preload="none" data-poster="media/area-village.jpg" width="960" height="540" data-loop aria-label="Hallstead loop"><source src="media/area-village.mp4" type="video/mp4"></video>
@@ -1308,7 +1318,7 @@
         <div class="stat"><b>28</b><span>character records in the pipeline</span></div>
         <div class="stat"><b>279</b><span>modular environment kit pieces</span></div>
         <div class="stat"><b>45</b><span>automated instruments gating each change</span></div>
-        <div class="stat"><b>1</b><span>project shipping to Steam, iOS and Android</span></div>
+        <div class="stat"><b>1</b><span>Godot project, built for PC on Steam</span></div>
       </div>
 
       <div class="steps">
@@ -1404,8 +1414,8 @@
         <article class="step">
           <span class="step-num" aria-hidden="true">6</span>
           <h3>Lighting and VFX</h3>
-          <p>Fire and smoke are <strong>simulated as fluids in Blender</strong> and baked into 8x8 flipbooks, 64 frames the game plays back in real time. The game's lighting runs in three desktop quality tiers, plus presets for phones.</p>
-          <ul class="tiers" aria-label="Lighting tiers"><li>Low</li><li>High</li><li>Ultra</li><li>Phone presets</li></ul>
+          <p>Fire and smoke are <strong>simulated as fluids in Blender</strong> and baked into 8x8 flipbooks, 64 frames the game plays back in real time. The game's lighting runs in three quality tiers.</p>
+          <ul class="tiers" aria-label="Lighting tiers"><li>Low</li><li>High</li><li>Ultra</li></ul>
           <div class="vfx-grid">
             <figure>
               <a class="shot clip sq" href="media/bts/flame_8x8_sheet.png" data-caption="The baked 8x8 flame flipbook"><img class="fill" src="media/bts/flame_8x8_sheet.png" width="1024" height="1024" loading="lazy" decoding="async" alt="An 8x8 sheet of 64 baked flame frames"></a>
@@ -1425,10 +1435,10 @@
         <article class="step">
           <span class="step-num" aria-hidden="true">7</span>
           <h3>Automated quality gates and shipping</h3>
-          <p><strong>45 automated instruments</strong>, 21 gameplay and quality probes plus shot and film tools, gate every change. One project ships to Steam, iOS and Android, and the promo footage is filmed by the same tools.</p>
+          <p><strong>45 automated instruments</strong>, 21 gameplay and quality probes plus shot and film tools, gate every change. The promo footage is filmed by the same tools.</p>
           <div class="ship-grid">
             <div class="ship"><b>45</b><p>Automated instruments: 21 gameplay and quality probes, plus shot and film tools.</p></div>
-            <div class="ship"><b>3 platforms</b><p>Steam, iOS and Android, shipped from one Godot project.</p></div>
+            <div class="ship"><b>PC on Steam</b><p>One Godot project, played with keyboard and mouse or a controller.</p></div>
             <div class="ship"><b>Filmed in-engine</b><p>The reel and the area, hero and boss loops on this page were filmed by an automated camera and an AI player.</p></div>
           </div>
         </article>
@@ -1437,7 +1447,7 @@
 
       <div class="client-cta">
         <p class="display">Need a 3D pipeline like this for your game?</p>
-        <p>Characters from concept to rigged and animated, modular environment kits, baked effects, and the automated checks that keep it all shippable on PC and mobile. Taco Truck Games takes on co-development work.</p>
+        <p>Characters from concept to rigged and animated, modular environment kits, baked effects, and the automated checks that keep it all shippable. Taco Truck Games takes on co-development work.</p>
         <a class="btn-solid" href="../#contact">Talk to the studio</a>
       </div>
     </div>
@@ -1445,15 +1455,13 @@
 
 
   <!-- Closing -->
-  <section class="cta" aria-label="Coming to Steam, iOS and Android">
+  <section class="cta" aria-label="Coming to Steam">
     <p class="display">The barrows are open.<br>Depths of Ruin is in production.</p>
     <div class="stores">
       <span class="stores-label" aria-hidden="true">Coming to</span>
-      <!-- Store URLs go here too once the store pages exist (see the note in the hero). -->
+      <!-- The Steam URL goes here too once the store page exists (see the note in the hero). -->
       <ul class="store-list" aria-label="Coming to">
-        <li><span class="store"><img src="images/store-steam.svg" width="34" height="34" alt="Steam"><span class="store-text"><b>Steam</b><small>PC, first</small></span></span></li>
-        <li><span class="store"><img src="images/store-app-store.svg" width="34" height="34" alt="App Store"><span class="store-text"><b>App Store</b><small>iOS, in testing</small></span></span></li>
-        <li><span class="store"><img src="images/store-google-play.svg" width="31" height="34" alt="Google Play"><span class="store-text"><b>Google Play</b><small>Android, in testing</small></span></span></li>
+        <li><span class="store"><img src="images/store-steam.svg" width="34" height="34" alt="Steam"><span class="store-text"><b>Steam</b><small>PC</small></span></span></li>
       </ul>
     </div>
     <div class="cta-row">
