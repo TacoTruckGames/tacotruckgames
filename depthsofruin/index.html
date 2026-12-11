@@ -3,17 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Depths of Ruin - A Norse Roguelite Action RPG, Coming to Steam</title>
+  <title>Depths of Ruin - A Norse Action RPG in Full 3D, Coming to Steam</title>
   <link rel="canonical" href="https://tacotruckgames.com/depthsofruin/">
-  <meta name="description" content="Depths of Ruin is a dark Norse roguelite action RPG. Descend through eight realms of the dead, take the blessings of three gods, and kill the lord of each realm. Coming to Steam.">
+  <meta name="description" content="Depths of Ruin is a Norse dark-fantasy action RPG in full 3D with a fixed isometric camera. Nine areas, four heroes, the Barrow King. In production for PC on Steam, with iOS and Android builds in testing. See how it is made.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Depths of Ruin">
-  <meta property="og:description" content="The dead have stopped keeping their bargain. A Norse roguelite action RPG, coming to Steam.">
+  <meta property="og:description" content="A Norse dark-fantasy action RPG in full 3D. In production, coming to Steam. Plus a look behind the scenes at how it is made.">
   <meta property="og:image" content="https://tacotruckgames.com/depthsofruin/images/image_metadata_tag.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Depths of Ruin title screen: the Berserker beside a campfire in front of a snowbound barrow door">
   <meta property="og:url" content="https://tacotruckgames.com/depthsofruin/">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Depths of Ruin">
-  <meta name="twitter:description" content="The dead have stopped keeping their bargain. A Norse roguelite action RPG, coming to Steam.">
+  <meta name="twitter:description" content="A Norse dark-fantasy action RPG in full 3D. In production, coming to Steam. Plus a look behind the scenes at how it is made.">
   <meta name="twitter:image" content="https://tacotruckgames.com/depthsofruin/images/image_metadata_tag.jpg">
   <link rel="icon" href="images/icon.png">
   <link rel="apple-touch-icon" href="images/icon.png">
@@ -32,9 +35,9 @@
       --ember-2: #f0a45a;
       --gold: #c9a84c;
       --gold-2: #f0d080;
-      --corpse: #6fbf73;
       --line: rgba(255,255,255,0.08);
       --card: rgba(255,255,255,0.035);
+      --radius: 14px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -48,6 +51,8 @@
       background: var(--bg);
       overflow-x: hidden;
     }
+
+    img, video { display: block; max-width: 100%; }
 
     h1, h2, h3, .display { font-family: "Cinzel", "Times New Roman", serif; }
 
@@ -64,7 +69,7 @@
     .lead {
       text-align: center;
       color: var(--muted);
-      max-width: 640px;
+      max-width: 680px;
       margin: 0 auto 40px;
       font-size: 1.08em;
     }
@@ -80,22 +85,27 @@
       margin-bottom: 10px;
     }
 
+    a { color: var(--ember-2); }
+
+    :focus-visible { outline: 2px solid var(--ember-2); outline-offset: 3px; }
+
+    .skip {
+      position: absolute; left: 12px; top: -60px; z-index: 50;
+      padding: 10px 16px; border-radius: 8px;
+      background: var(--ember); color: #1a0b02; font-weight: 600; text-decoration: none;
+    }
+    .skip:focus { top: 12px; }
+
     section { position: relative; }
     .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+    .band { background: var(--band); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .pad { padding: 84px 0; }
 
     /* ── Hero ── */
     .hero {
       position: relative;
-      min-height: min(92vh, 940px);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      /* The wordmark lives in the painting's dark upper third (the key art
-         keeps it clear on purpose); the words and buttons sit on the floor
-         under the fight, on the gradient. The heroes' faces stay uncovered. */
-      justify-content: space-between;
       text-align: center;
-      padding: 40px 20px 56px;
+      padding: 48px 20px 72px;
       overflow: hidden;
       isolation: isolate;
     }
@@ -104,7 +114,8 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: url("images/hero.jpg") center 40% / cover no-repeat;
+      background: url("images/hero.jpg") center 35% / cover no-repeat;
+      opacity: 0.5;
       z-index: -2;
     }
 
@@ -113,39 +124,60 @@
       position: absolute;
       inset: 0;
       background:
-        linear-gradient(to bottom, rgba(11,10,14,0.35) 0%, rgba(11,10,14,0.0) 28%, rgba(11,10,14,0.0) 58%, rgba(11,10,14,0.78) 82%, rgba(11,10,14,0.96) 100%),
-        radial-gradient(ellipse at 50% 100%, rgba(232,134,58,0.16), transparent 60%);
+        linear-gradient(to bottom, rgba(11,10,14,0.55) 0%, rgba(11,10,14,0.35) 30%, rgba(11,10,14,0.88) 72%, var(--bg) 100%),
+        radial-gradient(ellipse at 50% 30%, rgba(232,134,58,0.14), transparent 60%);
       z-index: -1;
     }
 
-    .hero-head, .hero-foot { display: flex; flex-direction: column; align-items: center; }
-
     .hero-logo {
-      max-width: 480px;
-      width: 78%;
+      width: min(480px, 78%);
       height: auto;
-      margin-bottom: 6px;
+      margin: 0 auto 4px;
       filter: drop-shadow(0 8px 28px rgba(0,0,0,0.85)) drop-shadow(0 0 40px rgba(232,134,58,0.25));
     }
 
-    .hero-subtitle {
-      font-family: "Cinzel", serif;
+    .hero h1 {
       font-size: 1.05em;
+      font-weight: 600;
       letter-spacing: 0.3em;
       text-transform: uppercase;
       color: var(--gold);
-      margin-bottom: 18px;
+      margin-bottom: 14px;
       text-shadow: 0 2px 12px rgba(0,0,0,0.9);
     }
 
+    .lead, .hero-tagline { text-wrap: balance; }
+
     .hero-tagline {
-      font-size: 1.45em;
-      line-height: 1.4;
+      font-size: 1.32em;
+      line-height: 1.45;
       color: #fff;
-      max-width: 620px;
-      margin: 0 auto 32px;
+      max-width: 660px;
+      margin: 0 auto 22px;
       text-shadow: 0 2px 14px rgba(0,0,0,0.95), 0 0 30px rgba(0,0,0,0.8);
     }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      list-style: none;
+      margin: 0 auto 26px;
+      max-width: 760px;
+    }
+
+    .chips li {
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.86em;
+      color: #e9dfc8;
+      background: rgba(11,10,14,0.6);
+      border: 1px solid rgba(201,168,76,0.4);
+      backdrop-filter: blur(4px);
+    }
+
+    .chips li.on { color: #1a0b02; background: var(--ember); border-color: transparent; font-weight: 600; }
 
     .cta-row {
       display: flex;
@@ -154,31 +186,6 @@
       flex-wrap: wrap;
       gap: 14px;
     }
-
-    .steam-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      padding: 16px 30px;
-      border-radius: 999px;
-      font-family: "Cinzel", serif;
-      font-weight: 700;
-      font-size: 1.05em;
-      letter-spacing: 0.06em;
-      color: #fff;
-      text-decoration: none;
-      background: linear-gradient(135deg, #2a475e 0%, #1b2838 100%);
-      border: 1px solid rgba(255,255,255,0.18);
-      box-shadow: 0 8px 30px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.12);
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-
-    .steam-cta:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 36px rgba(0,0,0,0.7), 0 0 24px rgba(102,192,244,0.25), inset 0 1px 0 rgba(255,255,255,0.16);
-    }
-
-    .steam-cta svg { width: 24px; height: 24px; fill: #fff; flex-shrink: 0; }
 
     .coming {
       display: inline-flex;
@@ -191,7 +198,7 @@
       letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--gold-2);
-      background: rgba(11,10,14,0.55);
+      background: rgba(11,10,14,0.6);
       border: 1px solid rgba(201,168,76,0.55);
       backdrop-filter: blur(4px);
     }
@@ -210,20 +217,107 @@
       50% { opacity: 1; transform: scale(1.1); }
     }
 
-    .hero-note {
-      margin-top: 22px;
-      color: var(--muted);
-      font-size: 0.95em;
-      text-shadow: 0 1px 8px rgba(0,0,0,0.9);
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-family: "Cinzel", serif;
+      font-size: 0.9em;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #fff;
+      text-decoration: none;
+      border: 1px solid rgba(255,255,255,0.28);
+      background: rgba(11,10,14,0.4);
+      transition: border-color 0.2s, transform 0.2s;
     }
 
-    /* ── Screenshots carousel ── */
-    .screenshots {
-      padding: 64px 0 56px;
-      background: var(--band);
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
+    .btn-ghost:hover { border-color: var(--ember); transform: translateY(-2px); }
+
+    .btn-solid {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 15px 30px;
+      border-radius: 999px;
+      font-family: "Cinzel", serif;
+      font-weight: 700;
+      font-size: 1em;
+      letter-spacing: 0.08em;
+      color: #1a0b02;
+      text-decoration: none;
+      background: linear-gradient(135deg, var(--ember-2), var(--ember));
+      box-shadow: 0 10px 30px rgba(232,134,58,0.25);
+      transition: transform 0.2s, box-shadow 0.2s;
     }
+
+    .btn-solid:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(232,134,58,0.35); }
+
+    .reel {
+      position: relative;
+      max-width: 1040px;
+      margin: 44px auto 0;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(201,168,76,0.35);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.7), 0 0 60px rgba(232,134,58,0.12);
+      background: #000;
+    }
+
+    .reel video { width: 100%; height: auto; aspect-ratio: 16 / 9; }
+
+    .reel-note { margin-top: 12px; color: var(--dim); font-size: 0.86em; }
+
+    .reel-play {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      width: 100%;
+      border: 0;
+      cursor: pointer;
+      font-family: "Cinzel", serif;
+      font-size: 0.95em;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #fff;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.9);
+      background: radial-gradient(ellipse at center, rgba(0,0,0,0.15), rgba(0,0,0,0.45));
+    }
+
+    .reel-play[hidden] { display: none; }
+
+    .reel-play span {
+      position: relative;
+      width: 84px; height: 84px;
+      border-radius: 50%;
+      background: rgba(11,10,14,0.6);
+      border: 2px solid var(--gold-2);
+      box-shadow: 0 0 30px rgba(232,134,58,0.35);
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .reel-play span::after {
+      content: "";
+      position: absolute;
+      left: 33px; top: 25px;
+      border-left: 26px solid var(--gold-2);
+      border-top: 16px solid transparent;
+      border-bottom: 16px solid transparent;
+    }
+
+    .reel-play:hover span, .reel-play:focus-visible span { transform: scale(1.08); background: var(--ember); }
+    .reel-play:focus-visible { outline: 2px solid var(--ember-2); outline-offset: -4px; }
+
+    /* ── Screenshots carousel ── */
+    .screenshots { padding: 64px 0 52px; }
 
     .carousel {
       display: flex;
@@ -242,284 +336,229 @@
     .carousel::-webkit-scrollbar-track { background: transparent; }
     .carousel::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 3px; }
 
-    .carousel img {
+    .carousel a {
       flex-shrink: 0;
       width: 520px;
-      height: auto;
+      scroll-snap-align: center;
       border-radius: 12px;
+      overflow: hidden;
       border: 1px solid rgba(255,255,255,0.1);
       box-shadow: 0 10px 30px rgba(0,0,0,0.6);
-      scroll-snap-align: center;
+      background: var(--band-2);
       transition: transform 0.2s;
       -webkit-user-drag: none;
-      user-drag: none;
     }
 
-    .carousel img:hover { transform: scale(1.02); }
+    .carousel a:hover { transform: scale(1.02); }
+    .carousel img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; -webkit-user-drag: none; }
 
     .carousel.dragging { cursor: grabbing; scroll-snap-type: none; scroll-behavior: auto; }
-    .carousel.dragging img { pointer-events: none; }
+    .carousel.dragging a { pointer-events: none; }
 
-    /* ── Realms ── */
-    .realms { padding: 80px 0; }
+    .hint { text-align: center; color: var(--dim); font-size: 0.85em; }
 
-    .realm-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 18px;
-    }
-
-    .realm-card {
+    /* ── Playable loops (areas, heroes, boss, behind the scenes) ── */
+    .clip {
       position: relative;
-      aspect-ratio: 4 / 3;
-      border-radius: 14px;
+      border-radius: var(--radius);
       overflow: hidden;
       border: 1px solid var(--line);
-      background: var(--band);
+      background: var(--band-2);
       box-shadow: 0 10px 28px rgba(0,0,0,0.5);
-      transition: transform 0.25s, box-shadow 0.25s;
     }
 
-    .realm-card:hover { transform: translateY(-5px); box-shadow: 0 18px 40px rgba(0,0,0,0.65); }
-
-    .realm-card img.bg {
-      position: absolute;
-      inset: 0;
+    .clip video, .clip img.fill {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 0.6s;
     }
 
-    .realm-card:hover img.bg { transform: scale(1.06); }
+    .clip .live {
+      position: absolute;
+      top: 10px; right: 10px;
+      z-index: 2;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.68em;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #fff;
+      background: rgba(0,0,0,0.55);
+      border: 1px solid rgba(255,255,255,0.2);
+      opacity: 0.85;
+      transition: opacity 0.2s;
+    }
 
-    .realm-card::after {
+    .clip.playing .live { opacity: 0; }
+
+    /* ── The world ── */
+    .area-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .area {
+      aspect-ratio: 16 / 9;
+      transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+    }
+
+    .area:hover, .area:focus-visible { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(0,0,0,0.65); border-color: rgba(201,168,76,0.4); }
+
+    .area::after {
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(to top, rgba(6,5,8,0.95) 0%, rgba(6,5,8,0.55) 45%, rgba(6,5,8,0.05) 100%);
+      background: linear-gradient(to top, rgba(6,5,8,0.92) 0%, rgba(6,5,8,0.45) 38%, rgba(6,5,8,0) 62%);
+      pointer-events: none;
     }
 
-    .realm-body {
+    .area video { position: absolute; inset: 0; }
+
+    .area figcaption {
       position: absolute;
-      inset: 0;
+      left: 0; right: 0; bottom: 0;
       z-index: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      padding: 16px 16px 14px;
+      padding: 14px 16px 13px;
     }
 
-    .realm-body img.rune {
-      width: 54px;
-      height: 54px;
-      object-fit: contain;
-      margin-bottom: 8px;
-      filter: drop-shadow(0 0 12px rgba(201,168,76,0.45));
-    }
-
-    .realm-num {
-      position: absolute;
-      top: 12px;
-      right: 14px;
-      font-family: "Cinzel", serif;
-      font-size: 0.8em;
-      letter-spacing: 0.2em;
-      color: rgba(240,208,128,0.8);
-    }
-
-    .realm-body h3 {
-      font-size: 1.15em;
+    .area h3 {
+      font-size: 1.12em;
       font-weight: 600;
       color: var(--gold-2);
       letter-spacing: 0.03em;
-      margin-bottom: 4px;
+      margin-bottom: 2px;
     }
 
-    .realm-body p {
-      font-size: 0.86em;
-      line-height: 1.45;
-      color: #d8d0c0;
-      font-style: italic;
-    }
+    .area p { font-size: 0.86em; line-height: 1.45; color: #d8d0c0; }
+
+    .area.hub { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; }
+    .area.hub h3 { font-size: 1.5em; }
+    .area.hub p { font-size: 0.98em; max-width: 460px; }
 
     /* ── Heroes ── */
-    .heroes {
-      padding: 80px 0;
-      background: var(--band);
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-      overflow: hidden;
-    }
-
-    .heroes::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: url("images/realm-barrows.jpg") center / cover no-repeat;
-      opacity: 0.12;
-      z-index: 0;
-    }
-
-    .heroes > * { position: relative; z-index: 1; }
-
     .hero-row {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 22px;
+      gap: 20px;
     }
 
     .hero-card {
-      text-align: center;
-      padding: 10px 14px 22px;
-      border-radius: 14px;
+      border-radius: var(--radius);
       background: var(--card);
       border: 1px solid var(--line);
+      overflow: hidden;
       transition: transform 0.25s, border-color 0.25s;
     }
 
-    .hero-card:hover { transform: translateY(-5px); border-color: rgba(201,168,76,0.4); }
+    .hero-card:hover, .hero-card:focus-within { transform: translateY(-5px); border-color: rgba(201,168,76,0.4); }
 
-    .hero-card .figure {
-      height: 300px;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      margin-bottom: 8px;
-      background: radial-gradient(ellipse at 50% 100%, rgba(232,134,58,0.18), transparent 60%);
-    }
+    .hero-card .clip { border: 0; border-radius: 0; box-shadow: none; aspect-ratio: 16 / 10; }
 
-    .hero-card .figure img {
-      max-height: 300px;
-      width: auto;
-      max-width: 100%;
-      filter: drop-shadow(0 12px 18px rgba(0,0,0,0.8));
-      transition: transform 0.3s;
-    }
+    .hero-card .body { padding: 14px 18px 20px; text-align: center; }
 
-    .hero-card:hover .figure img { transform: scale(1.04); }
+    .hero-card h3 { font-size: 1.3em; color: #fff; letter-spacing: 0.04em; }
 
-    .hero-card h3 {
-      font-size: 1.3em;
-      color: #fff;
-      letter-spacing: 0.04em;
-      margin-bottom: 4px;
-    }
-
-    .hero-card .role {
-      color: var(--muted);
-      font-size: 0.95em;
-      margin-bottom: 10px;
-    }
-
-    .hero-card .moves {
+    .hero-card .weapon {
       display: inline-block;
       font-family: "Cinzel", serif;
-      font-size: 0.78em;
-      letter-spacing: 0.14em;
+      font-size: 0.74em;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
       color: var(--ember-2);
-      border-top: 1px solid var(--line);
-      padding-top: 8px;
+      margin: 2px 0 8px;
     }
 
-    /* ── Bosses ── */
-    .bosses { padding: 80px 0; }
+    .hero-card p { color: var(--muted); font-size: 0.93em; }
 
-    .boss-grid {
+    /* ── Foes ── */
+    .foes-layout {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 18px;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 28px;
+      align-items: center;
     }
 
-    .boss-card {
-      text-align: center;
-      padding: 18px 16px 20px;
-      border-radius: 14px;
-      background: linear-gradient(to bottom, rgba(255,255,255,0.05), rgba(255,255,255,0.015));
-      border: 1px solid var(--line);
-      transition: transform 0.25s, box-shadow 0.25s;
-    }
+    .foes-layout .clip { aspect-ratio: 16 / 9; }
 
-    .boss-card:hover { transform: translateY(-5px); box-shadow: 0 16px 36px rgba(0,0,0,0.6); }
-
-    .boss-card img {
-      width: 100%;
-      max-width: 230px;
-      height: 230px;
-      object-fit: contain;
-      margin-bottom: 12px;
-      filter: drop-shadow(0 8px 16px rgba(0,0,0,0.75));
-    }
-
-    .boss-card h3 {
-      font-size: 1.05em;
+    .boss-text h3 {
+      font-size: 1.5em;
       color: var(--gold-2);
       letter-spacing: 0.03em;
       margin-bottom: 4px;
     }
 
-    .boss-card .realm {
+    .boss-text .where {
       font-family: "Cinzel", serif;
-      font-size: 0.72em;
+      font-size: 0.74em;
       letter-spacing: 0.2em;
       text-transform: uppercase;
       color: var(--dim);
-      margin-bottom: 8px;
+      margin-bottom: 12px;
     }
 
-    .boss-card p {
-      font-size: 0.88em;
-      color: #cfc6b4;
-      font-style: italic;
-      line-height: 1.45;
+    .boss-text p { color: #cfc6b4; margin-bottom: 14px; }
+
+    .roster {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+      margin-top: 6px;
     }
+
+    .roster li {
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.84em;
+      color: #d8d0c0;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--line);
+    }
+
+    .roster li.boss { color: var(--gold-2); border-color: rgba(201,168,76,0.45); }
+
+    .champion {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 16px;
+      align-items: center;
+      margin-top: 22px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+    }
+
+    .champion a { border-radius: 10px; overflow: hidden; border: 1px solid var(--line); }
+    .champion h4 { font-family: "Cinzel", serif; color: var(--gold-2); font-size: 1.02em; letter-spacing: 0.03em; }
+    .champion p { color: var(--muted); font-size: 0.92em; margin: 2px 0 0; }
 
     /* ── Features ── */
-    .features {
-      padding: 80px 0;
-      background: var(--band);
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-      overflow: hidden;
-    }
-
-    .features::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: url("images/realm-svartalfheim.jpg") center / cover no-repeat;
-      opacity: 0.1;
-      z-index: 0;
-    }
-
-    .features > * { position: relative; z-index: 1; }
-
     .feature-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
+      gap: 18px;
     }
 
     .feature-card {
-      padding: 26px 24px;
-      border-radius: 14px;
+      position: relative;
+      padding: 24px 24px 22px 26px;
+      border-radius: var(--radius);
       background: rgba(11,10,14,0.55);
       border: 1px solid var(--line);
-      display: flex;
-      gap: 18px;
-      align-items: flex-start;
       transition: border-color 0.25s, transform 0.25s;
     }
 
-    .feature-card:hover { border-color: rgba(232,134,58,0.4); transform: translateY(-3px); }
-
-    .feature-card img {
-      width: 56px;
-      height: 56px;
-      flex-shrink: 0;
-      object-fit: contain;
-      filter: drop-shadow(0 0 10px rgba(201,168,76,0.35));
+    .feature-card::before {
+      content: "";
+      position: absolute;
+      left: 0; top: 22px; bottom: 22px;
+      width: 3px;
+      border-radius: 0 3px 3px 0;
+      background: linear-gradient(to bottom, var(--ember-2), rgba(232,134,58,0));
     }
+
+    .feature-card:hover { border-color: rgba(232,134,58,0.4); transform: translateY(-3px); }
 
     .feature-card h3 {
       font-size: 0.98em;
@@ -531,40 +570,304 @@
 
     .feature-card p { color: #cfc6b4; font-size: 0.95em; }
 
-    /* ── Story ── */
-    .story { padding: 80px 0; }
-
-    .story-grid {
+    .ui-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 24px;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 16px;
+      margin-top: 40px;
     }
 
-    .panel {
-      border-radius: 14px;
+    .ui-grid figure { grid-column: span 2; }
+    .ui-grid figure.w3 { grid-column: span 3; }
+
+    .shot {
+      display: block;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.1);
+      background: var(--band-2);
+      box-shadow: 0 10px 26px rgba(0,0,0,0.5);
+      transition: transform 0.2s, border-color 0.2s;
+      cursor: zoom-in;
+    }
+
+    .shot:hover { transform: translateY(-3px); border-color: rgba(201,168,76,0.4); }
+    .shot img { width: 100%; height: auto; }
+
+    figure figcaption.cap {
+      margin-top: 8px;
+      font-size: 0.86em;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    figure figcaption.cap b { color: var(--text); font-weight: 600; }
+
+    .story-strip {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 28px;
+      align-items: center;
+      margin-top: 44px;
+      padding: 22px;
+      border-radius: var(--radius);
+      background: rgba(11,10,14,0.55);
+      border: 1px solid var(--line);
+    }
+
+    .story-strip .clip { aspect-ratio: 16 / 9; }
+    .story-strip h3 { font-size: 1.25em; color: #fff; letter-spacing: 0.03em; margin-bottom: 8px; }
+    .story-strip p { color: #cfc6b4; }
+
+    /* ── Behind the scenes ── */
+    .making { padding: 92px 0 84px; }
+
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin: 0 auto 56px;
+      max-width: 940px;
+    }
+
+    .stat {
+      text-align: center;
+      padding: 18px 10px 16px;
+      border-radius: 12px;
+      background: var(--card);
+      border: 1px solid var(--line);
+    }
+
+    .stat b {
+      display: block;
+      font-family: "Cinzel", serif;
+      font-size: 2.1em;
+      line-height: 1.1;
+      color: var(--gold-2);
+    }
+
+    .stat span { font-size: 0.84em; color: var(--muted); }
+
+    .steps { position: relative; }
+
+    .step {
+      position: relative;
+      padding: 0 0 64px 74px;
+    }
+
+    .step::before {
+      content: "";
+      position: absolute;
+      left: 23px; top: 52px; bottom: 6px;
+      width: 2px;
+      background: linear-gradient(to bottom, rgba(232,134,58,0.5), rgba(232,134,58,0.06));
+    }
+
+    .step:last-child { padding-bottom: 0; }
+    .step:last-child::before { display: none; }
+
+    .step-num {
+      position: absolute;
+      left: 0; top: 0;
+      width: 48px; height: 48px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      font-family: "Cinzel", serif;
+      font-weight: 700;
+      font-size: 1.15em;
+      color: #1a0b02;
+      background: linear-gradient(135deg, var(--gold-2), var(--ember));
+      box-shadow: 0 0 22px rgba(232,134,58,0.3);
+    }
+
+    .step h3 {
+      font-size: 1.45em;
+      color: #fff;
+      letter-spacing: 0.03em;
+      line-height: 1.3;
+      padding-top: 8px;
+      margin-bottom: 8px;
+    }
+
+    .step > p { color: #cfc6b4; max-width: 760px; margin-bottom: 22px; }
+    .step > p strong { color: var(--text); }
+
+    .tag {
+      position: absolute;
+      top: 10px;
+      z-index: 2;
+      padding: 2px 10px;
+      border-radius: 6px;
+      font-size: 0.7em;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #fff;
+      background: rgba(0,0,0,0.6);
+      border: 1px solid rgba(255,255,255,0.18);
+      pointer-events: none;
+    }
+
+    .tag.l { left: 10px; }
+    .tag.r { right: 10px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+
+    .pair { position: relative; }
+
+    .picker {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .picker button {
+      font: inherit;
+      font-size: 0.85em;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      color: #d8d0c0;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--line);
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .picker button:hover { border-color: rgba(232,134,58,0.5); }
+    .picker button[aria-pressed="true"] { color: #1a0b02; background: var(--ember); border-color: transparent; font-weight: 600; }
+
+    .stages {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .stages figure {
+      position: relative;
+      border-radius: 12px;
       overflow: hidden;
       border: 1px solid var(--line);
-      background: var(--band);
-      box-shadow: 0 10px 28px rgba(0,0,0,0.5);
+      background: #15141b;
     }
 
-    .panel img {
-      display: block;
+    .stages img {
       width: 100%;
-      aspect-ratio: 16 / 9;
+      height: auto;
+      aspect-ratio: 1 / 1;
       object-fit: cover;
     }
 
-    .panel p {
-      padding: 16px 20px 18px;
-      font-family: "Cinzel", serif;
-      font-size: 1.02em;
-      line-height: 1.5;
-      color: var(--text);
-      text-align: center;
+    .stages figure:nth-child(1) img { object-position: 0% 50%; }
+    .stages figure:nth-child(2) img { object-position: 33.3333% 50%; }
+    .stages figure:nth-child(3) img { object-position: 66.6667% 50%; }
+    .stages figure:nth-child(4) img { object-position: 100% 50%; }
+
+    .stages figcaption {
+      position: absolute;
+      left: 10px; bottom: 10px;
+      padding: 2px 10px;
+      border-radius: 6px;
+      font-size: 0.72em;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #fff;
+      background: rgba(0,0,0,0.6);
     }
 
-    /* ── CTA ── */
+    .turn-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
+
+    .turn-grid .clip { aspect-ratio: 1 / 1; background: #15141b; }
+    .turn-grid figcaption { margin-top: 6px; font-size: 0.84em; color: var(--muted); text-align: center; }
+
+    .anim .clip { aspect-ratio: 2 / 1; background: #15141b; max-width: 960px; }
+    .grid-3 .shot img { aspect-ratio: 16 / 9; object-fit: cover; }
+
+    .vfx-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 2fr;
+      gap: 14px;
+      align-items: start;
+    }
+
+    .vfx-grid .sq { aspect-ratio: 1 / 1; background: #000; }
+    .vfx-grid .wide { aspect-ratio: 16 / 9; }
+
+    .tiers {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+      margin: -8px 0 22px;
+    }
+
+    .tiers li {
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.84em;
+      color: var(--gold-2);
+      border: 1px solid rgba(201,168,76,0.45);
+    }
+
+    .ship-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .ship {
+      padding: 20px 20px 18px;
+      border-radius: 12px;
+      background: var(--card);
+      border: 1px solid var(--line);
+    }
+
+    .ship b {
+      display: block;
+      font-family: "Cinzel", serif;
+      font-size: 1.7em;
+      color: var(--gold-2);
+      line-height: 1.15;
+      margin-bottom: 4px;
+    }
+
+    .ship p { color: var(--muted); font-size: 0.92em; }
+
+    .client-cta {
+      margin-top: 72px;
+      padding: 40px 32px;
+      text-align: center;
+      border-radius: 18px;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(232,134,58,0.18), transparent 70%),
+        linear-gradient(to bottom, rgba(255,255,255,0.04), rgba(255,255,255,0.01));
+      border: 1px solid rgba(201,168,76,0.35);
+    }
+
+    .client-cta .display { font-size: 1.7em; font-weight: 600; color: #fff; line-height: 1.3; margin-bottom: 10px; }
+    .client-cta p { color: var(--muted); max-width: 640px; margin: 0 auto 24px; }
+
+    /* ── GIFs ── */
+    .gif-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+    }
+
+    .gif-row figure { text-align: center; }
+    .gif-row .shot { cursor: pointer; }
+    .gif-row img { aspect-ratio: 420 / 236; object-fit: cover; }
+    .gif-row figcaption { margin-top: 8px; font-size: 0.86em; color: var(--text); }
+    .gif-row figcaption a { display: inline-block; margin-top: 2px; font-size: 0.92em; color: var(--ember-2); }
+
+    /* ── Closing ── */
     .cta {
       position: relative;
       text-align: center;
@@ -577,7 +880,7 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: url("images/story-2.jpg") center / cover no-repeat;
+      background: url("media/area-keep.jpg") center / cover no-repeat;
       opacity: 0.35;
       z-index: -2;
     }
@@ -620,35 +923,102 @@
     .footer-links a { color: var(--ember-2); margin: 0 10px; text-decoration: none; }
     .footer-links a:hover { text-decoration: underline; }
 
+    /* ── Lightbox ── */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 56px 64px 28px;
+      background: rgba(5,4,7,0.94);
+    }
+
+    .lightbox[hidden] { display: none; }
+    .lightbox img { max-width: 100%; max-height: calc(100vh - 140px); width: auto; height: auto; border-radius: 10px; box-shadow: 0 20px 60px rgba(0,0,0,0.8); }
+    .lightbox p { margin-top: 12px; color: var(--muted); font-size: 0.95em; text-align: center; max-width: 900px; }
+
+    .lightbox button {
+      position: absolute;
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      font-size: 1.6em;
+      line-height: 1;
+      color: #fff;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.25);
+      cursor: pointer;
+    }
+
+    .lightbox button:hover { border-color: var(--ember); }
+    .lightbox .lb-close { top: 14px; right: 14px; }
+    .lightbox .lb-prev { left: 10px; top: 50%; transform: translateY(-50%); }
+    .lightbox .lb-next { right: 10px; top: 50%; transform: translateY(-50%); }
+
     /* ── Responsive ── */
     @media (max-width: 1000px) {
-      .realm-grid, .boss-grid { grid-template-columns: repeat(2, 1fr); }
+      .area-grid { grid-template-columns: repeat(2, 1fr); }
+      .area.hub { grid-column: span 2; grid-row: auto; aspect-ratio: 16 / 9; }
       .hero-row { grid-template-columns: repeat(2, 1fr); }
       .feature-grid { grid-template-columns: repeat(2, 1fr); }
+      .foes-layout, .story-strip { grid-template-columns: 1fr; }
+      .turn-grid { grid-template-columns: repeat(3, 1fr); }
+      .vfx-grid { grid-template-columns: 1fr 1fr; }
+      .vfx-grid figure:last-child { grid-column: span 2; }
+      .gif-row { grid-template-columns: repeat(3, 1fr); }
     }
 
     @media (max-width: 700px) {
       h2 { font-size: 1.55em; }
-      .hero { min-height: min(80vh, 680px); padding-bottom: 56px; }
-      .hero-logo { max-width: 320px; }
-      .hero-tagline { font-size: 1.2em; }
+      .pad, .making { padding: 60px 0; }
+      .hero { padding: 32px 16px 52px; }
+      .hero-logo { width: min(320px, 82%); }
+      .hero h1 { font-size: 0.86em; letter-spacing: 0.2em; }
+      .hero-tagline { font-size: 1.12em; }
+      .chips li { font-size: 0.8em; padding: 4px 11px; }
+      .reel { margin-top: 32px; border-radius: 12px; }
       .carousel { padding: 8px 20px 20px; gap: 14px; }
-      .carousel img { width: 320px; }
-      .feature-grid, .story-grid { grid-template-columns: 1fr; }
-      .hero-card .figure, .hero-card .figure img { height: 240px; max-height: 240px; }
-      .realms, .heroes, .bosses, .features, .story { padding: 60px 0; }
+      .carousel a { width: 300px; }
+      .area-grid, .feature-grid, .grid-2, .grid-3, .ship-grid { grid-template-columns: 1fr; }
+      .area.hub { grid-column: auto; }
+      .ui-grid { grid-template-columns: 1fr 1fr; }
+      .ui-grid figure, .ui-grid figure.w3 { grid-column: span 1; }
+      .ui-grid figure.w3 { grid-column: span 2; }
+      .stat-row { grid-template-columns: repeat(2, 1fr); }
+      .stat b { font-size: 1.7em; }
+      .step { padding-left: 0; padding-bottom: 52px; }
+      .step::before { display: none; }
+      .step-num { position: static; width: 40px; height: 40px; font-size: 1em; margin-bottom: 6px; }
+      .step h3 { font-size: 1.22em; padding-top: 0; }
+      .stages { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+      .turn-grid { grid-template-columns: repeat(2, 1fr); }
+      .ui-grid figure:last-child { grid-column: span 2; }
+      .screenshots .lead { padding: 0 20px; }
+      .champion { grid-template-columns: 120px 1fr; }
+      .client-cta { padding: 30px 20px; }
+      .client-cta .display, .cta .display { font-size: 1.35em; }
+      .gif-row { grid-template-columns: repeat(2, 1fr); }
+      .lightbox { padding: 64px 12px 20px; }
+      .lightbox .lb-prev, .lightbox .lb-next { top: auto; bottom: 16px; transform: none; }
     }
 
     @media (max-width: 480px) {
-      .realm-grid, .hero-row, .boss-grid { grid-template-columns: 1fr; }
-      .realm-card { aspect-ratio: 16 / 10; }
-      .hero-subtitle { letter-spacing: 0.2em; font-size: 0.9em; }
-      .carousel img { width: 280px; }
-      .cta .display { font-size: 1.45em; }
+      .hero-row { grid-template-columns: 1fr; }
+      .carousel a { width: 270px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .coming::before { animation: none; }
+      .area, .hero-card, .feature-card, .shot, .carousel a { transition: none; }
     }
   </style>
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
+
   <!-- Falling ash / ember ambiance -->
   <div class="ash-fx" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
   <style>
@@ -682,322 +1052,461 @@
       100% { transform: translate3d(26px,106vh,0) rotate(260deg); opacity: 0; }
     }
     @media (max-width: 480px) { .ash-fx span:nth-child(4), .ash-fx span:nth-child(11) { display: none; } }
+    @media (prefers-reduced-motion: reduce) { .ash-fx { display: none; } }
   </style>
 
-
   <!-- Hero -->
-  <section class="hero">
-    <div class="hero-head">
-      <img src="images/logo.png" alt="Depths of Ruin" class="hero-logo">
-      <p class="hero-subtitle">A Norse Roguelite Action RPG</p>
+  <header class="hero">
+    <img src="images/logo-500.webp" srcset="images/logo-500.webp 500w, images/logo-1000.webp 1000w" sizes="(max-width: 700px) 320px, 480px" alt="Depths of Ruin" class="hero-logo" width="500" height="279" fetchpriority="high">
+    <h1>A Norse Action RPG in Full 3D</h1>
+    <p class="hero-tagline">Fight the dead from a snowbound village to the Barrow King's throne, through snow, rain and storm, under a fixed isometric camera.</p>
+    <ul class="chips" aria-label="Status">
+      <li class="on">In production</li>
+      <li>PC / Steam first</li>
+      <li>iOS and Android in testing</li>
+      <li>Controller support</li>
+    </ul>
+    <div class="cta-row">
+      <!-- Steam store URL goes here once the store page exists: turn this status into a
+           link, e.g. <a class="..." href="https://store.steampowered.com/app/<APP_ID>/Depths_of_Ruin/">Wishlist on Steam</a> -->
+      <span class="coming">Coming to Steam</span>
+      <a class="btn-ghost" href="#making-of">How it is made</a>
     </div>
-    <div class="hero-foot">
-      <p class="hero-tagline">The dead have stopped keeping their bargain.</p>
-      <div class="cta-row">
-        <!-- TODO: point at the Steam store page once it exists, e.g.
-             https://store.steampowered.com/app/<APP_ID>/Depths_of_Ruin/ -->
-        <a class="steam-cta" href="#" data-steam-app="" rel="noopener">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.7 2 2.4 6.1 2 11.3l5.4 2.2a2.8 2.8 0 0 1 1.6-.5h.2l2.4-3.5v-.1a3.8 3.8 0 1 1 3.8 3.8h-.1l-3.4 2.4v.2a2.8 2.8 0 0 1-5.6.3L2.4 14.6A10 10 0 1 0 12 2Zm-5.7 15.2 1.2.5a2.1 2.1 0 1 0 1.1-4l-1.3-.5a1.5 1.5 0 1 1-1 2.8Zm9.1-8.2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Zm0 .6a1.9 1.9 0 1 1 0 3.8 1.9 1.9 0 0 1 0-3.8Z"/></svg>
-          Wishlist on Steam
-        </a>
-        <span class="coming">Coming to Steam</span>
-      </div>
-      <p class="hero-note">Four heroes. Eight realms. One staircase, and it only goes down.</p>
+    <div class="reel">
+      <video id="reel" controls muted playsinline loop preload="none" poster="media/reel-poster.jpg" width="1280" height="720" aria-label="Depths of Ruin gameplay reel, 56 seconds, no sound">
+        <source src="media/reel.mp4" type="video/mp4">
+      </video>
+      <button class="reel-play" type="button" aria-label="Play the gameplay reel" hidden><span></span>Play the reel</button>
     </div>
-  </section>
+    <p class="reel-note">Gameplay reel, captured in-engine. Silent.</p>
+  </header>
+
+  <main id="main">
 
   <!-- Screenshots -->
-  <section class="screenshots">
-    <span class="kicker">In the dark</span>
-    <h2>Screenshots</h2>
-    <div class="carousel">
-      <img src="images/screenshot-01.jpg" alt="The Berserker fights the dead at a barred door in the Forge Keep">
-      <img src="images/screenshot-02.jpg" alt="Dusk in Hallstead: the barrow mouth stands open">
-      <img src="images/screenshot-03.jpg" alt="Hel's Warden in Frozen Helheim">
-      <img src="images/screenshot-04.jpg" alt="The camp: the roster on their plinths, the chosen hero in the arch">
-      <img src="images/screenshot-05.jpg" alt="The war table in the Forge Keep">
-      <img src="images/screenshot-06.jpg" alt="Ketil Half-Ear speaks in Hallstead's square">
-      <img src="images/screenshot-07.jpg" alt="The longhouses of Hallstead">
-      <img src="images/screenshot-08.jpg" alt="Fire giants at the Muspelheim Gate">
-      <img src="images/screenshot-09.jpg" alt="The descent: eight realms down the world tree">
-      <img src="images/screenshot-10.jpg" alt="Choosing a blessing">
+  <section class="screenshots band" aria-labelledby="shots-title">
+    <span class="kicker">In the engine</span>
+    <h2 id="shots-title">Screenshots</h2>
+    <p class="lead" style="margin-bottom:24px">Captured from the game as it runs today. Select one to see it full size.</p>
+    <div class="carousel" data-gallery>
+      <a href="media/shots/screenshot-12.jpg"><img src="media/shots/thumbs/screenshot-12.jpg" width="1040" height="586" loading="lazy" decoding="async" alt="The Berserker surrounded by barrow brutes in the Ruined Keep, with red attack marks on the floor"></a>
+      <a href="media/shots/screenshot-01.jpg"><img src="media/shots/thumbs/screenshot-01.jpg" width="1040" height="586" loading="lazy" decoding="async" alt="The live 3D title screen: the Berserker beside a campfire before a snowbound barrow door"></a>
+      <a href="media/shots/screenshot-11.jpg"><img src="media/shots/thumbs/screenshot-11.jpg" width="1040" height="586" loading="lazy" decoding="async" alt="A ring of fire in the candlelit Deep Crypt, a hulking armoured foe closing in"></a>
+      <a href="media/shots/screenshot-05.jpg"><img src="media/shots/thumbs/screenshot-05.jpg" width="1040" height="586" loading="lazy" decoding="async" alt="Storm Bridge: a walled stone span in the rain, braziers lit, the dead closing in"></a>
+      <a href="media/shots/screenshot-06.jpg"><img src="media/shots/thumbs/screenshot-06.jpg" width="1040" height="586" loading="lazy" decoding="async" alt="Snow Ruins: telegraphed attacks crossing the snow under long tree shadows"></a>
+      <a href="media/shots/screenshot-10.jpg"><img src="media/shots/thumbs/screenshot-10.jpg" width="1040" height="586" loading="lazy" decoding="async" alt="Old Town Yard: a fight among timbered houses, crates and hanging laundry"></a>
+      <a href="media/shots/screenshot-09.jpg"><img src="media/shots/thumbs/screenshot-09.jpg" width="1040" height="586" loading="lazy" decoding="async" alt="Rain Moor: fire and frost burst around a foe on a rain-soaked path"></a>
+      <a href="media/shots/screenshot-02.jpg"><img src="media/shots/thumbs/screenshot-02.jpg" width="1040" height="586" loading="lazy" decoding="async" alt="Hallstead: the Berserker by the rune circle in the snowbound village"></a>
+      <a href="media/shots/screenshot-07.jpg"><img src="media/shots/thumbs/screenshot-07.jpg" width="1040" height="586" loading="lazy" decoding="async" alt="An archer's red aim line locks onto the Berserker in the Ruined Keep"></a>
+      <a href="media/shots/screenshot-04.jpg"><img src="media/shots/thumbs/screenshot-04.jpg" width="1040" height="586" loading="lazy" decoding="async" alt="Highland Gate: the Valkyrie on mossy cobbles between ruined walls"></a>
     </div>
+    <p class="hint">Drag or scroll to browse.</p>
   </section>
 
-  <!-- Realms -->
-  <section class="realms">
+  <!-- The world -->
+  <section class="world pad" id="world" aria-labelledby="world-title">
     <div class="wrap">
-      <span class="kicker">Eight realms</span>
-      <h2>The Staircase Keeps Going Down</h2>
-      <p class="lead">Every raid is a descent. Each realm has its own rooms, its own dead, and a lord at the bottom of it who is not expecting company.</p>
-      <div class="realm-grid">
-        <div class="realm-card">
-          <img class="bg" src="images/realm-barrows.jpg" alt="">
-          <span class="realm-num">I</span>
-          <div class="realm-body">
-            <img class="rune" src="images/rune-barrows.png" alt="">
-            <h3>Barrow Crypts</h3>
-            <p>They buried their kings under the hills, with their swords and their horses and their debts.</p>
-          </div>
-        </div>
-        <div class="realm-card">
-          <img class="bg" src="images/realm-helheim.jpg" alt="">
-          <span class="realm-num">II</span>
-          <div class="realm-body">
-            <img class="rune" src="images/rune-helheim.png" alt="">
-            <h3>Frozen Helheim</h3>
-            <p>Hel keeps her dead standing. She thinks it is tidier.</p>
-          </div>
-        </div>
-        <div class="realm-card">
-          <img class="bg" src="images/realm-muspelheim.jpg" alt="">
-          <span class="realm-num">III</span>
-          <div class="realm-body">
-            <img class="rune" src="images/rune-muspelheim.png" alt="">
-            <h3>Muspelheim Gate</h3>
-            <p>There is a door at the bottom of the ice, and it is warm.</p>
-          </div>
-        </div>
-        <div class="realm-card">
-          <img class="bg" src="images/realm-nastrond.jpg" alt="">
-          <span class="realm-num">IV</span>
-          <div class="realm-body">
-            <img class="rune" src="images/rune-nastrond.png" alt="">
-            <h3>Nastr&ouml;nd</h3>
-            <p>A shore of bones, and a hall roofed with the backs of serpents.</p>
-          </div>
-        </div>
-        <div class="realm-card">
-          <img class="bg" src="images/realm-jotunheim.jpg" alt="">
-          <span class="realm-num">V</span>
-          <div class="realm-body">
-            <img class="rune" src="images/rune-jotunheim.png" alt="">
-            <h3>Jotunheim</h3>
-            <p>The stairs give out and the country begins: everything here was built for something taller.</p>
-          </div>
-        </div>
-        <div class="realm-card">
-          <img class="bg" src="images/realm-svartalfheim.jpg" alt="">
-          <span class="realm-num">VI</span>
-          <div class="realm-body">
-            <img class="rune" src="images/rune-svartalfheim.png" alt="">
-            <h3>Svartalfheim</h3>
-            <p>Down among the roots the dwarves cut a forge into the dark and never put it out.</p>
-          </div>
-        </div>
-        <div class="realm-card">
-          <img class="bg" src="images/realm-vanaheim.jpg" alt="">
-          <span class="realm-num">VII</span>
-          <div class="realm-body">
-            <img class="rune" src="images/rune-vanaheim.png" alt="">
-            <h3>Vanaheim</h3>
-            <p>Green country, and every green thing in it is older than your line.</p>
-          </div>
-        </div>
-        <div class="realm-card">
-          <img class="bg" src="images/realm-asgard.jpg" alt="">
-          <span class="realm-num">VIII</span>
-          <div class="realm-body">
-            <img class="rune" src="images/rune-asgard.png" alt="">
-            <h3>Asgard</h3>
-            <p>The bridge is still there. Burning, as it was promised it would be.</p>
-          </div>
-        </div>
+      <span class="kicker">Nine areas</span>
+      <h2 id="world-title">The World</h2>
+      <p class="lead">From the village hub to the crypts below it, every area is built in 3D with its own light and weather. Each card plays its loop when you hover it, focus it, or scroll it into view on a phone.</p>
+      <div class="area-grid">
+        <figure class="clip area hub" tabindex="0">
+          <video muted loop playsinline preload="none" data-poster="media/area-village.jpg" width="960" height="540" data-loop aria-label="Hallstead loop"><source src="media/area-village.mp4" type="video/mp4"></video>
+          <span class="live" aria-hidden="true">Loop</span>
+          <figcaption><h3>Hallstead</h3><p>The snowbound village hub: longhouses, a working forge, and a rune circle at its heart.</p></figcaption>
+        </figure>
+        <figure class="clip area" tabindex="0">
+          <video muted loop playsinline preload="none" data-poster="media/area-woods.jpg" width="960" height="540" data-loop aria-label="Autumn Woods loop"><source src="media/area-woods.mp4" type="video/mp4"></video>
+          <span class="live" aria-hidden="true">Loop</span>
+          <figcaption><h3>Autumn Woods</h3><p>Gold and rust trees, falling leaves, a stream.</p></figcaption>
+        </figure>
+        <figure class="clip area" tabindex="0">
+          <video muted loop playsinline preload="none" data-poster="media/area-highland.jpg" width="960" height="540" data-loop aria-label="Highland Gate loop"><source src="media/area-highland.mp4" type="video/mp4"></video>
+          <span class="live" aria-hidden="true">Loop</span>
+          <figcaption><h3>Highland Gate</h3><p>Mossy cobbles under ruined arches.</p></figcaption>
+        </figure>
+        <figure class="clip area" tabindex="0">
+          <video muted loop playsinline preload="none" data-poster="media/area-bridge.jpg" width="960" height="540" data-loop aria-label="Storm Bridge loop"><source src="media/area-bridge.mp4" type="video/mp4"></video>
+          <span class="live" aria-hidden="true">Loop</span>
+          <figcaption><h3>Storm Bridge</h3><p>A bridge over a chasm, in rain and lightning.</p></figcaption>
+        </figure>
+        <figure class="clip area" tabindex="0">
+          <video muted loop playsinline preload="none" data-poster="media/area-snow.jpg" width="960" height="540" data-loop aria-label="Snow Ruins loop"><source src="media/area-snow.mp4" type="video/mp4"></video>
+          <span class="live" aria-hidden="true">Loop</span>
+          <figcaption><h3>Snow Ruins</h3><p>A gorge, a natural arch and a ruined tower.</p></figcaption>
+        </figure>
+        <figure class="clip area" tabindex="0">
+          <video muted loop playsinline preload="none" data-poster="media/area-keep.jpg" width="960" height="540" data-loop aria-label="The Ruined Keep loop"><source src="media/area-keep.mp4" type="video/mp4"></video>
+          <span class="live" aria-hidden="true">Loop</span>
+          <figcaption><h3>The Ruined Keep</h3><p>Snow-dusted stone halls and braziers. The Barrow King's throne.</p></figcaption>
+        </figure>
+        <figure class="clip area" tabindex="0">
+          <video muted loop playsinline preload="none" data-poster="media/area-moor.jpg" width="960" height="540" data-loop aria-label="Rain Moor loop"><source src="media/area-moor.mp4" type="video/mp4"></video>
+          <span class="live" aria-hidden="true">Loop</span>
+          <figcaption><h3>Rain Moor</h3><p>Rain mist and dark trees.</p></figcaption>
+        </figure>
+        <figure class="clip area" tabindex="0">
+          <video muted loop playsinline preload="none" data-poster="media/area-town.jpg" width="960" height="540" data-loop aria-label="Old Town Yard loop"><source src="media/area-town.mp4" type="video/mp4"></video>
+          <span class="live" aria-hidden="true">Loop</span>
+          <figcaption><h3>Old Town Yard</h3><p>Timbered houses around a cluttered yard.</p></figcaption>
+        </figure>
+        <figure class="clip area" tabindex="0">
+          <video muted loop playsinline preload="none" data-poster="media/area-crypt.jpg" width="960" height="540" data-loop aria-label="Deep Crypt loop"><source src="media/area-crypt.mp4" type="video/mp4"></video>
+          <span class="live" aria-hidden="true">Loop</span>
+          <figcaption><h3>Deep Crypt</h3><p>Candles and dark pools. A champion waits.</p></figcaption>
+        </figure>
       </div>
     </div>
   </section>
 
   <!-- Heroes -->
-  <section class="heroes">
+  <section class="heroes band pad" aria-labelledby="heroes-title">
     <div class="wrap">
       <span class="kicker">Four heroes</span>
-      <h2>Who Goes Down</h2>
-      <p class="lead">One skill, one ultimate, and a body built for a different kind of fight. Three of them have to be earned.</p>
+      <h2 id="heroes-title">Who Goes Down</h2>
+      <p class="lead">Four playable heroes, each a full 3D character with their own weapon and skills.</p>
       <div class="hero-row">
-        <div class="hero-card">
-          <div class="figure"><img src="images/hero-berserker.png" alt="The Berserker"></div>
-          <h3>Berserker</h3>
-          <p class="role">Axe fury. A whirlwind that shreds crowds.</p>
-          <span class="moves">Whirl &middot; Ragnar&ouml;k</span>
-        </div>
-        <div class="hero-card">
-          <div class="figure"><img src="images/hero-valkyrie.png" alt="The Valkyrie"></div>
-          <h3>Valkyrie</h3>
-          <p class="role">Spear huntress. Piercing throws.</p>
-          <span class="moves">Volley &middot; Spearstorm</span>
-        </div>
-        <div class="hero-card">
-          <div class="figure"><img src="images/hero-seidkona.png" alt="The Seiðkona"></div>
-          <h3>Sei&eth;kona</h3>
-          <p class="role">Rune seeress. Chilling frost magic.</p>
-          <span class="moves">Nova &middot; Fimbulwinter</span>
-        </div>
-        <div class="hero-card">
-          <div class="figure"><img src="images/hero-jotunn.png" alt="The Jötunn"></div>
-          <h3>J&ouml;tunn</h3>
-          <p class="role">Mountain giant. Slow, immense, splits the ground.</p>
-          <span class="moves">Sunder &middot; Worldbreaker</span>
-        </div>
+        <article class="hero-card">
+          <div class="clip" tabindex="0">
+            <video muted loop playsinline preload="none" data-poster="media/hero-berserker.jpg" width="960" height="540" data-loop aria-label="The Berserker in combat"><source src="media/hero-berserker.mp4" type="video/mp4"></video>
+            <span class="live" aria-hidden="true">Loop</span>
+          </div>
+          <div class="body">
+            <h3>Berserker</h3>
+            <span class="weapon">Two-handed axe</span>
+            <p>A brawler who wades in close, with slams and a war cry.</p>
+          </div>
+        </article>
+        <article class="hero-card">
+          <div class="clip" tabindex="0">
+            <video muted loop playsinline preload="none" data-poster="media/hero-valkyrie.jpg" width="960" height="540" data-loop aria-label="The Valkyrie in combat"><source src="media/hero-valkyrie.mp4" type="video/mp4"></video>
+            <span class="live" aria-hidden="true">Loop</span>
+          </div>
+          <div class="body">
+            <h3>Valkyrie</h3>
+            <span class="weapon">Spear</span>
+            <p>Fights at a spear's length.</p>
+          </div>
+        </article>
+        <article class="hero-card">
+          <div class="clip" tabindex="0">
+            <video muted loop playsinline preload="none" data-poster="media/hero-seidkona.jpg" width="960" height="540" data-loop aria-label="The Seiðkona in combat"><source src="media/hero-seidkona.mp4" type="video/mp4"></video>
+            <span class="live" aria-hidden="true">Loop</span>
+          </div>
+          <div class="body">
+            <h3>Sei&eth;kona</h3>
+            <span class="weapon">Staff</span>
+            <p>A caster of frost and fire.</p>
+          </div>
+        </article>
+        <article class="hero-card">
+          <div class="clip" tabindex="0">
+            <video muted loop playsinline preload="none" data-poster="media/hero-jotunn.jpg" width="960" height="540" data-loop aria-label="The Jötunn in combat"><source src="media/hero-jotunn.mp4" type="video/mp4"></video>
+            <span class="live" aria-hidden="true">Loop</span>
+          </div>
+          <div class="body">
+            <h3>J&ouml;tunn</h3>
+            <span class="weapon">Great maul</span>
+            <p>A giant's weight behind every swing of the maul.</p>
+          </div>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- Bosses -->
-  <section class="bosses">
+  <!-- Foes and bosses -->
+  <section class="foes pad" aria-labelledby="foes-title">
     <div class="wrap">
-      <span class="kicker">Eight lords</span>
-      <h2>What Waits at the Bottom</h2>
-      <p class="lead">Each realm is held by something that has had a very long time to get comfortable.</p>
-      <div class="boss-grid">
-        <div class="boss-card">
-          <img src="images/boss-barrows.png" alt="The Barrow King">
+      <span class="kicker">Foes and bosses</span>
+      <h2 id="foes-title">What Waits Below</h2>
+      <p class="lead">The barrows have emptied. Every attack worth fearing is marked in red on the ground before it lands.</p>
+      <div class="foes-layout">
+        <div class="clip" tabindex="0">
+          <video muted loop playsinline preload="none" data-poster="media/boss-barrow-king.jpg" width="960" height="540" data-loop data-autoplay aria-label="The Barrow King fight in the Ruined Keep"><source src="media/boss-barrow-king.mp4" type="video/mp4"></video>
+          <span class="live" aria-hidden="true">Loop</span>
+        </div>
+        <div class="boss-text">
           <h3>The Barrow King</h3>
-          <p class="realm">Barrow Crypts</p>
-          <p>Comes apart like wet rope, and the crown goes out.</p>
-        </div>
-        <div class="boss-card">
-          <img src="images/boss-helheim.png" alt="Hel's Warden">
-          <h3>Hel's Warden</h3>
-          <p class="realm">Frozen Helheim</p>
-          <p>Splits down the middle, and the ice inside him goes out like a lamp.</p>
-        </div>
-        <div class="boss-card">
-          <img src="images/boss-muspelheim.png" alt="Surtr's Herald">
-          <h3>Surtr's Herald</h3>
-          <p class="realm">Muspelheim Gate</p>
-          <p>Burns down to slag, and the slag keeps screaming a while.</p>
-        </div>
-        <div class="boss-card">
-          <img src="images/boss-nastrond.png" alt="Níðhöggr">
-          <h3>N&iacute;&eth;h&ouml;ggr</h3>
-          <p class="realm">Nastr&ouml;nd</p>
-          <p>Its head comes down and does not come up.</p>
-        </div>
-        <div class="boss-card">
-          <img src="images/boss-jotunheim.png" alt="Thrym, Frost-Thane">
-          <h3>Thrym, Frost-Thane</h3>
-          <p class="realm">Jotunheim</p>
-          <p>Goes down a piece at a time, the way a mountain does.</p>
-        </div>
-        <div class="boss-card">
-          <img src="images/boss-svartalfheim.png" alt="Eitri the Deep-Smith">
-          <h3>Eitri the Deep-Smith</h3>
-          <p class="realm">Svartalfheim</p>
-          <p>Goes into his own crucible, and the metal takes him without complaint.</p>
-        </div>
-        <div class="boss-card">
-          <img src="images/boss-vanaheim.png" alt="Gullveig Thrice-Burned">
-          <h3>Gullveig Thrice-Burned</h3>
-          <p class="realm">Vanaheim</p>
-          <p>Burns a fourth time, and this once nothing walks out.</p>
-        </div>
-        <div class="boss-card">
-          <img src="images/boss-asgard.png" alt="The Watchman at the Rainbow">
-          <h3>The Watchman at the Rainbow</h3>
-          <p class="realm">Asgard</p>
-          <p>Falls off the rainbow with the horn still in his hand.</p>
+          <p class="where">Boss &middot; The Ruined Keep</p>
+          <p>He holds the throne of the Ruined Keep. Every blow is drawn on the floor first, a sweeping cone or a wide ring, so the fight is won by reading the ground.</p>
+          <ul class="roster" aria-label="Foes">
+            <li>Draugr</li><li>Barrow brutes</li><li>Bone slingers</li><li>Grave mires</li><li>Barrow bombers</li><li>Skeleton warriors</li><li>Skeleton archers</li><li>Ghouls</li><li>Cultists</li>
+            <li class="boss">The Barrow King</li><li class="boss">The Barrow Champion</li>
+          </ul>
+          <div class="champion">
+            <a class="shot" href="media/shots/screenshot-11.jpg" data-caption="The Deep Crypt, where the Barrow Champion waits"><img src="media/shots/thumbs/screenshot-11.jpg" width="1040" height="586" loading="lazy" decoding="async" alt="A ring of fire in the candlelit Deep Crypt"></a>
+            <div>
+              <h4>The Barrow Champion</h4>
+              <p>The second boss, waiting in the Deep Crypt among candles and dark pools.</p>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
   <!-- Features -->
-  <section class="features">
+  <section class="features band pad" aria-labelledby="features-title">
     <div class="wrap">
       <span class="kicker">How it plays</span>
-      <h2>Every Run Is a Descent</h2>
-      <p class="lead">Fast, readable action with a build that comes together one blessing at a time, and a camp that remembers what you brought back.</p>
+      <h2 id="features-title">Built and Playable Today</h2>
+      <p class="lead">Everything below is in the current build.</p>
       <div class="feature-grid">
         <div class="feature-card">
-          <img src="images/icon-descent.png" alt="">
-          <div>
-            <h3>A room ends by leaving it</h3>
-            <p>Killing everything is not the objective. A keybearer stirs, drops the key, and the gate opens: walk through it while the siege keeps coming.</p>
-          </div>
+          <h3>Real-time combat</h3>
+          <p>Attack chains and skills, fought in real time under a fixed isometric camera that keeps the whole fight in view.</p>
         </div>
         <div class="feature-card">
-          <img src="images/icon-gods.png" alt="">
-          <div>
-            <h3>Blessings of three gods</h3>
-            <p>Odin, Thor and Loki each offer their favor. Stack a blessing three deep, or hold two gods at once and evolve them into something neither meant.</p>
-          </div>
+          <h3>Read the ground</h3>
+          <p>Enemy attacks are telegraphed with red marks on the floor: a line for an archer's shot, a cone for a sweep, a ring for a slam.</p>
         </div>
         <div class="feature-card">
-          <img src="images/icon-elements.png" alt="">
-          <div>
-            <h3>Burn, frost, shock</h3>
-            <p>Every hit can carry a status, and statuses react. Freeze what is burning, shock what is frozen, and watch the room come apart.</p>
-          </div>
+          <h3>Gear, bag and smith</h3>
+          <p>Loot goes into your bag. At the smith you buy, sell, upgrade and commission new gear.</p>
         </div>
         <div class="feature-card">
-          <img src="images/icon-skill.png" alt="">
-          <div>
-            <h3>One skill, one ultimate</h3>
-            <p>No hotbar to manage. Each hero has an attack, a skill on a short cooldown, and an ultimate charged by the damage you deal.</p>
-          </div>
+          <h3>Weather that moves</h3>
+          <p>Snow, rain, falling leaves, dust, and storms with lightning flicker and thunder. Ground fog parts around the hero as you walk.</p>
         </div>
         <div class="feature-card">
-          <img src="images/icon-camp.png" alt="">
-          <div>
-            <h3>The camp remembers</h3>
-            <p>Gear drops, and comes home with you. Wear it, forge it, spend on talents that last for good, and take bounties back down.</p>
-          </div>
+          <h3>Fire and light</h3>
+          <p>Simulated fire with sparks and smoke. Three lighting quality tiers, Low, High and Ultra, plus presets for phones.</p>
         </div>
         <div class="feature-card">
-          <img src="images/icon-lords.png" alt="">
-          <div>
-            <h3>Eight lords, eight realms</h3>
-            <p>Each realm ends at its lord, with a telegraphed fight that rewards reading the ground. Kill one and the staircase under its seat keeps going down.</p>
-          </div>
+          <h3>Controllers</h3>
+          <p>Full controller support, with button prompts for Xbox, PlayStation and Nintendo pads. PC on Steam first; iOS and Android builds in testing.</p>
+        </div>
+      </div>
+
+      <div class="ui-grid" data-gallery>
+        <figure class="w3">
+          <a class="shot" href="media/shots/ui-hud-full.jpg"><img src="media/shots/thumbs/ui-hud-full.jpg" width="1040" height="586" loading="lazy" decoding="async" alt="The in-game HUD during a fight in the Ruined Keep, with a damage number and the minimap"></a>
+          <figcaption class="cap"><b>HUD.</b> Orbs, a skill bar and a minimap, framed in carved stone.</figcaption>
+        </figure>
+        <figure class="w3">
+          <a class="shot" href="media/shots/ui-hud-map.jpg"><img src="media/shots/thumbs/ui-hud-map.jpg" width="1040" height="586" loading="lazy" decoding="async" alt="The minimap showing the rooms of the Ruined Keep"></a>
+          <figcaption class="cap"><b>Minimap.</b> The rooms around you at a glance.</figcaption>
+        </figure>
+        <figure>
+          <a class="shot" href="media/shots/ui-bag-full.jpg"><img src="media/shots/thumbs/ui-bag-full.jpg" width="1040" height="586" loading="lazy" decoding="async" alt="The Bag: equipped gear, a full inventory grid and an item compared with what is worn"></a>
+          <figcaption class="cap"><b>The Bag.</b> Gear compared against what you wear.</figcaption>
+        </figure>
+        <figure>
+          <a class="shot" href="media/shots/ui-smith-buy.jpg"><img src="media/shots/thumbs/ui-smith-buy.jpg" width="1040" height="586" loading="lazy" decoding="async" alt="The Smith: buy, sell, upgrade and commission tabs"></a>
+          <figcaption class="cap"><b>The Smith.</b> Buy, sell, upgrade, commission.</figcaption>
+        </figure>
+        <figure>
+          <a class="shot" href="media/shots/ui-pick.jpg"><img src="media/shots/thumbs/ui-pick.jpg" width="1040" height="586" loading="lazy" decoding="async" alt="The Hero Stone: choosing between the Berserker, Valkyrie, Seiðkona and Jötunn"></a>
+          <figcaption class="cap"><b>The Hero Stone.</b> Pick who goes down.</figcaption>
+        </figure>
+      </div>
+
+      <div class="story-strip">
+        <div class="clip" tabindex="0">
+          <video muted loop playsinline preload="none" data-poster="media/title.jpg" width="960" height="540" data-loop aria-label="The live 3D title screen"><source src="media/title.mp4" type="video/mp4"></video>
+          <span class="live" aria-hidden="true">Loop</span>
+        </div>
+        <div>
+          <h3>A story, told in the world</h3>
+          <p>Chapter One plays out in story cutscenes with Hallstead's village cast. Even the title screen is live 3D: the hero waits by a fire at the barrow door until you choose.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Story -->
-  <section class="story">
+  <!-- Behind the scenes -->
+  <section class="making" id="making-of" aria-labelledby="making-title">
     <div class="wrap">
-      <span class="kicker">The bargain</span>
-      <h2>The Neverending Downward Spiral Stairs</h2>
-      <div class="story-grid">
-        <div class="panel">
-          <img src="images/story-1.jpg" alt="Kings buried under the hills">
-          <p>They buried their kings under the hills, with their swords and their horses and their debts.</p>
-        </div>
-        <div class="panel">
-          <img src="images/story-2.jpg" alt="The mouth of the barrow">
-          <p>Something down there has stopped keeping its side of the arrangement.</p>
-        </div>
-        <div class="panel">
-          <img src="images/story-3.jpg" alt="Below the barrows, Helheim">
-          <p>Below the barrows the air stops moving, and then it stops being air.</p>
-        </div>
-        <div class="panel">
-          <img src="images/story-4.jpg" alt="The burning bridge to Asgard">
-          <p>The bridge is still there. Burning, as it was promised it would be.</p>
-        </div>
+      <span class="kicker">Behind the scenes</span>
+      <h2 id="making-title">How It Is Made</h2>
+      <p class="lead">Depths of Ruin is made with the studio's own 3D pipeline: AI-assisted concept and base mesh, then hand-directed rigging, animation, lighting and polish. These are the working files.</p>
+
+      <div class="stat-row">
+        <div class="stat"><b>28</b><span>character records in the pipeline</span></div>
+        <div class="stat"><b>279</b><span>modular environment kit pieces</span></div>
+        <div class="stat"><b>45</b><span>automated instruments gating each change</span></div>
+        <div class="stat"><b>1</b><span>project shipping to Steam, iOS and Android</span></div>
+      </div>
+
+      <div class="steps">
+
+        <article class="step">
+          <span class="step-num" aria-hidden="true">1</span>
+          <h3>Concept to model</h3>
+          <p>Each character starts as an AI-assisted concept, directed by hand. An AI-assisted base mesh is made from that concept, then checked against it side by side before it moves on.</p>
+          <div class="grid-2" data-gallery>
+            <figure class="pair"><a class="shot" href="media/bts/berserker_concept_vs_model.jpg" data-caption="Berserker: concept (left) and 3D model (right)"><img src="media/bts/berserker_concept_vs_model.jpg" width="2048" height="1024" loading="lazy" decoding="async" alt="Berserker: concept painting on the left, 3D model on the right"></a><span class="tag l">Concept</span><span class="tag r">Model</span></figure>
+            <figure class="pair"><a class="shot" href="media/bts/valkyrie_concept_vs_model.jpg" data-caption="Valkyrie: concept (left) and 3D model (right)"><img src="media/bts/valkyrie_concept_vs_model.jpg" width="2048" height="1024" loading="lazy" decoding="async" alt="Valkyrie: concept painting on the left, 3D model on the right"></a><span class="tag l">Concept</span><span class="tag r">Model</span></figure>
+            <figure class="pair"><a class="shot" href="media/bts/seidkona_concept_vs_model.jpg" data-caption="Seiðkona: concept (left) and 3D model (right)"><img src="media/bts/seidkona_concept_vs_model.jpg" width="2048" height="1024" loading="lazy" decoding="async" alt="Seiðkona: concept painting on the left, 3D model on the right"></a><span class="tag l">Concept</span><span class="tag r">Model</span></figure>
+            <figure class="pair"><a class="shot" href="media/bts/jotunn_concept_vs_model.jpg" data-caption="Jötunn: concept (left) and 3D model (right)"><img src="media/bts/jotunn_concept_vs_model.jpg" width="2048" height="1024" loading="lazy" decoding="async" alt="Jötunn: concept painting on the left, 3D model on the right"></a><span class="tag l">Concept</span><span class="tag r">Model</span></figure>
+          </div>
+        </article>
+
+        <article class="step">
+          <span class="step-num" aria-hidden="true">2</span>
+          <h3>Four stages: clay, wireframe, textured, rigged</h3>
+          <p>The pipeline holds <strong>28 character records</strong>. Each model is reviewed in four stages: clay to judge the form, wireframe to check the mesh, textured, and rigged with a skeleton for animation. Pick a character to see its stages.</p>
+          <div class="picker" role="group" aria-label="Choose a character">
+            <button type="button" aria-pressed="true" data-strip="berserker">Berserker</button>
+            <button type="button" aria-pressed="false" data-strip="valkyrie">Valkyrie</button>
+            <button type="button" aria-pressed="false" data-strip="seidkona">Sei&eth;kona</button>
+            <button type="button" aria-pressed="false" data-strip="jotunn">J&ouml;tunn</button>
+            <button type="button" aria-pressed="false" data-strip="boss_barrow">Barrow King</button>
+            <button type="button" aria-pressed="false" data-strip="barrow_brute">Barrow brute</button>
+            <button type="button" aria-pressed="false" data-strip="draugr">Draugr</button>
+            <button type="button" aria-pressed="false" data-strip="ghoul">Ghoul</button>
+            <button type="button" aria-pressed="false" data-strip="skeleton_warrior">Skeleton warrior</button>
+          </div>
+          <div class="stages" id="stages" aria-live="polite">
+            <figure><img src="media/bts/berserker_stages_strip.jpg" width="4096" height="1024" loading="lazy" decoding="async" alt="Berserker, clay stage"><figcaption>Clay</figcaption></figure>
+            <figure><img src="media/bts/berserker_stages_strip.jpg" width="4096" height="1024" loading="lazy" decoding="async" alt="Berserker, wireframe stage"><figcaption>Wireframe</figcaption></figure>
+            <figure><img src="media/bts/berserker_stages_strip.jpg" width="4096" height="1024" loading="lazy" decoding="async" alt="Berserker, textured stage"><figcaption>Textured</figcaption></figure>
+            <figure><img src="media/bts/berserker_stages_strip.jpg" width="4096" height="1024" loading="lazy" decoding="async" alt="Berserker, rigged stage with its skeleton shown"><figcaption>Rigged</figcaption></figure>
+          </div>
+        </article>
+
+        <article class="step">
+          <span class="step-num" aria-hidden="true">3</span>
+          <h3>Turntables</h3>
+          <p>Models are reviewed on turntables, in clay and then textured, so problems show from every side and not just the front.</p>
+          <div class="turn-grid">
+            <figure>
+              <div class="clip"><video muted loop playsinline preload="none" data-poster="media/bts/berserker_turntable_clay.jpg" width="720" height="720" data-loop data-autoplay aria-label="Berserker clay turntable"><source src="media/bts/berserker_turntable_clay.mp4" type="video/mp4"></video><span class="tag l">Clay</span></div>
+              <figcaption>Berserker, clay</figcaption>
+            </figure>
+            <figure>
+              <div class="clip"><video muted loop playsinline preload="none" data-poster="media/bts/berserker_turntable.jpg" width="720" height="720" data-loop data-autoplay aria-label="Berserker textured turntable"><source src="media/bts/berserker_turntable.mp4" type="video/mp4"></video><span class="tag l">Textured</span></div>
+              <figcaption>Berserker, textured</figcaption>
+            </figure>
+            <figure>
+              <div class="clip"><video muted loop playsinline preload="none" data-poster="media/bts/valkyrie_turntable.jpg" width="720" height="720" data-loop data-autoplay aria-label="Valkyrie turntable"><source src="media/bts/valkyrie_turntable.mp4" type="video/mp4"></video></div>
+              <figcaption>Valkyrie</figcaption>
+            </figure>
+            <figure>
+              <div class="clip"><video muted loop playsinline preload="none" data-poster="media/bts/seidkona_turntable.jpg" width="720" height="720" data-loop data-autoplay aria-label="Seiðkona turntable"><source src="media/bts/seidkona_turntable.mp4" type="video/mp4"></video></div>
+              <figcaption>Sei&eth;kona</figcaption>
+            </figure>
+            <figure>
+              <div class="clip"><video muted loop playsinline preload="none" data-poster="media/bts/jotunn_turntable.jpg" width="720" height="720" data-loop data-autoplay aria-label="Jötunn turntable"><source src="media/bts/jotunn_turntable.mp4" type="video/mp4"></video></div>
+              <figcaption>J&ouml;tunn</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <article class="step anim">
+          <span class="step-num" aria-hidden="true">4</span>
+          <h3>Animation</h3>
+          <p>Clips are directed and checked on the bare skeleton and on the finished model side by side. Hero weapons are rigged with a <strong>two-hand grip solved at runtime</strong>, so both hands stay on a two-handed weapon while the body animates.</p>
+          <div class="clip">
+            <video muted loop playsinline preload="none" data-poster="media/bts/berserker_anim_side_by_side.jpg" width="1440" height="720" data-loop data-autoplay aria-label="Berserker animation: skeleton on the left, textured model on the right"><source src="media/bts/berserker_anim_side_by_side.mp4" type="video/mp4"></video>
+            <span class="tag l">Skeleton</span><span class="tag r">Textured</span>
+          </div>
+        </article>
+
+        <article class="step">
+          <span class="step-num" aria-hidden="true">5</span>
+          <h3>A modular environment kit</h3>
+          <p>The world is assembled from <strong>279 modular kit pieces</strong>: walls, broken walls, floors, arches, pillars, rubble and props, built in Blender and textured with scanned materials. Pieces are reviewed in clay and textured, then snapped into test rooms to check scale and light.</p>
+          <div class="grid-2" data-gallery style="margin-bottom:16px">
+            <figure class="pair"><a class="shot" href="media/bts/kit-kit-spread-clay.jpg" data-caption="Kit spread in clay"><img src="media/bts/kit-kit-spread-clay.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt="A spread of kit pieces in untextured clay: towers, arches, walls, props and floor tiles"></a><span class="tag l">Clay</span></figure>
+            <figure class="pair"><a class="shot" href="media/bts/kit-kit-spread-textured.jpg" data-caption="The same kit spread, textured"><img src="media/bts/kit-kit-spread-textured.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt="The same kit spread textured: snow-capped stone, wood, iron and fire"></a><span class="tag l">Textured</span></figure>
+          </div>
+          <div class="grid-3" data-gallery>
+            <figure><a class="shot" href="media/bts/kit-review-kit-sheet.jpg" data-caption="Kit review sheet: walls, arches, pillars, floors and rubble, each labelled"><img src="media/bts/kit-review-kit-sheet.jpg" width="1920" height="1200" loading="lazy" decoding="async" alt="A labelled kit review sheet of walls, arches, pillars, floors and rubble"></a><figcaption class="cap">Review sheet, every piece labelled.</figcaption></figure>
+            <figure><a class="shot" href="media/bts/kit-review-kit-room.jpg" data-caption="A test room built from kit pieces"><img src="media/bts/kit-review-kit-room.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="A test room assembled from kit pieces, lit by braziers"></a><figcaption class="cap">A test room snapped together.</figcaption></figure>
+            <figure><a class="shot" href="media/bts/kit-review-kit-room-close.jpg" data-caption="The same test room, closer"><img src="media/bts/kit-review-kit-room-close.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="The test room up close, snow on the wall tops and brazier light on the floor"></a><figcaption class="cap">The same room, closer.</figcaption></figure>
+          </div>
+        </article>
+
+        <article class="step">
+          <span class="step-num" aria-hidden="true">6</span>
+          <h3>Lighting and VFX</h3>
+          <p>Fire and smoke are <strong>simulated as fluids in Blender</strong> and baked into 8x8 flipbooks, 64 frames the game plays back in real time. The game's lighting runs in three desktop quality tiers, plus presets for phones.</p>
+          <ul class="tiers" aria-label="Lighting tiers"><li>Low</li><li>High</li><li>Ultra</li><li>Phone presets</li></ul>
+          <div class="vfx-grid">
+            <figure>
+              <a class="shot clip sq" href="media/bts/flame_8x8_sheet.png" data-caption="The baked 8x8 flame flipbook"><img class="fill" src="media/bts/flame_8x8_sheet.png" width="1024" height="1024" loading="lazy" decoding="async" alt="An 8x8 sheet of 64 baked flame frames"></a>
+              <figcaption class="cap">The baked 8x8 sheet.</figcaption>
+            </figure>
+            <figure>
+              <div class="clip sq"><video muted loop playsinline preload="none" data-poster="media/bts/flame_flipbook_loop.jpg" width="512" height="512" data-loop data-autoplay aria-label="The flame flipbook playing as a loop"><source src="media/bts/flame_flipbook_loop.mp4" type="video/mp4"></video></div>
+              <figcaption class="cap">The same sheet, playing.</figcaption>
+            </figure>
+            <figure>
+              <div class="clip wide"><video muted loop playsinline preload="none" data-poster="media/area-crypt.jpg" width="960" height="540" data-loop data-autoplay aria-label="Fire and candlelight in the Deep Crypt"><source src="media/area-crypt.mp4" type="video/mp4"></video></div>
+              <figcaption class="cap">In the game: fire and candlelight in the Deep Crypt.</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <article class="step">
+          <span class="step-num" aria-hidden="true">7</span>
+          <h3>Automated quality gates and shipping</h3>
+          <p><strong>45 automated instruments</strong>, 21 gameplay and quality probes plus shot and film tools, gate every change. One project ships to Steam, iOS and Android, and the promo footage is filmed by the same tools.</p>
+          <div class="ship-grid">
+            <div class="ship"><b>45</b><p>Automated instruments: 21 gameplay and quality probes, plus shot and film tools.</p></div>
+            <div class="ship"><b>3 platforms</b><p>Steam, iOS and Android, shipped from one Godot project.</p></div>
+            <div class="ship"><b>Filmed in-engine</b><p>The reel and the area, hero and boss loops on this page were filmed by an automated camera and an AI player.</p></div>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="client-cta">
+        <p class="display">Need a 3D pipeline like this for your game?</p>
+        <p>Characters from concept to rigged and animated, modular environment kits, baked effects, and the automated checks that keep it all shippable on PC and mobile. Taco Truck Games takes on co-development work.</p>
+        <a class="btn-solid" href="../#contact">Talk to the studio</a>
       </div>
     </div>
   </section>
 
-  <!-- trailer: when there is one, MeowWars' .video-wrapper pattern goes here -->
-
-  <!-- CTA -->
-  <section class="cta">
-    <p class="display">Below the kings' chairs,<br>the dark stairs seem to have no end...</p>
-    <div class="cta-row">
-      <a class="steam-cta" href="#" data-steam-app="" rel="noopener">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.7 2 2.4 6.1 2 11.3l5.4 2.2a2.8 2.8 0 0 1 1.6-.5h.2l2.4-3.5v-.1a3.8 3.8 0 1 1 3.8 3.8h-.1l-3.4 2.4v.2a2.8 2.8 0 0 1-5.6.3L2.4 14.6A10 10 0 1 0 12 2Zm-5.7 15.2 1.2.5a2.1 2.1 0 1 0 1.1-4l-1.3-.5a1.5 1.5 0 1 1-1 2.8Zm9.1-8.2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Zm0 .6a1.9 1.9 0 1 1 0 3.8 1.9 1.9 0 0 1 0-3.8Z"/></svg>
-        Wishlist on Steam
-      </a>
-      <span class="coming">Coming to Steam</span>
+  <!-- GIFs -->
+  <section class="gifs band pad" aria-labelledby="gifs-title">
+    <div class="wrap">
+      <span class="kicker">Share it</span>
+      <h2 id="gifs-title">GIFs</h2>
+      <p class="lead">Short loops for posts and press, about 2 MB each. Nothing here loads until you open it.</p>
+      <div class="gif-row">
+        <figure>
+          <a class="shot" href="media/gif/combat-berserker.gif" target="_blank" rel="noopener"><img src="media/gif/combat-berserker.jpg" width="420" height="236" loading="lazy" decoding="async" alt="Still from the Berserker combat GIF"></a>
+          <figcaption>Berserker combat<br><a href="media/gif/combat-berserker.gif" download>Download GIF (2.2 MB)</a></figcaption>
+        </figure>
+        <figure>
+          <a class="shot" href="media/gif/boss-barrow-king.gif" target="_blank" rel="noopener"><img src="media/gif/boss-barrow-king.jpg" width="420" height="236" loading="lazy" decoding="async" alt="Still from the Barrow King GIF"></a>
+          <figcaption>The Barrow King<br><a href="media/gif/boss-barrow-king.gif" download>Download GIF (1.8 MB)</a></figcaption>
+        </figure>
+        <figure>
+          <a class="shot" href="media/gif/storm-bridge.gif" target="_blank" rel="noopener"><img src="media/gif/storm-bridge.jpg" width="420" height="236" loading="lazy" decoding="async" alt="Still from the Storm Bridge GIF"></a>
+          <figcaption>Storm Bridge<br><a href="media/gif/storm-bridge.gif" download>Download GIF (2.3 MB)</a></figcaption>
+        </figure>
+        <figure>
+          <a class="shot" href="media/gif/highland-tilt.gif" target="_blank" rel="noopener"><img src="media/gif/highland-tilt.jpg" width="420" height="236" loading="lazy" decoding="async" alt="Still from the Highland Gate GIF"></a>
+          <figcaption>Highland Gate<br><a href="media/gif/highland-tilt.gif" download>Download GIF (2.7 MB)</a></figcaption>
+        </figure>
+        <figure>
+          <a class="shot" href="media/gif/jotunn-maul.gif" target="_blank" rel="noopener"><img src="media/gif/jotunn-maul.jpg" width="420" height="236" loading="lazy" decoding="async" alt="Still from the Jötunn maul GIF"></a>
+          <figcaption>J&ouml;tunn's maul<br><a href="media/gif/jotunn-maul.gif" download>Download GIF (2.1 MB)</a></figcaption>
+        </figure>
+      </div>
     </div>
   </section>
+
+  <!-- Closing -->
+  <section class="cta" aria-label="Coming to Steam">
+    <p class="display">The barrows are open.<br>Depths of Ruin is in production.</p>
+    <div class="cta-row">
+      <!-- Steam store URL goes here once the store page exists (see the note in the hero). -->
+      <span class="coming">Coming to Steam</span>
+      <a class="btn-ghost" href="#making-of">How it is made</a>
+    </div>
+  </section>
+
+  </main>
 
   <!-- Footer -->
   <footer class="footer">
     <p>&copy; 2026 Taco Truck Games, LLC &mdash; Seattle, WA</p>
-    <p class="disclosure">Art generated with Gemini, then hand-directed, corrected and cut. Sound effects are recorded (CC0 and CC-BY). Design decisions and direction are human.</p>
+    <p class="disclosure">Characters and art are made with an AI-assisted pipeline: AI-assisted concept and base mesh, then hand-directed rigging, animation, lighting and polish. Sound effects are recorded (CC0 and CC-BY). Design decisions and direction are human.</p>
     <div class="footer-links">
       <a href="privacy-policy.html">Privacy Policy</a>
       <a href="tos.html">Terms of Service</a>
@@ -1005,77 +1514,202 @@
     </div>
   </footer>
 
+  <!-- Screenshot viewer -->
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Image viewer">
+    <button class="lb-close" type="button" aria-label="Close">&times;</button>
+    <button class="lb-prev" type="button" aria-label="Previous image">&#8249;</button>
+    <button class="lb-next" type="button" aria-label="Next image">&#8250;</button>
+    <img alt="">
+    <p></p>
+  </div>
+
   <script>
     (function() {
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+      var canHover = window.matchMedia('(hover: hover) and (pointer: fine)');
+      var hasIO = 'IntersectionObserver' in window;
+
+      /* ── Carousel: gentle auto-scroll, click and drag ── */
       var carousel = document.querySelector('.carousel');
-      if (!carousel) return;
-
-      // --- Auto-scroll ---
-      var scrollSpeed = 0.5;
-      var autoScrollId;
-      var paused = false;
-
-      function autoScroll() {
-        if (!paused) {
-          carousel.scrollLeft += scrollSpeed;
-          if (carousel.scrollLeft >= carousel.scrollWidth - carousel.clientWidth) {
-            carousel.scrollLeft = 0;
-          }
+      var dragged = false;
+      if (carousel) {
+        var paused = reduce.matches, resumeTimer, isDown = false, startX = 0, scrollStart = 0;
+        function pauseAuto() {
+          paused = true;
+          clearTimeout(resumeTimer);
+          if (!reduce.matches) resumeTimer = setTimeout(function() { paused = false; }, 3000);
         }
-        autoScrollId = requestAnimationFrame(autoScroll);
-      }
-
-      autoScrollId = requestAnimationFrame(autoScroll);
-
-      var resumeTimer;
-      function pauseAutoScroll() {
-        paused = true;
-        clearTimeout(resumeTimer);
-        resumeTimer = setTimeout(function() { paused = false; }, 3000);
-      }
-
-      carousel.addEventListener('wheel', pauseAutoScroll);
-      carousel.addEventListener('touchstart', pauseAutoScroll);
-
-      // --- Click and drag ---
-      var isDragging = false;
-      var startX, scrollStart;
-
-      carousel.addEventListener('mousedown', function(e) {
-        isDragging = true;
-        startX = e.pageX - carousel.offsetLeft;
-        scrollStart = carousel.scrollLeft;
-        carousel.classList.add('dragging');
-        pauseAutoScroll();
-      });
-
-      carousel.addEventListener('mousemove', function(e) {
-        if (!isDragging) return;
-        e.preventDefault();
-        var x = e.pageX - carousel.offsetLeft;
-        carousel.scrollLeft = scrollStart - (x - startX);
-      });
-
-      carousel.addEventListener('mouseup', function() {
-        isDragging = false;
-        carousel.classList.remove('dragging');
-      });
-
-      carousel.addEventListener('mouseleave', function() {
-        isDragging = false;
-        carousel.classList.remove('dragging');
-      });
-
-      // The wishlist button has no store page to point at yet: until it does,
-      // a click scrolls to the screenshots rather than reloading the top.
-      document.querySelectorAll('.steam-cta').forEach(function(a) {
-        a.addEventListener('click', function(e) {
-          if (a.getAttribute('href') === '#') {
-            e.preventDefault();
-            document.querySelector('.screenshots').scrollIntoView({ behavior: 'smooth' });
+        (function tick() {
+          if (!paused && carousel.matches(':not(:hover)')) {
+            carousel.scrollLeft += 0.5;
+            if (carousel.scrollLeft >= carousel.scrollWidth - carousel.clientWidth - 1) carousel.scrollLeft = 0;
           }
+          requestAnimationFrame(tick);
+        })();
+        carousel.addEventListener('wheel', pauseAuto, { passive: true });
+        carousel.addEventListener('touchstart', pauseAuto, { passive: true });
+        carousel.addEventListener('focusin', pauseAuto);
+        carousel.addEventListener('mousedown', function(e) {
+          isDown = true; dragged = false;
+          startX = e.pageX; scrollStart = carousel.scrollLeft;
+          pauseAuto();
+        });
+        window.addEventListener('mousemove', function(e) {
+          if (!isDown) return;
+          var dx = e.pageX - startX;
+          if (!dragged && Math.abs(dx) > 6) { dragged = true; carousel.classList.add('dragging'); }
+          if (dragged) { e.preventDefault(); carousel.scrollLeft = scrollStart - dx; }
+        });
+        window.addEventListener('mouseup', function() {
+          if (!isDown) return;
+          isDown = false;
+          carousel.classList.remove('dragging');
+          setTimeout(function() { dragged = false; }, 0);
+        });
+      }
+
+      /* ── Lightbox for screenshots and working files ── */
+      var lb = document.getElementById('lightbox');
+      var lbImg = lb.querySelector('img'), lbCap = lb.querySelector('p');
+      var group = [], gi = 0, lastFocus = null;
+      function show(i) {
+        gi = (i + group.length) % group.length;
+        var a = group[gi], img = a.querySelector('img');
+        lbImg.src = a.getAttribute('href');
+        lbImg.alt = img ? img.alt : '';
+        lbCap.textContent = a.getAttribute('data-caption') || (img ? img.alt : '');
+        lb.querySelector('.lb-prev').hidden = lb.querySelector('.lb-next').hidden = group.length < 2;
+      }
+      function open(a) {
+        var gal = a.closest('[data-gallery]');
+        group = gal ? Array.prototype.slice.call(gal.querySelectorAll('a[href]:not([download])')) : [a];
+        lastFocus = a;
+        show(group.indexOf(a));
+        lb.hidden = false;
+        document.body.style.overflow = 'hidden';
+        lb.querySelector('.lb-close').focus();
+      }
+      function close() {
+        lb.hidden = true;
+        lbImg.removeAttribute('src');
+        document.body.style.overflow = '';
+        if (lastFocus) lastFocus.focus();
+      }
+      document.querySelectorAll('.carousel a, a.shot').forEach(function(a) {
+        if (/\.gif$/i.test(a.getAttribute('href'))) return; /* GIFs open on their own */
+        a.addEventListener('click', function(e) {
+          e.preventDefault();
+          if (dragged) return;
+          open(a);
         });
       });
+      lb.querySelector('.lb-close').addEventListener('click', close);
+      lb.querySelector('.lb-prev').addEventListener('click', function() { show(gi - 1); });
+      lb.querySelector('.lb-next').addEventListener('click', function() { show(gi + 1); });
+      lb.addEventListener('click', function(e) { if (e.target === lb) close(); });
+      document.addEventListener('keydown', function(e) {
+        if (lb.hidden) return;
+        if (e.key === 'Escape') close();
+        else if (e.key === 'ArrowLeft') show(gi - 1);
+        else if (e.key === 'ArrowRight') show(gi + 1);
+        else if (e.key === 'Tab') {
+          var f = Array.prototype.filter.call(lb.querySelectorAll('button'), function(b) { return !b.hidden; });
+          var i = f.indexOf(document.activeElement);
+          e.preventDefault();
+          f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+        }
+      });
+
+      /* ── Character stages picker ── */
+      var stages = document.getElementById('stages');
+      var names = { berserker: 'Berserker', valkyrie: 'Valkyrie', seidkona: 'Seiðkona', jotunn: 'Jötunn',
+                    boss_barrow: 'The Barrow King', barrow_brute: 'Barrow brute', draugr: 'Draugr',
+                    ghoul: 'Ghoul', skeleton_warrior: 'Skeleton warrior' };
+      var stageNames = ['clay stage', 'wireframe stage', 'textured stage', 'rigged stage with its skeleton shown'];
+      document.querySelectorAll('.picker button').forEach(function(b) {
+        b.addEventListener('click', function() {
+          var id = b.getAttribute('data-strip');
+          document.querySelectorAll('.picker button').forEach(function(o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+          stages.querySelectorAll('img').forEach(function(img, i) {
+            img.src = 'media/bts/' + id + '_stages_strip.jpg';
+            img.alt = names[id] + ', ' + stageNames[i];
+          });
+        });
+      });
+
+      /* ── Loops: never preloaded; play on hover/focus (mouse) or in view (touch, or
+             data-autoplay); paused out of view; at most MAX at once; posters only under
+             reduced motion. ── */
+      var MAX = 4, playing = [];
+      function play(v) {
+        if (reduce.matches) return;
+        var i = playing.indexOf(v);
+        if (i >= 0) playing.splice(i, 1);
+        playing.push(v);
+        while (playing.length > MAX) stop(playing[0]);
+        var p = v.play();
+        if (p && p.catch) p.catch(function() {});
+        var c = v.closest('.clip'); if (c) c.classList.add('playing');
+      }
+      function stop(v) {
+        v.pause();
+        var i = playing.indexOf(v);
+        if (i >= 0) playing.splice(i, 1);
+        var c = v.closest('.clip'); if (c) c.classList.remove('playing');
+      }
+      var loops = document.querySelectorAll('video[data-loop]');
+      var viewIO = hasIO ? new IntersectionObserver(function(entries) {
+        entries.forEach(function(en) {
+          var v = en.target, auto = v.hasAttribute('data-autoplay') || !canHover.matches;
+          if (!en.isIntersecting || en.intersectionRatio < 0.55) { if (!v.paused) stop(v); }
+          else if (auto) play(v);
+        });
+      }, { threshold: [0, 0.55] }) : null;
+      loops.forEach(function(v) {
+        var host = v.closest('.clip');
+        if (viewIO) viewIO.observe(v);
+        if (!host) return;
+        host.addEventListener('mouseenter', function() { if (canHover.matches) play(v); });
+        host.addEventListener('mouseleave', function() { if (canHover.matches && !v.hasAttribute('data-autoplay')) stop(v); });
+        host.addEventListener('focusin', function() { play(v); });
+        host.addEventListener('focusout', function() { if (!v.hasAttribute('data-autoplay')) stop(v); });
+      });
+
+      /* ── Posters are lazy too: set as a loop nears the viewport ── */
+      var posterIO = hasIO ? new IntersectionObserver(function(entries) {
+        entries.forEach(function(en) {
+          if (!en.isIntersecting) return;
+          var v = en.target;
+          v.poster = v.getAttribute('data-poster');
+          posterIO.unobserve(v);
+        });
+      }, { rootMargin: '600px 0px' }) : null;
+      document.querySelectorAll('video[data-poster]').forEach(function(v) {
+        if (posterIO) posterIO.observe(v); else v.poster = v.getAttribute('data-poster');
+      });
+
+      /* ── The reel waits for a click (7.6 MB is too much to spend unasked); once
+             started it pauses when scrolled away and resumes on return ── */
+      var reel = document.getElementById('reel');
+      var reelBtn = document.querySelector('.reel-play');
+      if (reel && reelBtn) {
+        reelBtn.hidden = false;
+        var started = false, userPaused = false, ours = false;
+        reelBtn.addEventListener('click', function() {
+          reelBtn.hidden = true; started = true;
+          var p = reel.play(); if (p && p.catch) p.catch(function() {});
+          reel.focus();
+        });
+        reel.addEventListener('play', function() { started = true; userPaused = false; reelBtn.hidden = true; });
+        reel.addEventListener('pause', function() { if (!ours) userPaused = true; ours = false; });
+        if (hasIO) new IntersectionObserver(function(entries) {
+          var en = entries[0];
+          if (!started) return;
+          if (en.isIntersecting && en.intersectionRatio >= 0.5) {
+            if (!userPaused && reel.paused) { var p = reel.play(); if (p && p.catch) p.catch(function() {}); }
+          } else if (!reel.paused) { ours = true; reel.pause(); }
+        }, { threshold: [0, 0.5] }).observe(reel);
+      }
     })();
   </script>
 
