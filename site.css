@@ -520,6 +520,22 @@ a { color: #ffd166; }
 
 .media:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
+/* Inline trailer (added by site.js): a muted loop over the poster. It fades in once
+   frames arrive, and the play badge shrinks to the corner so the motion stays visible. */
+.media video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+.media.is-live video { opacity: 1; }
+.media.is-live .play { inset: auto 10px 10px auto; width: 40px; height: 40px; }
+.media.is-live .play::after { left: 15px; top: 11px; border-left-width: 12px; border-top-width: 7px; border-bottom-width: 7px; }
+
 /* Lightbox for trailers and enlarged screenshots */
 .lightbox {
   position: fixed;

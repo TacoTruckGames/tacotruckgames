@@ -3,19 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Meow Wars: Remastered - Card Battle, Rebuilt for Mobile</title>
+  <title>Meow Wars: Remastered - Roguelite Card Battle in Production, and How It Is Made</title>
   <link rel="canonical" href="https://tacotruckgames.com/MeowWarsRemastered/">
-  <meta name="description" content="Meow Wars is being rebuilt from the ground up for mobile as a roguelite card battler: pick a commander, draft a deck across a mission map, and duel other players online. Coming soon to iOS and Android.">
-  <meta name="keywords" content="meow wars, remastered, card battle, roguelite, deckbuilder, cats, mobile, ios, android, taco truck games, indie">
+  <meta name="description" content="Meow Wars: Remastered is a roguelite card battler in production for iOS and Android, rebuilt in Godot from the original Unity game. Pick a commander, draft a deck across a mission map, duel online, and see how the game is made.">
+  <meta name="keywords" content="meow wars, remastered, card battle, roguelite, deckbuilder, cats, mobile, ios, android, godot, unity port, spine, co-development, taco truck games, indie">
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="Meow Wars: Remastered">
-  <meta property="og:description" content="Card battle, rebuilt for mobile as a roguelite deckbuilder. Pick a commander, run the mission map, duel online. Coming soon to iOS and Android.">
+  <meta property="og:description" content="A roguelite card battler in production for iOS and Android, rebuilt in Godot from the original Unity game. Gameplay, new features, and a behind-the-scenes look at the port, the animation and the tools.">
   <meta property="og:image" content="https://tacotruckgames.com/MeowWarsRemastered/images/og.jpg">
   <meta property="og:url" content="https://tacotruckgames.com/MeowWarsRemastered/">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Meow Wars: Remastered">
-  <meta name="twitter:description" content="Card battle, rebuilt for mobile as a roguelite deckbuilder. Coming soon to iOS and Android.">
+  <meta name="twitter:description" content="A roguelite card battler in production for iOS and Android, rebuilt in Godot. See the game and how it is made.">
   <meta name="twitter:image" content="https://tacotruckgames.com/MeowWarsRemastered/images/og.jpg">
 
   <link rel="icon" href="images/icon-128.png">
@@ -56,11 +56,12 @@
       background: var(--paper) url("images/paper.png") repeat;
       background-size: 384px;
     }
-    img { max-width: 100%; }
+    img, video { max-width: 100%; }
     a { color: var(--red-ink); }
-    h1, h2, h3, p { margin: 0; }
+    h1, h2, h3, h4, p { margin: 0; }
     .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 20px; }
     .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    [id] { scroll-margin-top: 12px; }
 
     /* An inked paper panel: the fill and edge are a separate layer run through
        a wobble filter, so the line looks drawn and the text stays sharp. */
@@ -92,6 +93,7 @@
     .btn:active { transform: translate(3px, 4px); }
     .btn:active::before { box-shadow: 1px 1px 0 var(--shadow); }
     .btn.navy { --fill: var(--navy); }
+    .btn.red { --fill: var(--red); }
     .btn.paper { --fill: var(--paper); color: var(--ink); text-shadow: none; }
     .btn:focus-visible { outline: 3px solid var(--mustard); outline-offset: 4px; border-radius: 12px; }
 
@@ -104,6 +106,8 @@
       transform: rotate(-3deg); filter: url(#wobble);
     }
     .stamp.olive { color: var(--olive-ink); border-color: var(--olive-ink); }
+    .stamp.navy { color: var(--navy); border-color: var(--navy); }
+    .stamp.small { font-size: 0.95rem; padding: 4px 12px 2px; border-width: 3px; }
 
     /* Ribbon headings: the turn banner. */
     .ribbon {
@@ -120,11 +124,14 @@
     .lead { text-align: center; max-width: 60ch; margin: 10px auto 34px; color: var(--ink-soft); font-size: 1.08rem; }
 
     /* Top bar */
-    .topbar { display: flex; align-items: center; gap: 12px; max-width: var(--maxw); margin: 0 auto; padding: 12px 20px; }
+    .topbar { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; max-width: var(--maxw); margin: 0 auto; padding: 12px 20px; }
     .topbar img { width: 44px; height: 44px; border-radius: 10px; border: 2px solid var(--ink); box-shadow: 2px 3px 0 var(--shadow); }
     .topbar .brand { font-weight: 700; }
-    .topbar .back { margin-left: auto; font-weight: 700; text-decoration: none; color: var(--navy); }
-    .topbar .back:hover { color: var(--red-ink); }
+    .topbar a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; text-decoration: none; color: var(--navy); }
+    .topbar a:hover { color: var(--red-ink); }
+    .topbar a:focus-visible { outline: 3px solid var(--mustard); outline-offset: 2px; border-radius: 6px; }
+    .jump { display: flex; flex-wrap: wrap; gap: 0 18px; margin-left: auto; }
+    .topbar .back { margin-left: 18px; }
 
     /* Hero: the loading-screen key art, then the briefing card pinned over its foot. */
     .hero-art {
@@ -138,30 +145,40 @@
     .brief p { margin: 12px auto 22px; max-width: 46ch; font-size: 1.15rem; color: var(--ink-soft); }
     .actions { display: flex; flex-wrap: wrap; gap: 18px; justify-content: center; }
 
+    /* Framed media: a white print in an inked frame. */
+    .frame { --fill: #fff; --radius: 8px; display: block; padding: 10px; margin: 0; }
+    .frame > img:not(.tape), .frame > video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 3px; border: 2px solid var(--ink); background: var(--paper-shade); object-fit: cover; }
+    .frame.tilt { transform: rotate(-1deg); }
+    .frame.tilt-r { transform: rotate(0.8deg); }
+    .frame figcaption { text-align: center; margin-top: 8px; font-weight: 700; font-size: 0.95rem; }
+    .trailer { max-width: 960px; margin: 44px auto 0; }
+    .trailer video { background: var(--ink); }
+
     /* HUD chips: the enemy panel's cells. */
     .chips { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; list-style: none; padding: 0; margin: 40px auto 0; }
     .chip { --fill: var(--paper); --radius: 12px; display: flex; align-items: center; gap: 10px; padding: 8px 16px 8px 12px; font-weight: 700; }
     .chip::before { box-shadow: 3px 4px 0 var(--shadow); }
     .chip b { font-size: 1.5rem; line-height: 1; color: var(--red); }
     .chip img { width: 30px; height: 30px; object-fit: contain; }
+    .chips.left { justify-content: flex-start; margin-top: 22px; }
 
     section { padding: 64px 0 8px; }
 
-    /* How a fight works */
-    .fight { display: grid; grid-template-columns: 1.35fr 1fr; gap: 34px; align-items: center; }
-    .frame { --fill: #fff; --radius: 8px; display: block; padding: 10px; margin: 0; }
-    .frame > img:not(.tape) { display: block; width: 100%; height: auto; border-radius: 3px; border: 2px solid var(--ink); }
-    .frame.tilt { transform: rotate(-1deg); }
-    .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; counter-reset: step; }
-    .steps li { --fill: var(--card); padding: 16px 18px 16px 70px; counter-increment: step; }
-    .steps li::after {
-      content: counter(step); position: absolute; left: 16px; top: 16px; width: 40px; height: 40px;
+    /* How a fight works: three beats, each with its own clip. */
+    .beats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px 24px; counter-reset: step; }
+    .beats li { --fill: var(--card); padding: 12px 12px 18px; counter-increment: step; }
+    .beats li:nth-child(1) { transform: rotate(-0.6deg); }
+    .beats li:nth-child(3) { transform: rotate(0.5deg); }
+    .beats video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border: 2px solid var(--ink); border-radius: 4px; background: var(--paper-shade); }
+    .beats h3 { display: flex; align-items: center; gap: 10px; margin: 14px 4px 6px; font-size: 1.2rem; }
+    .beats h3::before {
+      content: counter(step); flex: 0 0 40px; height: 40px;
       display: flex; align-items: center; justify-content: center;
-      font-weight: 700; font-size: 1.3rem; color: #fff; text-shadow: 0 2px 0 var(--ink);
+      font-size: 1.3rem; color: #fff; text-shadow: 0 2px 0 var(--ink);
       background: var(--mustard); border: var(--stroke) solid var(--ink); border-radius: 50%;
     }
-    .steps h3 { font-size: 1.2rem; }
-    .steps p { color: var(--ink-soft); }
+    .beats p { margin: 0 4px; color: var(--ink-soft); }
+    .rule { text-align: center; margin: 30px auto 0; font-weight: 700; }
 
     /* Commanders: laid out like the cards. */
     .roster { display: grid; grid-template-columns: repeat(4, 1fr); gap: 34px 22px; }
@@ -187,6 +204,9 @@
       font-weight: 700; color: #fff; text-shadow: 0 2px 0 var(--ink);
       background: var(--red); border: var(--stroke) solid var(--ink); border-radius: 999px;
     }
+    .outfits { margin-top: 56px; }
+    .outfits > p { text-align: center; max-width: 52ch; margin: 0 auto 30px; font-size: 1.1rem; font-weight: 700; }
+    .duo { display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px 28px; align-items: start; }
 
     /* Gallery */
     .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px 26px; }
@@ -197,16 +217,114 @@
     .shot:nth-child(3n) button { transform: rotate(-0.4deg); }
     .shot button:hover, .shot button:focus-visible { transform: rotate(0) translateY(-5px); outline: none; }
     .shot button:focus-visible::before { border-color: var(--mustard); }
-    .shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 2px solid var(--ink); border-radius: 3px; }
+    .shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 2px solid var(--ink); border-radius: 3px; background: var(--paper-shade); }
     .shot figcaption { text-align: center; margin-top: 10px; font-weight: 700; }
 
-    /* Features: the run summary sheet. */
+    /* Feature sheet: the run summary sheet. */
     .sheet { --fill: var(--paper); max-width: 920px; margin: 0 auto; padding: 44px 30px 30px; }
     .sheet ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px 34px; }
     .sheet li { display: flex; gap: 12px; align-items: flex-start; padding-bottom: 16px; border-bottom: 2px dashed var(--khaki); }
     .sheet li img { flex: 0 0 34px; width: 34px; height: 34px; object-fit: contain; margin-top: 2px; }
     .sheet h3 { font-size: 1.15rem; }
     .sheet p { color: var(--ink-soft); font-size: 0.98rem; }
+    .sheet .frame { max-width: 640px; margin: 0 auto 34px; }
+
+    /* Behind the scenes: chapters on paper. */
+    .chapter { margin-top: 64px; }
+    .chapter:first-of-type { margin-top: 0; }
+    .chapter-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-bottom: 16px; }
+    .chapter-head h3 { font-size: clamp(1.45rem, 4vw, 1.9rem); line-height: 1.1; }
+    .chapter-head .stamp { transform: rotate(-4deg); }
+    .chapter .text { max-width: 64ch; color: var(--ink-soft); font-size: 1.05rem; }
+    .chapter .text + .text { margin-top: 10px; }
+    .chapter .text b { color: var(--ink); }
+    .split { display: grid; grid-template-columns: 1fr 1.2fr; gap: 34px; align-items: center; }
+    .split.flip { grid-template-columns: 1.2fr 1fr; }
+    .split.port-split { grid-template-columns: 1fr; gap: 24px; }
+    .editor-shot a { display: block; }
+    .editor-shot img { display: block; width: 100%; height: auto; border-radius: 3px; border: 2px solid var(--ink); }
+    .split.flip > :first-child { order: 2; }
+
+    /* The original cards: pinned to paper. */
+    .origs { list-style: none; margin: 30px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 26px 18px; }
+    .orig { --fill: var(--card); --radius: 10px; margin: 0; padding: 12px 10px 10px; text-align: center; }
+    .origs li:nth-child(5n+1) .orig { transform: rotate(-2deg); }
+    .origs li:nth-child(5n+2) .orig { transform: rotate(1.2deg); }
+    .origs li:nth-child(5n+3) .orig { transform: rotate(-0.8deg); }
+    .origs li:nth-child(5n+4) .orig { transform: rotate(1.8deg); }
+    .origs li:nth-child(5n) .orig { transform: rotate(-1.4deg); }
+    .orig img { display: block; width: 100%; height: 170px; object-fit: contain; }
+    .orig figcaption { margin-top: 6px; font-weight: 700; font-size: 0.95rem; }
+
+    /* Then/now comparison: the remaster underneath, the original clipped on top. */
+    .compares { display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px 28px; margin-top: 40px; }
+    .compare { --fill: #fff; --radius: 8px; --pos: 50%; margin: 0; padding: 10px; }
+    .compare-stage { position: relative; overflow: hidden; aspect-ratio: 16 / 9; border: 2px solid var(--ink); border-radius: 3px; background: var(--paper-shade); touch-action: pan-y; cursor: ew-resize; user-select: none; -webkit-user-select: none; }
+    .compare-stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; -webkit-user-drag: none; }
+    .compare-stage .before { clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+    .compare-line { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 4px; margin-left: -2px; background: #fff; box-shadow: 0 0 0 2px var(--ink); pointer-events: none; }
+    .compare-knob {
+      position: absolute; top: 50%; left: var(--pos); width: 48px; height: 48px; margin: -24px 0 0 -24px;
+      display: flex; align-items: center; justify-content: center; pointer-events: none;
+      font-weight: 700; font-size: 1.1rem; color: var(--ink);
+      background: var(--mustard); border: var(--stroke) solid var(--ink); border-radius: 50%; box-shadow: 2px 3px 0 var(--shadow);
+    }
+    .compare-tag {
+      position: absolute; top: 10px; padding: 2px 10px; pointer-events: none;
+      font-weight: 700; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--ink); background: var(--card); border: 2px solid var(--ink); border-radius: 6px;
+    }
+    .compare-tag.l { left: 10px; }
+    .compare-tag.r { right: 10px; }
+    .compare input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none; }
+    .compare-stage:has(input:focus-visible) { outline: 3px solid var(--mustard); outline-offset: 3px; }
+    .compare figcaption { text-align: center; margin-top: 8px; font-weight: 700; font-size: 0.95rem; }
+
+    /* 1-2-3 strip of stills under the rig video. */
+    .strip { list-style: none; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; counter-reset: still; }
+    .strip li { counter-increment: still; }
+    .strip figure { margin: 0; }
+    .strip button { display: block; width: 100%; padding: 6px; border: 0; background: none; cursor: zoom-in; font: inherit; color: inherit; --fill: #fff; --radius: 8px; transition: transform 0.15s; }
+    .strip button:hover, .strip button:focus-visible { transform: translateY(-4px); outline: none; }
+    .strip button:focus-visible::before { border-color: var(--mustard); }
+    .strip img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 2px solid var(--ink); border-radius: 3px; background: var(--paper-shade); }
+    .strip figcaption { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 8px; font-weight: 700; font-size: 0.95rem; text-align: center; }
+    .strip figcaption::before {
+      content: counter(still); flex: 0 0 30px; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center;
+      color: #fff; text-shadow: 0 2px 0 var(--ink); background: var(--mustard); border: 2px solid var(--ink); border-radius: 50%;
+    }
+
+    /* A tween chain, step by step. */
+    .chain { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 28px; align-items: center; }
+    .chain li { position: relative; padding: 4px 12px; font-weight: 700; background: var(--card); border: 2px solid var(--ink); border-radius: 999px; box-shadow: 2px 3px 0 var(--shadow); }
+    .chain li + li::before { content: "\2192"; position: absolute; left: -23px; top: 50%; transform: translateY(-50%); font-weight: 700; color: var(--red); }
+
+    /* Tools we built */
+    .tools { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px 22px; }
+    .tool { --fill: var(--card); --radius: 12px; padding: 18px 18px 20px; }
+    .tool:nth-child(odd) { transform: rotate(-0.5deg); }
+    .tool:nth-child(even) { transform: rotate(0.4deg); }
+    .tool h4 { display: flex; align-items: center; gap: 10px; font-size: 1.12rem; line-height: 1.2; margin-bottom: 6px; }
+    .tool h4 img { flex: 0 0 30px; width: 30px; height: 30px; object-fit: contain; }
+    .tool p { color: var(--ink-soft); font-size: 0.98rem; }
+
+    /* Timeline: inked pins on a line. */
+    .timeline { list-style: none; margin: 0; padding: 0 0 0 30px; position: relative; max-width: 760px; }
+    .timeline::before { content: ""; position: absolute; left: 9px; top: 8px; bottom: 8px; width: 0; border-left: var(--stroke) dashed var(--ink); }
+    .timeline li { position: relative; padding: 0 0 22px 16px; }
+    .timeline li:last-child { padding-bottom: 0; }
+    .timeline li::before {
+      content: ""; position: absolute; left: -29px; top: 4px; width: 18px; height: 18px;
+      background: var(--mustard); border: var(--stroke) solid var(--ink); border-radius: 50%;
+    }
+    .timeline li:last-child::before { background: var(--red); }
+    .timeline .when { display: inline-block; margin-right: 8px; padding: 0 10px; font-weight: 700; color: #fff; text-shadow: 0 1px 0 var(--ink); background: var(--navy); border: 2px solid var(--ink); border-radius: 6px; }
+    .timeline p { display: inline; color: var(--ink-soft); }
+
+    /* Work with us */
+    .work { --fill: var(--paper); max-width: 820px; margin: 0 auto; padding: 44px 30px 34px; text-align: center; }
+    .work h2 { font-size: clamp(1.6rem, 5vw, 2.3rem); line-height: 1.1; margin-top: 14px; }
+    .work p { max-width: 54ch; margin: 12px auto 24px; color: var(--ink-soft); font-size: 1.08rem; }
 
     /* Call to action on the menu's rooftop */
     .cta {
@@ -215,11 +333,11 @@
       border-top: var(--stroke) solid var(--ink); border-bottom: var(--stroke) solid var(--ink);
     }
     .cta .card { --fill: var(--paper); max-width: 640px; margin: 0 auto; padding: 40px 26px 30px; }
-    .cta h2 { font-size: clamp(1.6rem, 5vw, 2.3rem); line-height: 1.1; }
+    .cta h2 { font-size: clamp(1.6rem, 5vw, 2.3rem); line-height: 1.1; margin-top: 14px; }
     .cta p { margin: 10px auto 24px; max-width: 46ch; color: var(--ink-soft); }
 
-    footer { text-align: center; padding: 26px 20px 44px; color: var(--ink-soft); }
-    footer a { color: var(--navy); font-weight: 700; }
+    footer { text-align: center; padding: 20px 20px 40px; color: var(--ink-soft); }
+    footer a { display: inline-block; padding: 10px 4px; color: var(--navy); font-weight: 700; }
 
     /* Lightbox */
     .lightbox { position: fixed; inset: 0; background: rgba(35, 32, 28, 0.92); display: none; align-items: center; justify-content: center; padding: 18px; z-index: 50; }
@@ -232,34 +350,61 @@
       font: 700 1.6rem/1 "Balsamiq Sans", sans-serif; color: var(--ink);
       background: var(--paper); border: var(--stroke) solid var(--ink); box-shadow: 3px 4px 0 #000;
     }
+    .lightbox button:focus-visible { outline: 3px solid var(--mustard); outline-offset: 3px; }
+    .lightbox button[hidden] { display: none; }
     .lightbox .close { top: 14px; right: 14px; }
     .lightbox .prev { left: 14px; top: 50%; margin-top: -26px; }
     .lightbox .next { right: 14px; top: 50%; margin-top: -26px; }
 
     @media (max-width: 900px) {
-      .fight { grid-template-columns: 1fr; }
+      .beats { grid-template-columns: 1fr; max-width: 560px; margin: 0 auto; }
       .roster { grid-template-columns: repeat(2, 1fr); }
       .gallery { grid-template-columns: repeat(2, 1fr); }
+      .tools { grid-template-columns: repeat(2, 1fr); }
+      .split, .split.flip { grid-template-columns: 1fr; }
+      .split.flip > :first-child { order: 0; }
+      .compares { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 700px) {
+      .jump { order: 3; width: 100%; margin-left: 0; justify-content: space-between; }
+      .topbar .back { margin-left: auto; }
+      .duo { grid-template-columns: 1fr; }
+      .origs { gap: 14px 8px; }
+      .orig { padding: 8px 4px 6px; }
+      .orig img { height: 110px; }
+      .orig figcaption { font-size: 0.78rem; line-height: 1.15; }
     }
     @media (max-width: 560px) {
       body { font-size: 16px; }
       .gallery { grid-template-columns: 1fr; }
       .sheet ul { grid-template-columns: 1fr; }
+      .sheet { padding: 40px 18px 24px; }
+      .tools { grid-template-columns: 1fr; }
       .roster { gap: 30px 16px; }
       .cmd .art { height: 170px; }
       .cmd .name { font-size: 0.82rem; margin: -14px -16px 6px; }
       .brief { margin-top: -40px; padding: 30px 18px 24px; }
       .tape.r { display: none; }
       section { padding-top: 48px; }
+      .strip { gap: 10px; }
+      .strip figcaption { font-size: 0.8rem; flex-direction: column; gap: 4px; }
+      .orig img { height: 64px; }
+      .orig figcaption { font-size: 0.62rem; }
+      .work { padding: 40px 18px 28px; }
+    }
+    @media (max-width: 480px) {
+      .topbar .brand { display: none; }
+      .jump { gap: 0 10px; font-size: 0.94rem; }
+      .brief .stamp { font-size: 1rem; letter-spacing: 0.05em; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .btn, .cmd, .shot button { transition: none; }
+      .btn, .cmd, .shot button, .strip button { transition: none; }
     }
   </style>
 </head>
 <body>
-  <!-- The hand-inked wobble used on every panel edge. -->
+  <!-- The wobble filter that roughens every panel edge. -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
     <filter id="wobble" x="-5%" y="-5%" width="110%" height="110%">
       <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="7" result="n"/>
@@ -268,8 +413,13 @@
   </svg>
 
   <div class="topbar">
-    <img src="images/icon.png" alt="">
+    <img src="images/icon.png" alt="" width="44" height="44">
     <span class="brand">Meow Wars: Remastered</span>
+    <nav class="jump" aria-label="On this page">
+      <a href="#how">The game</a>
+      <a href="#making">Behind the scenes</a>
+      <a href="#work">Work with us</a>
+    </nav>
     <a class="back" href="https://tacotruckgames.com/">&larr; Taco Truck Games</a>
   </div>
 
@@ -279,14 +429,21 @@
       <div class="brief ink">
         <img class="tape l" src="images/tape-1.png" alt="">
         <img class="tape r" src="images/tape-2.png" alt="">
-        <span class="stamp">Coming soon &middot; iOS &amp; Android</span>
+        <span class="stamp">In production &middot; iOS &amp; Android</span>
         <h1><span>Meow Wars</span> Remastered</h1>
-        <p>The cat card battle, redrawn in ink and rebuilt for mobile as a roguelite deckbuilder.</p>
+        <p>The cat card battle, rebuilt for mobile as a roguelite deckbuilder, with a new look and a new engine underneath.</p>
         <div class="actions">
           <a class="btn ink" href="#screens">See the game</a>
-          <a class="btn ink paper" href="https://store.steampowered.com/app/762110/Meow_Wars_Card_Battle/" target="_blank" rel="noopener">Play the original on Steam</a>
+          <a class="btn ink paper" href="#making">Behind the scenes</a>
         </div>
       </div>
+
+      <figure class="frame ink trailer">
+        <img class="tape c" src="images/tape-1.png" alt="">
+        <video controls preload="none" playsinline poster="images/trailer-poster.jpg" width="1920" height="1080" aria-label="Meow Wars: Remastered trailer">
+          <source src="video/trailer.mp4" type="video/mp4">
+        </video>
+      </figure>
 
       <ul class="chips" aria-label="The game in numbers">
         <li class="chip ink"><img src="images/paw.png" alt=""><b>8</b> commanders</li>
@@ -298,28 +455,36 @@
     </div>
   </header>
 
-  <section>
+  <main>
+  <section id="how">
     <div class="wrap">
       <h2 class="ribbon">How a fight works</h2>
       <p class="lead">Three lanes, a hand of cats and tricks, and one big button.</p>
-      <div class="fight">
-        <figure class="frame ink tilt">
-          <img class="tape c" src="images/tape-1.png" alt="">
-          <img src="images/shot-battle-forecast.jpg" alt="A fight on High Ground: Agent Alfie's cats face Major Mittens' cats across three lanes, with tags on the hearts showing the health each cat will be left with" loading="lazy" width="1600" height="900">
-        </figure>
-        <ol class="steps">
-          <li class="ink"><h3>Play your cats</h3><p>Spend goldfish to drop cats into three lanes and play tricks like Hairball and Catnip.</p></li>
-          <li class="ink"><h3>Read the board</h3><p>Every heart shows the health it will have left, so you know the result before you commit.</p></li>
-          <li class="ink"><h3>Press Fight!</h3><p>Each cat hits what stands across from it. An empty lane means the hit lands on the commander.</p></li>
-        </ol>
-      </div>
+      <ol class="beats">
+        <li class="ink">
+          <video class="loop" autoplay muted loop playsinline preload="metadata" poster="video/loop-fight.webp" width="1280" height="720" data-src="video/loop-fight.mp4" aria-label="Cats are played into three lanes, then Fight! resolves each lane"></video>
+          <h3>Play your cats</h3>
+          <p>Spend goldfish to put cats into three lanes, and play tricks.</p>
+        </li>
+        <li class="ink">
+          <video class="loop" autoplay muted loop playsinline preload="metadata" poster="video/loop-bark.webp" width="1280" height="720" data-src="video/loop-bark.mp4" aria-label="A play alert, the commander's comment in a speech bubble, and a Danger tag on a threatened cat"></video>
+          <h3>Watch for trouble</h3>
+          <p>Play alerts and your commander's comments call out what is about to happen. A Danger tag marks a cat that will not survive its lane.</p>
+        </li>
+        <li class="ink">
+          <video class="loop" autoplay muted loop playsinline preload="metadata" poster="video/loop-power.webp" width="1280" height="720" data-src="video/loop-power.mp4" aria-label="A commander uses their power during a fight"></video>
+          <h3>Press Fight!</h3>
+          <p>Each cat hits whatever is straight across from it. An empty lane means the hit lands on the enemy commander. Commander powers cost one goldfish.</p>
+        </li>
+      </ol>
+      <p class="rule">The first commander to reach 0 health loses.</p>
     </div>
   </section>
 
-  <section>
+  <section id="commanders">
     <div class="wrap">
       <h2 class="ribbon red">Choose your commander</h2>
-      <p class="lead">The original cast, redrawn. Each one brings a starter deck and a power that costs one goldfish.</p>
+      <p class="lead">Each one brings a starter deck and a power that costs one goldfish.</p>
       <div class="roster">
         <article class="cmd ink"><span class="hp" title="Health">25</span><div class="art"><img src="images/cmd-alfie.webp" alt="Agent Alfie, a black cat in a fedora and trench coat holding a water pistol" loading="lazy"></div><h3 class="name">Agent Alfie</h3><div class="power"><img src="images/fish.png" alt="">Cover Fire</div><p>1 damage to any cat.</p></article>
         <article class="cmd ink"><span class="hp" title="Health">22</span><div class="art"><img src="images/cmd-luna.webp" alt="Lt. Luna, a white cat in an olive officer's uniform" loading="lazy"></div><h3 class="name">Lt. Luna</h3><div class="power"><img src="images/fish.png" alt="">Rally</div><p>Move one of your cats to another lane.</p></article>
@@ -330,42 +495,205 @@
         <article class="cmd ink"><span class="hp" title="Health">28</span><div class="art"><img src="images/cmd-snowball.webp" alt="Sgt. Snowball, a grey cat in a teal winter parka and goggles" loading="lazy"></div><h3 class="name">Sgt. Snowball</h3><div class="power"><img src="images/fish.png" alt="">Dig In</div><p>Give one of your cats Guard.</p></article>
         <article class="cmd ink boss"><span class="hp" title="Health">28</span><div class="art"><img src="images/cmd-catrat.webp" alt="Commander Catrat, a rat in a long coat holding a wedge of cheese" loading="lazy"></div><h3 class="name">Commander Catrat</h3><div class="power"><img src="images/fish.png" alt="">Hoard</div><p>Draw a card.</p></article>
       </div>
+
+      <div class="outfits">
+        <p>Pick the commander whose power suits how you play, then use it at the right moment in a fight.</p>
+        <div class="duo">
+          <figure class="frame ink tilt">
+            <video class="loop" autoplay muted loop playsinline preload="metadata" poster="video/loop-rally.webp" width="1280" height="720" data-src="video/loop-rally.mp4" aria-label="Lt. Luna uses Rally to move a cat marked Danger into a safer lane, then presses Fight!"></video>
+            <figcaption>Lt. Luna's Rally moves a cat out of danger</figcaption>
+          </figure>
+          <figure class="frame ink tilt-r">
+            <video class="loop" autoplay muted loop playsinline preload="metadata" poster="video/loop-commanders.webp" width="1280" height="720" data-src="video/loop-commanders.mp4" aria-label="Commander select cycling through the commanders"></video>
+            <figcaption>Commander select</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="new">
+    <div class="wrap">
+      <div class="sheet ink">
+        <img class="tape l" src="images/tape-2.png" alt="">
+        <img class="tape r" src="images/tape-1.png" alt="">
+        <h2 class="ribbon mustard">New in the current build</h2>
+        <p class="lead">What has landed in the build that is in testing on TestFlight.</p>
+        <figure class="frame ink">
+          <video class="loop" autoplay muted loop playsinline preload="metadata" poster="video/loop-backs.webp" width="1280" height="720" data-src="video/loop-backs.mp4" aria-label="The card-back picker in Settings stepping through the card backs"></video>
+          <figcaption>Picking a card back in Settings</figcaption>
+        </figure>
+        <ul>
+          <li><img src="images/paw.png" alt=""><div><h3>Outfits and the Wardrobe</h3><p>Two outfits for every commander, in three colors each. Change them in the Wardrobe, or with the quick Outfit button.</p></div></li>
+          <li><img src="images/fish.png" alt=""><div><h3>Card backs</h3><p>Six extra card backs to choose from.</p></div></li>
+          <li><img src="images/paw.png" alt=""><div><h3>Controller and keyboard</h3><p>Every menu and every battle works with a controller or a keyboard.</p></div></li>
+          <li><img src="images/fish.png" alt=""><div><h3>Cloud save</h3><p>Your progress is saved to the cloud.</p></div></li>
+          <li><img src="images/paw.png" alt=""><div><h3>Online versus</h3><p>Real-time duels against other players, with all eight characters.</p></div></li>
+          <li><img src="images/fish.png" alt=""><div><h3>Achievements and leaderboards</h3><p>33 achievements, with leaderboards on Game Center and Play Games.</p></div></li>
+        </ul>
+      </div>
     </div>
   </section>
 
   <section id="screens">
     <div class="wrap">
-      <h2 class="ribbon navy">From the new build</h2>
+      <h2 class="ribbon navy">Screens from the current build</h2>
       <p class="lead">Captured straight from the game. Tap a picture to enlarge it.</p>
-      <div class="gallery">
-        <figure class="shot"><button type="button" class="ink" data-full="images/shot-battle-tropics.jpg"><img src="images/shot-battle-tropics-sm.jpg" alt="Lt. Luna against Captain Cuddles in the Tropics; a Catnip token is held over one of her cats" loading="lazy" width="800" height="450"></button><figcaption>Hold a trick over a cat to see what it does</figcaption></figure>
-        <figure class="shot"><button type="button" class="ink" data-full="images/shot-map.jpg"><img src="images/shot-map-sm.jpg" alt="The mission map: an island with a path of fights, and a panel for the next fight against Captain Cuddles" loading="lazy" width="800" height="450"></button><figcaption>Thirteen fights across the island</figcaption></figure>
-        <figure class="shot"><button type="button" class="ink" data-full="images/shot-commander-select.jpg"><img src="images/shot-commander-select-sm.jpg" alt="Choose Your Commander: Agent Alfie, Lt. Luna and Major Mittens with their powers and starter decks" loading="lazy" width="800" height="450"></button><figcaption>Pick a commander and a starter deck</figcaption></figure>
-        <figure class="shot"><button type="button" class="ink" data-full="images/shot-card-reward.jpg"><img src="images/shot-card-reward-sm.jpg" alt="Choose a Card: Major Mittens, Water Gunner or Cardboard Box" loading="lazy" width="800" height="450"></button><figcaption>Draft a card after every win</figcaption></figure>
-        <figure class="shot"><button type="button" class="ink" data-full="images/shot-battle-lair.jpg"><img src="images/shot-battle-lair-sm.jpg" alt="Sgt. Snowball fights Commander Catrat in the rat's lair" loading="lazy" width="800" height="450"></button><figcaption>Seven bosses, each with a power of their own</figcaption></figure>
-        <figure class="shot"><button type="button" class="ink" data-full="images/shot-toy-reward.jpg"><img src="images/shot-toy-reward-sm.jpg" alt="Choose a Cat Toy: Fish Bowl, Yarn Stash or Scratching Board" loading="lazy" width="800" height="450"></button><figcaption>Cat toys bend the rules for the whole run</figcaption></figure>
-        <figure class="shot"><button type="button" class="ink" data-full="images/shot-collection.jpg"><img src="images/shot-collection-sm.jpg" alt="A page of the card collection showing the gold hero cards" loading="lazy" width="800" height="450"></button><figcaption>Hero cards for every commander</figcaption></figure>
-        <figure class="shot"><button type="button" class="ink" data-full="images/shot-battle-city.jpg"><img src="images/shot-battle-city-sm.jpg" alt="Private Princess places a Recruit in Meowtropolis; the card shows the attack it would have in that lane" loading="lazy" width="800" height="450"></button><figcaption>Each stage has a rule that changes the lanes</figcaption></figure>
-        <figure class="shot"><button type="button" class="ink" data-full="images/shot-run-complete.jpg"><img src="images/shot-run-complete-sm.jpg" alt="Run Complete: the summary sheet with bosses beaten, cards collected and commanders unlocked" loading="lazy" width="800" height="450"></button><figcaption>Finish a run to unlock more of the cast</figcaption></figure>
+      <!-- One line per shot: delete a line to drop a shot. -->
+      <div class="gallery" data-lightbox>
+        <figure class="shot"><button type="button" class="ink" data-full="images/shot-main-menu.jpg"><img src="images/shot-main-menu-sm.jpg" alt="The main menu" loading="lazy" width="800" height="450"></button><figcaption>The main menu</figcaption></figure>
+        <figure class="shot"><button type="button" class="ink" data-full="images/shot-commander-select.jpg"><img src="images/shot-commander-select-sm.jpg" alt="Commander select, showing each commander's power and starter deck" loading="lazy" width="800" height="450"></button><figcaption>Pick a commander and a starter deck</figcaption></figure>
+        <figure class="shot"><button type="button" class="ink" data-full="images/shot-map.jpg"><img src="images/shot-map-sm.jpg" alt="The mission map, a path of fights across an island" loading="lazy" width="800" height="450"></button><figcaption>Thirteen fights across the mission map</figcaption></figure>
+        <figure class="shot"><button type="button" class="ink" data-full="images/shot-battle-city.jpg"><img src="images/shot-battle-city-sm.jpg" alt="A fight in Meowtropolis" loading="lazy" width="800" height="450"></button><figcaption>Each stage has a rule that changes the lanes</figcaption></figure>
+        <figure class="shot"><button type="button" class="ink" data-full="images/shot-card-reward.jpg"><img src="images/shot-card-reward-sm.jpg" alt="Choosing a card to add to the deck after a win" loading="lazy" width="800" height="450"></button><figcaption>Draft a card after every win</figcaption></figure>
+        <figure class="shot"><button type="button" class="ink" data-full="images/shot-toy-reward.jpg"><img src="images/shot-toy-reward-sm.jpg" alt="Choosing a cat toy" loading="lazy" width="800" height="450"></button><figcaption>Cat toys bend the rules for the whole run</figcaption></figure>
+        <figure class="shot"><button type="button" class="ink" data-full="images/shot-quick-battle.jpg"><img src="images/shot-quick-battle-sm.jpg" alt="The Quick Battle screen" loading="lazy" width="800" height="450"></button><figcaption>Quick Battle</figcaption></figure>
+        <figure class="shot"><button type="button" class="ink" data-full="images/shot-achievements.jpg"><img src="images/shot-achievements-sm.jpg" alt="The achievements list" loading="lazy" width="800" height="450"></button><figcaption>33 achievements to earn</figcaption></figure>
+        <figure class="shot"><button type="button" class="ink" data-full="images/shot-run-complete.jpg"><img src="images/shot-run-complete-sm.jpg" alt="Run Complete: the summary sheet at the end of a run" loading="lazy" width="800" height="450"></button><figcaption>Finish a run to unlock more of the cast</figcaption></figure>
       </div>
     </div>
   </section>
 
-  <section>
+  <section id="making">
     <div class="wrap">
-      <div class="sheet ink">
-        <img class="tape l" src="images/tape-2.png" alt="">
-        <img class="tape r" src="images/tape-1.png" alt="">
-        <h2 class="ribbon mustard">Mission briefing</h2>
-        <p class="lead">Same cats, new game.</p>
-        <ul>
-          <li><img src="images/paw.png" alt=""><div><h3>Roguelite runs</h3><p>Fight your way across the island: scouts, bosses, and a rest stop where you heal or train a card.</p></div></li>
-          <li><img src="images/fish.png" alt=""><div><h3>Deckbuilding</h3><p>Start with ten cards. Add one after every fight and collect cat toys that last the whole run.</p></div></li>
-          <li><img src="images/paw.png" alt=""><div><h3>Online versus</h3><p>Create a room and duel a friend in real time, or jump into a Quick Battle against any boss.</p></div></li>
-          <li><img src="images/fish.png" alt=""><div><h3>Hand-inked look</h3><p>Every card, commander and menu redrawn in marker and ink on paper.</p></div></li>
-          <li><img src="images/paw.png" alt=""><div><h3>Achievements and leaderboards</h3><p>33 achievements to earn, plus leaderboards on Game Center and Play Games.</p></div></li>
-          <li><img src="images/fish.png" alt=""><div><h3>Made for phones and tablets</h3><p>Built for touch from the first screen, in 11 languages.</p></div></li>
+      <h2 class="ribbon red">Behind the scenes</h2>
+      <p class="lead">Where the game started, how it moved engines, how the cats move, and the tools we built to make it.</p>
+
+      <!-- a. Where it started -->
+      <div class="chapter" id="origin">
+        <div class="chapter-head"><span class="stamp small navy">Then</span><h3>Where it started</h3></div>
+        <p class="text">The original <b>Meow Wars</b> is a Unity game, and it is still on Steam. Its card art was hand-drawn in marker on paper. These are some of the original cards.</p>
+        <ul class="origs">
+          <li><figure class="orig ink"><img src="images/orig-copycat.webp" alt="The original Copy Cat card art" loading="lazy" width="270" height="360"><figcaption>Copy Cat</figcaption></figure></li>
+          <li><figure class="orig ink"><img src="images/orig-litterbox.webp" alt="The original Litter Box card art" loading="lazy" width="270" height="360"><figcaption>Litter Box</figcaption></figure></li>
+          <li><figure class="orig ink"><img src="images/orig-scratchingpost.webp" alt="The original Scratching Post card art" loading="lazy" width="270" height="360"><figcaption>Scratching Post</figcaption></figure></li>
+          <li><figure class="orig ink"><img src="images/orig-catnip.webp" alt="The original Catnip card art" loading="lazy" width="270" height="360"><figcaption>Catnip</figcaption></figure></li>
+          <li><figure class="orig ink"><img src="images/orig-cheese.webp" alt="The original Cheese card art" loading="lazy" width="270" height="360"><figcaption>Cheese</figcaption></figure></li>
         </ul>
+        <div class="compares">
+          <figure class="compare ink">
+            <div class="compare-stage">
+              <img src="images/now-menu.jpg" alt="The remaster's main menu" loading="lazy" width="1600" height="900">
+              <img class="before" src="images/then-menu.jpg" alt="The original game's main menu" loading="lazy" width="1600" height="900">
+              <span class="compare-line"></span><span class="compare-knob" aria-hidden="true">&harr;</span>
+              <span class="compare-tag l" aria-hidden="true">Original</span><span class="compare-tag r" aria-hidden="true">Remaster</span>
+              <input type="range" min="0" max="100" value="50" aria-label="Main menu: how much of the original to show over the remaster">
+            </div>
+            <figcaption>Main menu</figcaption>
+          </figure>
+          <figure class="compare ink">
+            <div class="compare-stage">
+              <img src="images/now-map.jpg" alt="The remaster's mission map" loading="lazy" width="1600" height="900">
+              <img class="before" src="images/then-map.jpg" alt="The original game's stage select" loading="lazy" width="1600" height="900">
+              <span class="compare-line"></span><span class="compare-knob" aria-hidden="true">&harr;</span>
+              <span class="compare-tag l" aria-hidden="true">Original</span><span class="compare-tag r" aria-hidden="true">Remaster</span>
+              <input type="range" min="0" max="100" value="50" aria-label="Stage select and mission map: how much of the original to show over the remaster">
+            </div>
+            <figcaption>Stage select, now a mission map</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- b. The port -->
+      <div class="chapter" id="port">
+        <div class="split port-split">
+          <div>
+            <div class="chapter-head"><span class="stamp small">Port</span><h3>The port</h3></div>
+            <p class="text">The game moved from Unity to <b>Godot 4.6</b>. Every one of the 36 original screens was dumped from Unity as layout data and rebuilt in Godot, then checked against 98 matched reference captures.</p>
+            <p class="text">Animation timings were carried over one for one, so the port played like the original before anything new was added.</p>
+            <ul class="chips left" aria-label="The port in numbers">
+              <li class="chip ink"><b>36</b> screens rebuilt</li>
+              <li class="chip ink"><b>98</b> reference captures</li>
+            </ul>
+          </div>
+          <figure class="frame ink editor-shot">
+            <a href="images/port-editor.jpg" target="_blank" rel="noopener" aria-label="Open the editor screenshot at full size"><img src="images/port-editor.jpg" alt="The Godot editor with a Meow Wars fight running in its Game tab: the live node tree for the board and cards on the left, one card's live variables in the Inspector on the right, and performance graphs below" loading="lazy" width="1600" height="900"></a>
+            <figcaption>A fight running inside the Godot editor: live node tree, a card's state, and performance monitors</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- c. How the cats move -->
+      <div class="chapter" id="rig">
+        <div class="split flip">
+          <div>
+            <div class="chapter-head"><span class="stamp small olive">Rig</span><h3>How the cats move</h3></div>
+            <p class="text">The characters are Spine skeletal rigs. <b>Major Mittens</b> is 28 pieces on 50 bones, with 7 deformable meshes.</p>
+            <p class="text">Godot has no built-in Spine runtime, so the game plays the rigs with our own, written in GDScript (about 2,500 lines). Outfits re-skin the same rig without changing the animation.</p>
+            <ul class="chips left" aria-label="Major Mittens' rig in numbers">
+              <li class="chip ink"><b>28</b> pieces</li>
+              <li class="chip ink"><b>50</b> bones</li>
+              <li class="chip ink"><b>7</b> meshes</li>
+            </ul>
+          </div>
+          <div>
+            <figure class="frame ink tilt">
+              <video class="loop" autoplay muted loop playsinline controls preload="metadata" poster="images/bts-rig-pieces.jpg" width="1280" height="720" data-src="video/bts-rig.mp4" aria-label="Animation breakdown: Major Mittens' rig as 28 flat pieces, assembling into the pose, 50 bones drawn over it, then the Idle, Talking and Damage animations playing with the bones visible"></video>
+            </figure>
+            <ol class="strip" data-lightbox>
+              <li><figure><button type="button" class="ink" data-full="images/bts-rig-pieces.jpg"><img src="images/bts-rig-pieces-sm.jpg" alt="Major Mittens laid out as 28 flat pieces" loading="lazy" width="800" height="450"></button><figcaption>28 pieces</figcaption></figure></li>
+              <li><figure><button type="button" class="ink" data-full="images/bts-rig-skeleton.jpg"><img src="images/bts-rig-skeleton-sm.jpg" alt="Major Mittens assembled, with 50 bones drawn over the pose" loading="lazy" width="800" height="450"></button><figcaption>50 bones</figcaption></figure></li>
+              <li><figure><button type="button" class="ink" data-full="images/bts-rig-anim.jpg"><img src="images/bts-rig-anim-sm.jpg" alt="Major Mittens animating with the bones visible" loading="lazy" width="800" height="450"></button><figcaption>Animated</figcaption></figure></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <!-- d. Every tween, on purpose -->
+      <div class="chapter" id="tweens">
+        <div class="split">
+          <div>
+            <div class="chapter-head"><span class="stamp small navy">Motion</span><h3>Every tween, on purpose</h3></div>
+            <p class="text">Card plays and attacks are short chains of tweens, each step with its own duration and ease, matching the original's timings.</p>
+            <ol class="chain" aria-label="An attack, step by step">
+              <li>rise</li><li>punch</li><li>aim</li><li>shake</li><li>pop</li><li>lower</li>
+            </ol>
+            <p class="text" style="margin-top:18px">One global speed control slows everything down for review and speeds it up for automated tests.</p>
+          </div>
+          <figure class="frame ink tilt-r">
+            <video class="loop" autoplay muted loop playsinline controls preload="metadata" poster="images/bts-tween.jpg" width="1280" height="720" data-src="video/bts-tween.mp4" aria-label="A card play and an attack at full speed, then at quarter speed with each tween step's duration and ease curve plotted"></video>
+            <figcaption>Full speed, then 0.25x with every step plotted</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- e. Tools we built -->
+      <div class="chapter" id="tools">
+        <div class="chapter-head"><span class="stamp small olive">Tools</span><h3>Tools we built</h3></div>
+        <ul class="tools">
+          <li class="tool ink"><h4><img src="images/paw.png" alt="">Battle simulator and bot tester</h4><p>A headless simulator plays thousands of fights to tune the win rate against each boss.</p></li>
+          <li class="tool ink"><h4><img src="images/fish.png" alt="">Self-playing capture harnesses</h4><p>Any screen or fight can be opened, played by a bot and recorded from a command line. That is how the screenshots and clips on this page were made.</p></li>
+          <li class="tool ink"><h4><img src="images/paw.png" alt="">Automated test suites</h4><p>Tests run over the menus, the battles and the rules.</p></li>
+          <li class="tool ink"><h4><img src="images/fish.png" alt="">11-language text pipeline</h4><p>English, Spanish, German, French, Russian, Simplified and Traditional Chinese, Portuguese, Japanese, Korean, and Meow.</p></li>
+          <li class="tool ink"><h4><img src="images/paw.png" alt="">Controller glyphs</h4><p>Button prompts for Xbox, PlayStation, Switch and Steam Deck layouts.</p></li>
+        </ul>
+      </div>
+
+      <!-- f. Timeline -->
+      <div class="chapter" id="timeline">
+        <div class="chapter-head"><span class="stamp small">Log</span><h3>The road so far</h3></div>
+        <ol class="timeline">
+          <li><span class="when">Aug 2018</span><p>The original Meow Wars, built in Unity, launches on iOS and Android on International Cat Day (August 8), then on Steam.</p></li>
+          <li><span class="when">Feb 2026</span><p>Upgrade to Unity 6, an automated bot tester and the first rebalance.</p></li>
+          <li><span class="when">Oct 2026</span><p>Port to Godot 4.6, roguelite redesign, first TestFlight build, online versus.</p></li>
+          <li><span class="when">Nov 2026</span><p>Automatic lane combat rules, new UI, achievements, cloud save, commander outfits.</p></li>
+          <li><span class="when">Dec 2026</span><p>Controller support, card backs, version 5.0.1 on TestFlight.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="wrap">
+      <div class="work ink">
+        <img class="tape c" src="images/tape-2.png" alt="">
+        <span class="stamp olive">Work with us</span>
+        <h2>Need a port, a co-dev partner or a card game?</h2>
+        <p>Taco Truck Games does co-development, ports and card-game work for other studios. The engine port, the animation runtime and the test tools on this page are the kind of work we bring.</p>
+        <div class="actions">
+          <a class="btn ink red" href="https://codev.tacotruckgames.com" target="_blank" rel="noopener">See our co-dev services</a>
+          <a class="btn ink paper" href="https://tacotruckgames.com/#contact">Get in touch</a>
+        </div>
       </div>
     </div>
   </section>
@@ -374,9 +702,9 @@
     <div class="wrap">
       <div class="card ink">
         <img class="tape c" src="images/tape-1.png" alt="">
-        <span class="stamp olive">In development</span>
-        <h2 style="margin-top:14px">Coming soon to iOS &amp; Android</h2>
-        <p>We'll announce the launch on Taco Truck Games. The original Meow Wars is still on Steam.</p>
+        <span class="stamp olive">In production</span>
+        <h2>Coming to iOS &amp; Android</h2>
+        <p>Meow Wars: Remastered is in testing on TestFlight. Follow along on Taco Truck Games; the original Meow Wars is still on Steam.</p>
         <div class="actions">
           <a class="btn ink" href="https://tacotruckgames.com/#meowwarsremastered">Follow the mission</a>
           <a class="btn ink navy" href="https://store.steampowered.com/app/762110/Meow_Wars_Card_Battle/" target="_blank" rel="noopener">Original on Steam</a>
@@ -384,46 +712,176 @@
       </div>
     </div>
   </section>
+  </main>
 
   <footer>
     &copy; Taco Truck Games &middot; <a href="https://tacotruckgames.com/">tacotruckgames.com</a>
   </footer>
 
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot">
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged picture">
     <button class="close" id="lbClose" aria-label="Close">&times;</button>
-    <button class="prev" id="lbPrev" aria-label="Previous screenshot">&larr;</button>
-    <button class="next" id="lbNext" aria-label="Next screenshot">&rarr;</button>
+    <button class="prev" id="lbPrev" aria-label="Previous picture">&larr;</button>
+    <button class="next" id="lbNext" aria-label="Next picture">&rarr;</button>
     <figure><img id="lbImg" src="" alt=""><figcaption id="lbCap"></figcaption></figure>
   </div>
 
   <script>
+    /* Lightbox: any [data-full] button inside a [data-lightbox] group. */
     (function () {
       var lb = document.getElementById('lightbox');
       var img = document.getElementById('lbImg');
       var cap = document.getElementById('lbCap');
-      var shots = Array.prototype.slice.call(document.querySelectorAll('.gallery .shot'));
-      var at = -1, lastFocus = null;
+      var prev = document.getElementById('lbPrev');
+      var next = document.getElementById('lbNext');
+      var closeBtn = document.getElementById('lbClose');
+      var group = [], at = -1, lastFocus = null;
       function show(i) {
-        at = (i + shots.length) % shots.length;
-        var b = shots[at].querySelector('button');
+        at = (i + group.length) % group.length;
+        var b = group[at];
         var t = b.querySelector('img');
+        var fc = b.closest('figure') && b.closest('figure').querySelector('figcaption');
         img.src = b.getAttribute('data-full');
         img.alt = t ? t.alt : '';
-        cap.textContent = shots[at].querySelector('figcaption').textContent;
+        cap.textContent = fc ? fc.textContent : '';
       }
-      function open(i) { lastFocus = document.activeElement; show(i); lb.classList.add('open'); document.getElementById('lbClose').focus(); }
+      function open(b) {
+        var box = b.closest('[data-lightbox]');
+        group = Array.prototype.slice.call(box.querySelectorAll('button[data-full]'));
+        prev.hidden = next.hidden = group.length < 2;
+        lastFocus = document.activeElement;
+        show(group.indexOf(b));
+        lb.classList.add('open');
+        closeBtn.focus();
+      }
       function close() { lb.classList.remove('open'); img.src = ''; if (lastFocus) { try { lastFocus.focus(); } catch (e) {} } }
-      shots.forEach(function (s, i) { s.querySelector('button').addEventListener('click', function () { open(i); }); });
-      document.getElementById('lbClose').addEventListener('click', close);
-      document.getElementById('lbPrev').addEventListener('click', function () { show(at - 1); });
-      document.getElementById('lbNext').addEventListener('click', function () { show(at + 1); });
+      Array.prototype.forEach.call(document.querySelectorAll('[data-lightbox] button[data-full]'), function (b) {
+        b.addEventListener('click', function () { open(b); });
+      });
+      closeBtn.addEventListener('click', close);
+      prev.addEventListener('click', function () { show(at - 1); });
+      next.addEventListener('click', function () { show(at + 1); });
       lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
       document.addEventListener('keydown', function (e) {
         if (!lb.classList.contains('open')) return;
         if (e.key === 'Escape') close();
-        else if (e.key === 'ArrowLeft') show(at - 1);
-        else if (e.key === 'ArrowRight') show(at + 1);
+        else if (e.key === 'ArrowLeft' && group.length > 1) show(at - 1);
+        else if (e.key === 'ArrowRight' && group.length > 1) show(at + 1);
+        else if (e.key === 'Tab') {
+          /* Keep focus inside the dialog. */
+          var f = [closeBtn, prev, next].filter(function (x) { return !x.hidden; });
+          var i = f.indexOf(document.activeElement);
+          e.preventDefault();
+          f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+        }
       });
+    })();
+
+    /* Comparison sliders: the range input drives the clip (keyboard, screen readers);
+       pointer drags anywhere on the picture move it too (mouse and touch). */
+    (function () {
+      Array.prototype.forEach.call(document.querySelectorAll('.compare'), function (fig) {
+        var stage = fig.querySelector('.compare-stage');
+        var input = fig.querySelector('input[type=range]');
+        var l = fig.querySelector('.compare-tag.l'), r = fig.querySelector('.compare-tag.r');
+        var names = [l ? l.textContent : 'Before', r ? r.textContent : 'After'];
+        var dragging = false;
+        function set(v) {
+          v = Math.max(0, Math.min(100, Math.round(v)));
+          input.value = v;
+          fig.style.setProperty('--pos', v + '%');
+          input.setAttribute('aria-valuetext', v + '% ' + names[0] + ', ' + (100 - v) + '% ' + names[1]);
+        }
+        function fromPointer(e) {
+          var box = stage.getBoundingClientRect();
+          set((e.clientX - box.left) / box.width * 100);
+        }
+        input.addEventListener('input', function () { set(+input.value); });
+        stage.addEventListener('pointerdown', function (e) {
+          if (e.button !== undefined && e.button !== 0) return;
+          e.preventDefault(); /* keep focus on the slider, not the page */
+          dragging = true;
+          try { stage.setPointerCapture(e.pointerId); } catch (err) {}
+          fromPointer(e);
+          input.focus({ preventScroll: true });
+        });
+        stage.addEventListener('pointermove', function (e) { if (dragging) fromPointer(e); });
+        function stop() { dragging = false; }
+        stage.addEventListener('pointerup', stop);
+        stage.addEventListener('pointercancel', stop);
+        set(+input.value);
+      });
+    })();
+
+    /* Loop videos: src lives in data-src until the clip is near the viewport;
+       clips pause when off screen. With reduced motion nothing autoplays:
+       the poster shows with controls, and the clip plays only when asked. */
+    (function () {
+      var vids = Array.prototype.slice.call(document.querySelectorAll('video[data-src]'));
+      if (!vids.length) return;
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function load(v) {
+        if (!v.getAttribute('src')) { v.src = v.getAttribute('data-src'); }
+      }
+      function play(v) {
+        if (reduce || v._userPaused) return;
+        var p = v.play();
+        if (p && p.catch) p.catch(function () {});
+      }
+      function pause(v) {
+        if (v.paused) return;
+        v._autoPause = true;
+        v.pause();
+      }
+      vids.forEach(function (v) {
+        if (reduce) {
+          v.autoplay = false;
+          v.removeAttribute('autoplay');
+          v.controls = true;
+          v.preload = 'none';
+        }
+        /* Respect a viewer who paused a clip with its controls. */
+        v.addEventListener('pause', function () {
+          if (v._autoPause) { v._autoPause = false; return; }
+          v._userPaused = true;
+        });
+        v.addEventListener('play', function () { v._userPaused = false; });
+      });
+      if (!('IntersectionObserver' in window)) {
+        vids.forEach(function (v) { load(v); play(v); });
+        return;
+      }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          var v = e.target;
+          if (e.isIntersecting) { load(v); play(v); }
+          else pause(v);
+        });
+      }, { rootMargin: '200px 0px' });
+      vids.forEach(function (v) { io.observe(v); });
+    })();
+
+    /* Trailer: starts muted when at least half of it is on screen and pauses when it
+       leaves. Browsers only allow autoplay without sound, so the viewer unmutes with the
+       controls. A viewer's own pause is respected until they press play again. */
+    (function () {
+      var t = document.querySelector('.trailer video');
+      if (!t || !('IntersectionObserver' in window)) return;
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var auto = false, userPaused = false, started = false;
+      t.addEventListener('pause', function () { if (auto) auto = false; else if (!t.ended) userPaused = true; });
+      t.addEventListener('play', function () { userPaused = false; });
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) {
+            if (userPaused || t.ended || !t.paused) return;
+            if (!started) { t.muted = true; started = true; }
+            var p = t.play();
+            if (p && p.catch) p.catch(function () {});
+          } else if (!t.paused) {
+            auto = true; t.pause();
+          }
+        });
+      }, { threshold: 0.5 }).observe(t);
     })();
   </script>
 </body>
