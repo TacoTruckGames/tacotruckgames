@@ -106,6 +106,56 @@
     stage.scrollTo({ left: Math.round(i * stage.clientWidth), behavior: behavior });
   }
 
+  /* ── Inline trailers: self-hosted video tiles (data-video) play muted and looped inside
+     the tile while their panel is the current one, the tile is on screen, the page is
+     visible and the lightbox is shut. The <video> is only created the first time its
+     panel is current (trailers are 12-15 MB); leaving the panel pauses it and drops its
+     src so nothing keeps decoding or downloading. Other conditions just pause.
+     The poster <img> stays underneath until frames arrive. YouTube tiles stay
+     click-to-open, and reduced motion keeps every tile a plain poster. ── */
+  var videoTiles = Array.prototype.slice.call(document.querySelectorAll('.media[data-video]'));
+  var lightboxOpen = false;
+  var tileWatch = ('IntersectionObserver' in window) ? new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) { en.target.offscreen = !en.isIntersecting; });
+    syncVideos();
+  }) : null;
+
+  function syncVideos() {
+    videoTiles.forEach(function (btn) {
+      var p = btn.closest('[id^="panel-"]');
+      var v = btn.querySelector('video');
+      if (reduce.matches || !p || p.hidden || p.id !== 'panel-' + current) {
+        if (v && v.getAttribute('src')) {
+          v.pause();
+          v.removeAttribute('src');
+          v.load(); /* aborts any download in progress */
+          btn.classList.remove('is-live');
+        }
+        return;
+      }
+      if (!v) {
+        v = document.createElement('video');
+        v.muted = true;
+        v.loop = true;
+        v.playsInline = true;
+        v.setAttribute('muted', '');
+        v.setAttribute('playsinline', '');
+        v.setAttribute('aria-hidden', 'true');
+        v.setAttribute('disablepictureinpicture', '');
+        v.tabIndex = -1;
+        v.addEventListener('playing', function () { btn.classList.add('is-live'); });
+        btn.insertBefore(v, btn.querySelector('.play'));
+        if (tileWatch) tileWatch.observe(btn);
+      }
+      if (!v.getAttribute('src')) v.src = btn.getAttribute('data-video');
+      if (document.hidden || lightboxOpen || btn.offscreen) { v.pause(); return; }
+      var started = v.play();
+      if (started && started.catch) started.catch(function () {}); /* autoplay refused: poster stays */
+    });
+  }
+  document.addEventListener('visibilitychange', syncVideos);
+  if (reduce.addEventListener) reduce.addEventListener('change', syncVideos);
+
   function select(id, opts) {
     opts = opts || {};
     if (ids.indexOf(id) < 0) return;
@@ -121,6 +171,7 @@
       scrollToPanel(id, opts.smooth !== false);
       revealTab(id, true);
       syncArtVideos();
+      syncVideos();
       if (opts.focus && tab) tab.focus({ preventScroll: true });
       return;
     }
@@ -149,6 +200,7 @@
       setActiveProject(id);
     }
     syncArtVideos();
+    syncVideos();
     if (opts.focus && tab) tab.focus({ preventScroll: true });
   }
 
@@ -214,6 +266,7 @@
           revealTab(id, true);
           history.replaceState(null, '', '#' + id);
           syncArtVideos();
+          syncVideos();
         }
         fitStage(current);
       }, 120);
@@ -234,6 +287,7 @@
       if (cp) hydrate(cp);
     }
     syncArtVideos();
+    syncVideos();
   }
   if (narrow.addEventListener) narrow.addEventListener('change', onModeChange);
   else if (narrow.addListener) narrow.addListener(onModeChange);
@@ -385,6 +439,8 @@
     if (idx < 0) { group = [btn]; idx = 0; }
     lastFocus = document.activeElement;
     lb.hidden = false;
+    lightboxOpen = true;
+    syncVideos(); /* pause the inline trailers while the lightbox plays */
     document.body.classList.add('no-scroll');
     showAt(idx);
     lbClose.focus();
@@ -395,6 +451,8 @@
     lbBody.innerHTML = '';
     document.body.classList.remove('no-scroll');
     group = [];
+    lightboxOpen = false;
+    syncVideos();
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
 
