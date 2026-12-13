@@ -37,6 +37,30 @@
   /* Banner videos (.panel-art video): play only while their panel is the active one and the
      banner is on screen; pause otherwise. Reduced motion keeps the poster. */
   var artVideos = Array.prototype.slice.call(document.querySelectorAll('.panel-art video'));
+  /* iOS refuses muted autoplay in Low Power Mode (and some browsers in data-saver
+     modes), but allows play() inside a user gesture. If a play() is refused, retry
+     every video on the next tap, click or key press anywhere on the page. */
+  var awaitingGesture = false;
+  function onRefused() {
+    if (awaitingGesture) return;
+    awaitingGesture = true;
+    ['touchend', 'click', 'keydown'].forEach(function (t) {
+      document.addEventListener(t, retryOnGesture, { capture: true, passive: true });
+    });
+  }
+  function retryOnGesture() {
+    awaitingGesture = false;
+    ['touchend', 'click', 'keydown'].forEach(function (t) {
+      document.removeEventListener(t, retryOnGesture, { capture: true, passive: true });
+    });
+    syncArtVideos();
+    syncVideos();
+  }
+  function tryPlay(v) {
+    var pr = v.play();
+    if (pr && pr.catch) pr.catch(function (err) { if (err && err.name === 'NotAllowedError') onRefused(); });
+  }
+
   function syncArtVideos() {
     artVideos.forEach(function (v) {
       var p = v.closest('.panel');
@@ -48,7 +72,7 @@
           v.setAttribute('src', v.getAttribute('data-src'));
           v.removeAttribute('data-src');
         }
-        if (v.paused) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+        if (v.paused) tryPlay(v);
       } else if (!v.paused) {
         v.pause();
       }
@@ -111,8 +135,9 @@
      visible and the lightbox is shut. The <video> is only created the first time its
      panel is current (trailers are 12-15 MB); leaving the panel pauses it and drops its
      src so nothing keeps decoding or downloading. Other conditions just pause.
-     The poster <img> stays underneath until frames arrive. YouTube tiles stay
-     click-to-open, and reduced motion keeps every tile a plain poster. ── */
+     The video carries the same poster, so the tile looks unchanged until frames
+     arrive. YouTube tiles stay click-to-open, and reduced motion keeps every tile a
+     plain poster. ── */
   var videoTiles = Array.prototype.slice.call(document.querySelectorAll('.media[data-video]'));
   var lightboxOpen = false;
   var tileWatch = ('IntersectionObserver' in window) ? new IntersectionObserver(function (entries) {
@@ -143,14 +168,18 @@
         v.setAttribute('aria-hidden', 'true');
         v.setAttribute('disablepictureinpicture', '');
         v.tabIndex = -1;
+        /* The video itself shows the poster until frames arrive: WebKit won't start
+           playback of a video it considers invisible (e.g. opacity 0), so it can't
+           wait hidden behind the poster <img>. */
+        if (btn.getAttribute('data-poster')) v.poster = btn.getAttribute('data-poster');
+        v.preload = 'auto';
         v.addEventListener('playing', function () { btn.classList.add('is-live'); });
         btn.insertBefore(v, btn.querySelector('.play'));
         if (tileWatch) tileWatch.observe(btn);
       }
       if (!v.getAttribute('src')) v.src = btn.getAttribute('data-video');
       if (document.hidden || lightboxOpen || btn.offscreen) { v.pause(); return; }
-      var started = v.play();
-      if (started && started.catch) started.catch(function () {}); /* autoplay refused: poster stays */
+      tryPlay(v); /* if refused, the poster stays until the next tap */
     });
   }
   document.addEventListener('visibilitychange', syncVideos);
