@@ -84,7 +84,7 @@ We focus on fun, quick-to-play games across mobile and PC.
 <img src="machomechs/images/logo.png" alt="Macho Mechs" width="280"/><br/>
 
 **Macho Mechs** (In Development)<br/>
-<sub>Hold the reactor. Guard your heart. A twin-stick mech arena shooter wrapped in a fully voiced gay telenovela: hold the reactor against the Straights, upgrade your mech between waves, and choose what lead pilot Boone says when the comms get personal. Planned for iOS, Android, Steam and Epic, with Xbox to follow.</sub><br/><br/>
+<sub>Hold the reactor. Guard your heart. A twin-stick mech arena shooter wrapped in a fully voiced gay telenovela: hold the reactor against the Straights, upgrade your mech between waves, and choose what lead pilot Boone says when the comms get personal. Planned for Steam, Epic and Xbox.</sub><br/><br/>
 
 <img src="https://img.shields.io/badge/In_Development-FF4FC8?style=for-the-badge" height="28"/><br/><br/>
 
